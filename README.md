@@ -82,6 +82,7 @@ From then on Bazar TV offers its own updates.
 - [Installation](docs/INSTALL.md)
 - [Phone companion](docs/PHONE.md)
 - [FAQ and troubleshooting](docs/FAQ.md)
+- [List your app](docs/DEVELOPERS.md) and the [public list of indexed apps](https://github.com/JoseKill09/bazar-tv-webos/tree/index)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ## Build from source

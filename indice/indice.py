@@ -3,7 +3,7 @@
 
   indice.py candidatos          busca proyectos con la etiqueta y abre una incidencia por cada uno (no publica nada)
   indice.py resolver <número>   aplica la decisión de una incidencia: etiqueta «approved» o «rejected»
-  indice.py buscar <carpeta>    manda por Telegram los proyectos nuevos con IPK, con botones para añadir o descartar
+  indice.py buscar <carpeta>    manda por Telegram los proyectos nuevos con IPK, con un botón por categoría y otro para descartar
   indice.py botones <carpeta>   aplica los botones que se hayan pulsado en Telegram
   indice.py construir <carpeta> genera apps.json y los iconos con la última versión de cada app aprobada
 
@@ -22,7 +22,10 @@ ETIQUETA = "bazar-tv-app"
 MAX_IPK = 300_000_000
 ID = re.compile(r"[a-z0-9][a-z0-9.+-]{1,127}", re.I)
 PROYECTO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
-CATEGORIAS = {"game", "multimedia", "homemedia", "streaming", "utility", "system", "launcher", "amblight", "screensaver"}
+FUERA = "no-bazar-tv"  # con esta etiqueta en su proyecto, un autor queda fuera sin pedírselo a nadie
+CATEGORIAS = {"streaming": ("Streaming", "Streaming"), "multimedia": ("Multimedia", "Media"), "homemedia": ("Servidor", "Home server"),
+              "game": ("Juegos", "Games"), "launcher": ("Lanzadores", "Launchers"), "utility": ("Herramientas", "Tools"),
+              "system": ("Sistema", "System"), "amblight": ("Luces", "Ambient light"), "screensaver": ("Salvapantallas", "Screensavers")}
 
 
 class Fallo(Exception):
@@ -103,6 +106,8 @@ def mira(proyecto, patron="", previa=None):
     r = pide(f"/repos/{proyecto}")
     if r["archived"] or r["disabled"]:
         raise Fallo("proyecto archivado")
+    if FUERA in r.get("topics", []):
+        raise Fallo("su autor no quiere que aparezca")
     v = pide(f"/repos/{proyecto}/releases/latest")
     a = elige(v["assets"], patron)
     sha = (a.get("digest") or "").removeprefix("sha256:")
@@ -228,8 +233,9 @@ def ficha(x):
 def avisa(x):
     # El botón lleva el número del proyecto y el principio de la huella: se aprueba ese archivo y no otro
     boton = lambda t, k: {"text": t, "callback_data": f"{k}:{x['num']}:{x['sha'][:16]}"}
-    telegram("sendMessage", chat_id=int(os.environ["TELEGRAM_CHAT"]), text=ficha(x), link_preview_options={"is_disabled": True},
-             reply_markup={"inline_keyboard": [[boton("✅ Añadir", "si"), boton("❌ Descartar", "no")]]})
+    cats = [boton(nombre, c) for c, (nombre, _) in CATEGORIAS.items()]  # elegir categoría ya es aprobar: así basta con un toque
+    telegram("sendMessage", chat_id=int(os.environ["TELEGRAM_CHAT"]), text=ficha(x) + "\n\n¿En qué categoría la añado?", link_preview_options={"is_disabled": True},
+             reply_markup={"inline_keyboard": [cats[i:i + 3] for i in range(0, len(cats), 3)] + [[boton("❌ Descartar", "no")]]})
 
 
 def buscar(carpeta):
@@ -262,8 +268,8 @@ def botones(carpeta):
     yo, ultima, hechos = int(os.environ["TELEGRAM_CHAT"]), 0, 0
     for u in telegram("getUpdates", timeout=0, allowed_updates=["callback_query"]):
         ultima, q = u["update_id"], u.get("callback_query") or {}
-        m = re.fullmatch(r"(si|no):(\d{1,12}):([0-9a-f]{16})", q.get("data") or "")
-        if not m or q["from"]["id"] != yo or not q.get("message"):
+        m = re.fullmatch(r"([a-z]{2,12}):(\d{1,12}):([0-9a-f]{16})", q.get("data") or "")
+        if not m or (m[1] != "no" and m[1] not in CATEGORIAS) or q["from"]["id"] != yo or not q.get("message"):
             continue
         try:
             r = pide(f"/repositories/{m[2]}")
@@ -276,8 +282,8 @@ def botones(carpeta):
                     avisa(x)
                     texto = f"🔄 {r['full_name']} ha publicado otra versión: te la mando de nuevo"
                 else:
-                    motivo = aprueba(x)
-                    texto = f"⚠️ {r['full_name']}: {motivo}" if motivo else f"✅ Añadida: {x['titulo']} ({r['full_name']})"
+                    motivo = aprueba(x, cat=m[1])
+                    texto = f"⚠️ {r['full_name']}: {motivo}" if motivo else f"✅ Añadida en {CATEGORIAS[m[1]][0]}: {x['titulo']} ({r['full_name']})"
             hechos += 1
         except (Fallo, urllib.error.HTTPError, ValueError, KeyError, tarfile.TarError, EOFError) as e:
             texto = f"⚠️ No se pudo aplicar: {type(e).__name__}"
@@ -299,6 +305,23 @@ def aprueba(x, **mas):
     d[x["proyecto"]] = {"id": x["id"], "num": x["num"], **mas}
     guarda(APPS, d)
     return ""
+
+
+def lista_publica(paquetes):
+    """README de la rama «index»: la lista que se ve en GitHub."""
+    md = lambda t: re.sub(r"([\\`*_{}\[\]<>()#|!~@])", r"\\\1", re.sub(r"\s+", " ", str(t))).strip()
+    l = ["# Apps in the Bazar TV index", "", f"{len(paquetes)} apps that publish their IPK on GitHub, individually selected. This page is generated automatically.",
+         "Being listed is not a security audit. Authors: to be listed or removed, see "
+         f"[List your app](https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/blob/main/docs/DEVELOPERS.md)."]
+    for c, nombre in [(c, n) for c, (_, n) in CATEGORIAS.items()] + [("", "Other")]:
+        suyas = sorted((p for p in paquetes if (p["category"] if p["category"] in CATEGORIAS else "") == c), key=lambda p: p["title"].lower())
+        if suyas:
+            l += ["", f"## {nombre} ({len(suyas)})", "", "| App | Version | Root | Description |", "|---|---|---|---|"]
+            for p in suyas:
+                m = p["manifest"]
+                root = {True: "Yes", False: "No"}.get(m.get("rootRequired"), "Not stated")
+                l.append(f"| [{md(p['title'])}]({m['sourceUrl']}) | {md(m['version'])} | {root} | {md(p['shortDescription'])} |")
+    return "\n".join(l) + "\n"
 
 
 def construir(carpeta):
@@ -336,6 +359,7 @@ def construir(carpeta):
     guarda(destino / "estado.json", sale)
     repo = {"paging": {"page": 1, "count": len(paquetes), "maxPage": 1, "itemsTotal": len(paquetes)}, "packages": paquetes}
     (destino / "apps.json").write_text(json.dumps(repo, ensure_ascii=False, indent=1) + "\n")
+    (destino / "README.md").write_text(lista_publica(paquetes))
     vale = {p["id"] for p in paquetes}
     for f in (destino / "icons").glob("*.png"):
         if f.stem not in vale:
