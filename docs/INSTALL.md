@@ -19,7 +19,7 @@ The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the
 The computer or phone must be on the same network as the TV.
 
 1. Install [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop/releases/latest) on a computer, or on an
-   Android phone (the file ending in `universal.apk`; the author has not tested the phone route yet).
+   Android phone (the file ending in `universal.apk`).
 2. Add your TV using its IP address and the passphrase.
 3. Open **Apps**, choose **Install** and select the `.ipk` downloaded from the
    [latest release](https://github.com/JoseKill09/bazar-tv-webos/releases/latest).
@@ -39,6 +39,18 @@ ares-novacom --getkey -d tv  # paste the passphrase
 ares-install -d tv bazar-tv.ipk
 ares-launch -d tv tv.bazar.app
 ```
+
+### Ask an AI assistant
+
+If you use Claude Code, or another AI assistant that can run commands on a computer in the same network as the TV, it can do
+this step for you. Turn on Developer Mode and **Key Server** first (step 1), then paste:
+
+```text
+Install Bazar TV on my LG TV following https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/INSTALL.md
+Developer Mode and Key Server are already on. Ask me for the TV's IP address and passphrase.
+```
+
+Review the commands it asks to run before accepting them. A chat in the browser or on the phone cannot reach your TV.
 
 ## 3. Keep Developer Mode alive
 

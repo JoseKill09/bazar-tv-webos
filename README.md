@@ -54,13 +54,14 @@ the pointer: install, update and remove IPK apps directly on the TV.
 
 ## Install
 
-Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). You need a computer or an Android phone
-(the phone route has not been tested by the author yet).
+Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). You need a computer or an Android phone.
 
 1. Enable Developer Mode on the TV.
 2. Download [`bazar-tv.ipk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk).
 3. Install it with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) (Android, Windows, macOS, Linux)
    or LG's `ares-install`.
+
+Using Claude Code or another AI assistant that can run commands on your computer? [Ask it to install Bazar TV for you](docs/INSTALL.md#ask-an-ai-assistant).
 
 Already using Homebrew Channel? Add this repository in its settings: `https://josekill09.github.io/bazar-tv-webos/r.json`
 
