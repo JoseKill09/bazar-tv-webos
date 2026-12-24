@@ -2,6 +2,9 @@
 const test = require('node:test'), A = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const { caso, entrada, hasta } = require('./ayuda'), B = 'org.ejemplo.buena';
 const mejor = async (S, id = B) => (await S.get('catalogo')).apps.find((a) => a.id === id);
+test('la tienda se busca en su propio proyecto', () => {
+  const r = require('../../fuente/servicio/repos'); A.match(r.TIENDA, /^[\w-]+\/[\w-]+$/); A.equal(r.PROPIO, 'https://raw.githubusercontent.com/' + r.TIENDA + '/main/docs/r.json'); A.equal(r.find((x) => x.nombre === 'Bazar TV').url, r.PROPIO);
+});
 test('repos.js: 201 sin repetir, por orden de nivel', () => {
   const l = require('../../fuente/servicio/repos'), extra = require('../repos_extra.json'), N = ['oficial', 'autor', 'comunidad']; A.equal(l.length, 201); A.equal(new Set(l.map((r) => r.url)).size, 201); A.equal(new Set(l.map((r) => r.nombre)).size, 201);
   l.forEach((r, i) => { A.ok(r.url.startsWith('https://') && N.includes(r.nivel) && r.nombre); if (i) A.ok(N.indexOf(r.nivel) >= N.indexOf(l[i - 1].nivel)); });

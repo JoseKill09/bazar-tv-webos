@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Empaqueta una app webOS (y sus servicios) en un IPK, sin ares-cli.
 Uso: empaquetar_ipk.py <carpeta_app> <salida.ipk> [<carpeta_servicio> ...]"""
-import io, json, sys, tarfile
+import gzip, io, json, sys, tarfile
 from pathlib import Path
 
 def tgz(entradas):
     b = io.BytesIO()
-    with tarfile.open(fileobj=b, mode="w:gz", format=tarfile.GNU_FORMAT) as t:
+    # sin fecha: el mismo código da siempre el mismo archivo y la misma huella
+    with gzip.GzipFile(fileobj=b, mode="wb", filename="", mtime=0) as z, tarfile.open(fileobj=z, mode="w", format=tarfile.GNU_FORMAT) as t:
         vistos = set()
         for nombre, datos in entradas:
             partes = nombre.split("/")[:-1]

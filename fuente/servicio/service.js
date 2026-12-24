@@ -330,7 +330,7 @@ const novedades = Novedades({
 });
 
 // Descargas de la propia tienda: la cuenta la lleva GitHub por cada archivo publicado. No se envía nada de esta tele.
-const REPO_TIENDA = Novedades.repoDe(require('./repos').PROPIO);
+const REPO_TIENDA = require('./repos').TIENDA;
 let descargas = objeto(lee('descargas.json', {}));
 async function cuentaDescargas() {
   const vale = Number.isFinite(descargas.n);

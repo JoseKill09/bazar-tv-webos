@@ -2,7 +2,8 @@
 """Prepara los archivos de una release en salida/release/. No sube nada a ningún sitio.
 
 Uso: python3 herramientas/publicar.py
-Deja el IPK, su huella, repo.json (lo que lee Bazar TV para actualizarse), el manifiesto y el icono.
+La release lleva solo el IPK. En docs/ quedan r.json (lo que leen Bazar TV y Homebrew Channel) y el manifiesto:
+r.json se sube DESPUÉS de publicar la release, porque ya anuncia el IPK nuevo.
 """
 import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
@@ -37,24 +38,22 @@ def main():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
     shutil.copy(ipk, destino / ARCHIVO)  # nombre fijo: así sirve el enlace releases/latest/download/…
-    (destino / (ARCHIVO + ".sha256")).write_text(f"{sha}  {ARCHIVO}\n")
-    shutil.copy(RAIZ / "fuente/tele/icono-130.png", destino / "icon.png")
     etiqueta = "v" + v.removesuffix(".0")  # 1.0.0 se publica como v1.0
     base = f"https://github.com/{CUENTA}/releases/download/{etiqueta}/"
     web = f"https://github.com/{CUENTA}"
+    docs = f"https://raw.githubusercontent.com/{CUENTA}/main/docs/"
     manifiesto = {
         "id": "tv.bazar.app", "version": v, "type": "web", "title": "Bazar TV", "appDescription": RESUMEN,
-        "iconUri": base + "icon.png", "sourceUrl": web, "rootRequired": False,
+        "iconUri": docs + "img/icon.png", "sourceUrl": web, "rootRequired": False,
         "ipkUrl": base + ARCHIVO, "ipkHash": {"sha256": sha}, "ipkSize": len(datos),
     }
     repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1}, "packages": [{
-        "id": "tv.bazar.app", "title": "Bazar TV", "iconUri": base + "icon.png", "shortDescription": RESUMEN,
-        "manifestUrl": base + "tv.bazar.app.manifest.json", "manifest": manifiesto,
+        "id": "tv.bazar.app", "title": "Bazar TV", "iconUri": docs + "img/icon.png", "shortDescription": RESUMEN,
+        "manifestUrl": docs + "tv.bazar.app.manifest.json", "manifest": manifiesto,
     }]}
-    for nombre, contenido in (("tv.bazar.app.manifest.json", manifiesto), ("repo.json", repo)):
-        (destino / nombre).write_text(json.dumps(contenido, indent=2) + "\n")
     (RAIZ / "docs").mkdir(exist_ok=True)
-    (RAIZ / "docs/r.json").write_text(json.dumps(repo, indent=2) + "\n")  # dirección corta para Homebrew Channel
+    for nombre, contenido in (("tv.bazar.app.manifest.json", manifiesto), ("r.json", repo)):
+        (RAIZ / "docs" / nombre).write_text(json.dumps(contenido, indent=2) + "\n")
     print(f"Release {etiqueta} preparada en {destino}")
     for f in sorted(destino.iterdir()):
         print(f"  {f.name}  ({f.stat().st_size} bytes)")

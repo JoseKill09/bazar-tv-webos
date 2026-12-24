@@ -1,0 +1,15 @@
+{
+  "id": "tv.bazar.app",
+  "version": "1.0.0",
+  "type": "web",
+  "title": "Bazar TV",
+  "appDescription": "Unofficial webOS app store for LG TVs: browse, install and update homebrew apps. No root required.",
+  "iconUri": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/img/icon.png",
+  "sourceUrl": "https://github.com/JoseKill09/bazar-tv-webos",
+  "rootRequired": false,
+  "ipkUrl": "https://github.com/JoseKill09/bazar-tv-webos/releases/download/v1.0/bazar-tv.ipk",
+  "ipkHash": {
+    "sha256": "593a615a0018569a608fcc06725c5c27457b03e6c35fa7ab0428f1a32ea88605"
+  },
+  "ipkSize": 591400
+}
