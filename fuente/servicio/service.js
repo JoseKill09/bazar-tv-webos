@@ -24,7 +24,7 @@ const ajustes = {
   seguidos: Object.assign(Object.create(null), objeto(leido.seguidos)), ultima: Number(leido.ultima) || 0,
   ocultas: lista(leido.ocultas).filter((x) => typeof x === 'string'), fijadas: lista(leido.fijadas).filter((x) => typeof x === 'string'),
   categorias: Object.assign(Object.create(null), objeto(leido.categorias)), visita: { ultima: Number(objeto(leido.visita).ultima) || 0, anterior: Number(objeto(leido.visita).anterior) || 0 },
-  movil: leido.movil === true, renovar: leido.renovar === true, renovada: Number(leido.renovada) || 0,
+  serie: String(leido.serie || ''), movil: leido.movil === true, renovar: leido.renovar === true, renovada: Number(leido.renovada) || 0,
   telefonos: lista(leido.telefonos).filter((x) => x && typeof x.id === 'string' && typeof x.hash === 'string' && typeof x.nombre === 'string').map((x) => ({ id: x.id, nombre: x.nombre, hash: x.hash, alta: Number(x.alta) || 0, visto: Number(x.visto) || 0 }))
 };
 const guardaAjustes = () => guarda('ajustes.json', ajustes);
@@ -110,11 +110,12 @@ async function refresca() {
     const bien = await C.limita(antes, 3, cargaRepo); if (bien.some(Boolean)) monta(true);
     bien.push(...await C.limita(l.filter((r) => !antes.includes(r)), 10, cargaRepo)); const hay = new Set(repos().map((r) => r.url));
     for (const u of Object.keys(cacheRepos)) if (!hay.has(u)) delete cacheRepos[u];
-    if (bien.some(Boolean)) ajustes.ultima = Date.now(); // sin red no cuenta: se reintenta en unos minutos
+    if (bien.some(Boolean)) { ajustes.ultima = Date.now(); ajustes.serie = SERIE; } // sin red no cuenta: se reintenta en unos minutos
     guarda('catalogo.json', cacheRepos); guardaAjustes(); monta(); recuerdaVersiones();
   } catch (e) { console.error('refrescar', e); } finally { cargando = false; }
 }
-const toca = () => !apps.size || Math.abs(Date.now() - ajustes.ultima) > 6 * 3600e3; // abs: el reloj de la tele puede saltar atrás
+const SERIE = require('crypto').createHash('sha256').update(DE_SERIE.map((r) => r.url).join('\n')).digest('hex').slice(0, 16); // una versión nueva puede traer otros repositorios
+const toca = () => !apps.size || ajustes.serie !== SERIE || Math.abs(Date.now() - ajustes.ultima) > 6 * 3600e3; // abs: el reloj de la tele puede saltar atrás
 // Lo último que dijo la tele: permite contestar nada más arrancar, sin esperar a preguntarle otra vez
 const recordado = objeto(lee('tele.json', {}));
 info = objeto(recordado.info); instaladas = lista(recordado.instaladas).filter((x) => x && typeof x.id === 'string' && typeof x.version === 'string');

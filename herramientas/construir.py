@@ -44,6 +44,7 @@ def main():
             if (c in info or c in ("main", "icon")) and not (app / str(info.get(c, "?"))).is_file(): error(f"appinfo.json: falta el archivo de «{c}» ({info.get(c)})")
         copia_servicio(serv)
         shutil.copy(FUENTE / "comun" / "idiomas.js", serv / "web")
+        if (RAIZ / "privado/mis-repos.js").exists(): shutil.copy(RAIZ / "privado/mis-repos.js", serv / "mis-repos.js")  # tus repositorios fijos: nunca se publican
         copia = "-privada" if (RAIZ / "herramientas/exportar.py").exists() else ""  # la de trabajo no se confunde con la publicada
         salida = RAIZ / "salida" / f"{APP}_{v}{copia}.ipk"; salida.parent.mkdir(exist_ok=True)
         empaquetar_ipk.main(app, salida, serv)

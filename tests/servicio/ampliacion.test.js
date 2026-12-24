@@ -2,11 +2,16 @@
 const test = require('node:test'), A = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const { caso, entrada, hasta } = require('./ayuda'), B = 'org.ejemplo.buena';
 const mejor = async (S, id = B) => (await S.get('catalogo')).apps.find((a) => a.id === id);
-test('repos.js: 204 sin repetir, por orden de nivel', () => {
-  const l = require('../../fuente/servicio/repos'), extra = require('../repos_extra.json'), N = ['oficial', 'autor', 'comunidad']; A.equal(l.length, 204); A.equal(new Set(l.map((r) => r.url)).size, 204); A.equal(new Set(l.map((r) => r.nombre)).size, 204);
+test('repos.js: 201 sin repetir, por orden de nivel', () => {
+  const l = require('../../fuente/servicio/repos'), extra = require('../repos_extra.json'), N = ['oficial', 'autor', 'comunidad']; A.equal(l.length, 201); A.equal(new Set(l.map((r) => r.url)).size, 201); A.equal(new Set(l.map((r) => r.nombre)).size, 201);
   l.forEach((r, i) => { A.ok(r.url.startsWith('https://') && N.includes(r.nivel) && r.nombre); if (i) A.ok(N.indexOf(r.nivel) >= N.indexOf(l[i - 1].nivel)); });
   for (const u of extra.autor) A.equal(l.find((r) => r.url === 'https://raw.githubusercontent.com/' + u).nivel, 'autor'); for (const u of extra.comunidad) A.equal(l.find((r) => r.url === u).nivel, 'comunidad');
   for (const n of [/TBSniller/, /Awesome/, /miigb/]) A.equal(l.find((r) => n.test(r.nombre)).nivel, 'comunidad');
+});
+caso('si una versión nueva trae otros repositorios, se leen al arrancar', async (w, inicia) => {
+  w.rutas['/a.json'] = { packages: [entrada('buena-1.0.0')] }; w.rutas['/b.json'] = { packages: [entrada('segunda-1.0.0')] };
+  const S = await inicia(['/a.json'].map((u) => ({ nombre: u, url: w.url + u, nivel: 'autor' }))); A.equal((await S.get('catalogo')).apps.length, 1); await S.para(); S.parado = true;
+  const T = await inicia(['/a.json', '/b.json'].map((u) => ({ nombre: u, url: w.url + u, nivel: 'autor' })), { base: S.base }); await hasta(async () => (await T.get('catalogo')).apps.length === 2);
 });
 caso('apps para adultos: fuera de los repositorios de serie, dentro si el usuario añade uno', async (w, inicia) => {
   w.rutas['/s.json'] = { packages: [entrada('buena-1.0.0'), entrada('segunda-1.0.0', { shortDescription: 'Adult website viewer' })] }; w.rutas['/u.json'] = { packages: [entrada('segunda-1.0.0', { shortDescription: 'Adult website viewer' })] };

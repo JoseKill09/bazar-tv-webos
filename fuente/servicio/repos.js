@@ -96,7 +96,6 @@ const POR_NIVEL = {
     ['BGPlayer', gh + '2fbg/BGplayer/main/docs/lg/apps.json'],
     ['GOATPlayer', gh + 'crequeeh98/goat-player/main/webos-repo/apps.json'],
     ['TV for Init7', 'https://ardadamarda.github.io/init7-tv-webos/apps.json'],
-    ['netiOS', gh + 'magoowa/netiOS/main/homebrew/apps.json'],
     ['Cavea Star', 'https://dimosaur.github.io/cavea-star-webos/api/apps.json'],
     ['Filimo', 'https://hamedafra.github.io/filimo-webos/apps.json'],
     ['Kanal', 'https://github.com/jufa2401/kanal/releases/latest/download/repo.json'],
@@ -168,11 +167,8 @@ const POR_NIVEL = {
     ['NeonDeck', 'https://github.com/helldragonpz/neondeck-webos/releases/latest/download/apps.json'],
     ['tvlauncher Manager', 'https://github.com/mcphailmonator-star/tvlauncher-webos/releases/latest/download/tvlauncher.repo.json'],
     ['TVLauncher Lite', 'https://github.com/vlad-sumkin/tvlauncher-lite/releases/latest/download/repo.json'],
-    ['Home Customizer', gh + 'ArnoldDeRuiter/webos-home-customizer/master/repo.json'],
     ['ApOS', gh + 'B4b4j1/apos/main/repo/index.json'],
     ['Welly', gh + 'MahitP/wellyTV/main/docs/webos/apps.json'],
-    ['Quiet TV', gh + 'heyitsyajat/quiettv/main/docs/webos/apps.json'],
-    ['My TV My Rules', gh + 'rahuldcosta/my-tv-my-rules/main/docs/webos/apps.json'],
     ['HearthNG', gh + 'emoorpheus/HearthNG/main/repo/apps.json'],
     ['Lumen (Thebigbear)', gh + 'Thebigbear-bit/Lumen/main/repo/apps.json'],
     ['Skyline', gh + 'Nyuszo/skyline/main/homebrew/apps.json'],
@@ -212,6 +208,8 @@ const POR_NIVEL = {
     ['Phranklins', 'https://phranklins.github.io/awesome-webos-repo/repo.json'],
     ['itsrealm12c', 'https://itsrealm12c.github.io/repo.json'],
     ['mondychan', gh + 'mondychan/webos-tv-app-catalog/main/repo.json'],
+    // Apps que solo publican su IPK en GitHub, aprobadas una a una (rama «index», indice/indice.py)
+    ['Bazar TV index', gh + 'JoseKill09/bazar-tv-webos/index/apps.json'],
     ['StorePlus', gh + 'dasilva333/webos-storeplus/main/app/data/community_apps.json']
   ]
 };
