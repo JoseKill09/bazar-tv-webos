@@ -1,0 +1,40 @@
+:root { --fondo: #05070d; --panel: #101725; --panel2: #1a2334; --borde: #2a3650; --texto: #eef2f8; --suave: #9aa7bb; --verde: #4ade80; --verde-osc: #0f3322; --rojo: #ff8a8a; --ambar: #fbbf24; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--fondo); color: var(--texto); font: 16px/1.4 system-ui, sans-serif; padding-bottom: calc(150px + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--borde); background: var(--panel2); border-radius: 12px; min-height: 44px; padding: 0 16px; font-weight: 600; }
+button.fuerte { background: var(--verde); border-color: var(--verde); color: #04210f; } button.rojo { color: var(--rojo); } button:disabled { opacity: .45; }
+input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--panel); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+#cab { position: sticky; top: 0; z-index: 3; background: var(--fondo); padding: 12px 16px 8px; border-bottom: 1px solid var(--borde); }
+#cab h1 { font-size: 20px; display: flex; align-items: center; gap: 10px; } #cab h1 img { width: 30px; height: 30px; border-radius: 8px; } #cab small { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--suave); } #cab input { margin-top: 10px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; scrollbar-width: none; } .chips button { flex: none; min-height: 36px; border-radius: 18px; font-size: 14px; } .chips button.puesto { background: #11692f; border-color: #11692f; }
+#vista { padding: 12px 16px; max-width: 720px; margin: 0 auto; }
+h2 { font-size: 17px; margin: 18px 0 8px; } h2:first-child { margin-top: 0; }
+.suave { color: var(--suave); font-size: 14px; } .verde { color: var(--verde); } .rojo { color: var(--rojo); } .ambar { color: var(--ambar); }
+.fila { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; background: var(--panel); margin-bottom: 8px; } .fila .que { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0; min-height: 48px; font-weight: 400; } .que strong { display: block; } .que span { display: block; font-size: 13px; color: var(--suave); }
+.fila > button:not(.que) { flex: none; }
+.icono { width: 52px; height: 52px; flex: none; border-radius: 12px; display: grid; place-items: center; overflow: hidden; background: var(--panel2); font-weight: 700; position: relative; } .icono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .botones button { flex: 1 1 auto; }
+.caja { background: var(--panel); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+.marca { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 9px; background: var(--verde-osc); color: var(--verde); margin-left: 6px; white-space: nowrap; }
+#menu { position: fixed; bottom: 0; left: 0; right: 0; z-index: 4; display: flex; background: var(--panel); border-top: 1px solid var(--borde); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); } #menu button { flex: 1; min-width: 0; border: 0; background: none; padding: 0 2px; font-size: 13px; color: var(--suave); min-height: 48px; } #menu button.puesto { color: var(--verde); background: var(--verde-osc); }
+#tarea { position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; background: var(--panel2); border: 1px solid var(--borde); border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; font-size: 14px; } #tarea > div { flex: 1; min-width: 0; } progress { width: 100%; height: 8px; accent-color: var(--verde); }
+#hoja { position: fixed; inset: 0; z-index: 6; background: var(--fondo); overflow: auto; padding: 12px 16px 40px; } #hoja > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+.cab-app { display: flex; gap: 14px; align-items: center; margin-top: 12px; } .cab-app .icono { width: 84px; height: 84px; border-radius: 18px; font-size: 24px; } .cab-app h2 { margin: 0; font-size: 20px; }
+.capturas { display: flex; gap: 10px; overflow-x: auto; margin: 10px auto; } .capturas img { height: 150px; border-radius: 12px; flex: none; }
+.largo { white-space: pre-line; color: #d5deea; }
+label.origen { display: flex; gap: 10px; align-items: center; padding: 8px 0; min-height: 44px; }
+#dialogo { position: fixed; inset: 0; z-index: 8; background: #03050ae6; display: grid; place-items: center; padding: 20px; } #dialogo > div { background: var(--panel); border: 1px solid var(--borde); border-radius: 20px; padding: 20px; width: 100%; max-width: 420px; }
+#aviso { position: fixed; left: 16px; right: 16px; top: 12px; z-index: 9; background: #1b2536; border: 1px solid var(--verde); border-radius: 14px; padding: 12px 16px; max-width: 520px; margin: 0 auto; } #aviso.mal { border-color: var(--rojo); }
+.entrar { max-width: 360px; margin: 40px auto; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; } .entrar img { width: 88px; border-radius: 18px; } .entrar .pin { font-size: 28px; letter-spacing: 10px; text-align: center; }
+select { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--panel2); color: var(--texto); font: inherit; }
+label.origen input { width: 22px; height: 22px; min-height: 0; flex: none; }
+.opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; } .opciones button { text-align: left; overflow-wrap: anywhere; }
+input[type=file] { padding: 10px; height: auto; }
+.caja input { margin-top: 10px; }
+.repo.apagado .que { opacity: .6; } .repo .dir { font-size: 12px; overflow-wrap: anywhere; } .repos { margin-top: 4px; }
+.marca.comunidad { background: #3a2c0c; color: var(--ambar); } .marca.propio, .marca.autor { background: var(--panel2); color: var(--texto); }
+button.interruptor { width: 56px; min-height: 44px; padding: 0; border: 0; background: none; position: relative; } button.interruptor::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 30px; border-radius: 15px; background: #46536b; } button.interruptor.si::before { background: #16803c; } button.interruptor i { position: absolute; top: 10px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; } button.interruptor.si i { transform: translateX(26px); }
+.repo .que .rojo { color: var(--rojo); }

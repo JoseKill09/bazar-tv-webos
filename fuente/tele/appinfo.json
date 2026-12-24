@@ -1,0 +1,16 @@
+{
+  "id": "tv.bazar.app",
+  "version": "1.0.0",
+  "vendor": "Bazar TV",
+  "type": "web",
+  "main": "index.html",
+  "title": "Bazar TV",
+  "icon": "icono-80.png",
+  "largeIcon": "icono-130.png",
+  "splashBackground": "splash.png",
+  "iconColor": "#0b1220",
+  "bgColor": "#05070d",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredPermissions": ["ares.webos.cli", "applicationinstall.devmode"]
+}

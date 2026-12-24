@@ -1,0 +1,7 @@
+salida/
+publicar/
+__pycache__/
+*.pyc
+node_modules/
+tests/ui/capturas/
+tests/**/generado/

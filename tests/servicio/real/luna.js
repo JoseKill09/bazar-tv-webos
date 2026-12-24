@@ -1,0 +1,20 @@
+#!/usr/local/bin/node
+// Imitación de /usr/bin/luna-send-pub: parte las líneas largas por cualquier byte y mete ruido.
+const fs = require('fs'), [modo, ...r] = process.argv.slice(2), uri = modo === '-n' ? r[1] : r[0], p = JSON.parse(modo === '-n' ? r[2] : r[1]), F = '/tmp/luna.json';
+const e = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : { apps: [], caso: '' }, guarda = () => fs.writeFileSync(F, JSON.stringify(e));
+const trozos = async (t, n) => { const b = Buffer.from(t); for (let i = 0; i < b.length; i += n) { process.stdout.write(b.subarray(i, i + n)); await new Promise((s) => setTimeout(s, 2)); } };
+(async () => {
+  if (uri.endsWith('listApps')) return trozos(JSON.stringify({ returnValue: true, apps: e.apps.concat({ id: 'org.larga', version: '1.0.0', title: 'ñandú ' + '€'.repeat(3000) }) }) + '\n', 1001);
+  if (uri.endsWith('getSystemInfo')) return trozos('{"returnValue":true,"modelName":"M","firmwareVersion":"1","sdkVersion":"11.2.0"}\n', 7);
+  if (uri.endsWith('launch')) return trozos('{"returnValue":true}\n', 50);
+  const quita = uri.endsWith('remove'), n = (o, x = '\n') => trozos(JSON.stringify(o) + x, 13);
+  process.stderr.write('aviso '.repeat(30000)); await trozos('null\n5\n[]\nbasura\n', 5);
+  if (e.caso === 'rechaza') return n({ returnValue: false, errorText: 'Denied method call' });
+  await n({ returnValue: true, subscribed: true }); if (e.caso === 'corta') return;
+  await n({ details: { state: 'installing', packageId: p.id, texto: 'instalación €' } });
+  if (e.caso === 'falla') return n({ details: { state: 'install failed', errorCode: -5, reason: 'FAILED_IPKG_INSTALL' } });
+  if (!quita && !fs.existsSync(p.ipkUrl)) return n({ details: { errorCode: -1, reason: 'no existe' } });
+  e.apps = e.apps.filter((a) => a.id !== p.id).concat(quita ? [] : { id: p.id, version: '1.0.0', title: p.id }); guarda();
+  await n({ details: { state: quita ? 'removed' : 'installed' } }, e.caso === 'sinsalto' ? '' : '\n');
+  if (e.caso !== 'sinsalto') setTimeout(() => {}, 60000); // -i no termina solo
+})();
