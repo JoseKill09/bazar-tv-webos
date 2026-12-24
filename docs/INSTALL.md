@@ -1,5 +1,7 @@
 # Installation
 
+[← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
+
 The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the same steps in English and Spanish.
 
 ## 1. Enable Developer Mode
@@ -7,19 +9,29 @@ The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the
 1. Create a free account at the [LG developer site](https://webostv.developer.lge.com/).
 2. On the TV, install **Developer Mode** from the LG Content Store, sign in and turn **Dev Mode Status** on.
    The TV restarts.
-3. Open the Developer Mode app again and turn **Key Server** on. Note the TV's IP address and the passphrase.
+3. Open the Developer Mode app again and turn **Key Server** on. Leave it open and note the TV's
+   IP address and the 6-character passphrase (upper and lower case matter).
 
 ## 2. Install Bazar TV (only once)
 
 ### webOS Dev Manager (easiest)
 
-1. Install [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop/releases/latest) on an Android phone
-   (the file ending in `universal.apk`) or on a computer.
+The computer or phone must be on the same network as the TV.
+
+1. Install [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop/releases/latest) on a computer, or on an
+   Android phone (the file ending in `universal.apk`; the author has not tested the phone route yet).
 2. Add your TV using its IP address and the passphrase.
-3. Choose **Install** and select the `.ipk` downloaded from the
+3. Open **Apps**, choose **Install** and select the `.ipk` downloaded from the
    [latest release](https://github.com/JoseKill09/bazar-tv-webos/releases/latest).
 
+### Homebrew Channel
+
+If the TV already has Homebrew Channel, add this repository in its settings and install Bazar TV from its list:
+`https://josekill09.github.io/bazar-tv-webos/r.json`
+
 ### LG command line tools
+
+With LG's [webOS TV CLI](https://webostv.developer.lge.com/develop/tools/cli-installation) installed, name the TV `tv` when asked:
 
 ```sh
 ares-setup-device            # add the TV
@@ -31,8 +43,8 @@ ares-launch -d tv tv.bazar.app
 ## 3. Keep Developer Mode alive
 
 The Developer Mode session expires after a while, and the TV then removes sideloaded apps. In Bazar TV open
-**Settings → Your TV** and turn on **Keep it active**, or press **Renew now**. Do not rely on it blindly:
-check the remaining time now and then.
+**Settings → Your TV** and turn on **Keep it active**, or press **Renew now**. The same
+screen shows the time left; check it now and then.
 
 ## Updating
 

@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     c, p, errores = movil(412, 915)
     p.goto(url); p.wait_for_selector(".entrar"); revisa(p, "entrada"); p.screenshot(path=CAP + "m1-entrar.png")
     e = tele("movil/emparejar", {})["emparejando"]
-    p.fill(".pin", "000000" if e["pin"] != "000000" else "111111"); p.click("button:text-is('Conectar')"); p.wait_for_selector(".entrar .rojo"); ok("intentos" in p.inner_text(".entrar"), "PIN malo")
+    p.fill(".pin", "000000" if e["pin"] != "000000" else "111111"); p.click("button:text-is('Conectar')"); p.wait_for_selector(".entrar .rojo"); ok("restantes" in p.inner_text(".entrar"), "PIN malo")
     p.goto(e["url"]); p.wait_for_selector(".fila"); ok("#v=" not in p.url, "el código no queda en la dirección"); revisa(p, "catálogo"); p.screenshot(path=CAP + "m2-catalogo.png")
     n = p.locator(".fila").count(); ok(n > 10, f"catálogo con apps: {n}")
     p.fill("input[type=search]", "reloj"); ok(1 <= p.locator(".fila").count() < 5, "busca"); p.fill("input[type=search]", "")
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     p.click("#hoja button:has-text('Ver novedades')"); p.wait_for_selector("#hoja .largo >> nth=1"); ok(True, "novedades")
     p.click("#hoja button:has-text('Desinstalar')"); p.wait_for_selector("#dialogo:not([hidden])"); p.screenshot(path=CAP + "m4-dialogo.png"); p.click("#dialogo button.rojo"); p.wait_for_selector("#hoja button.fuerte:has-text('Instalar')", timeout=30000); ok(True, "desinstala desde el móvil")
     p.go_back(); ok(p.locator("#hoja").is_hidden(), "atrás cierra la ficha")
-    for k, t in (("actualizaciones", "Novedades"), ("mias", "Mis apps"), ("repos", "Repositorios")):
+    for k, t in (("actualizaciones", "Actualizar"), ("mias", "Mis apps"), ("repos", "Repositorios")):
         p.click(f"#menu button:has-text('{t}')"); p.wait_for_timeout(700); revisa(p, k); p.screenshot(path=CAP + f"m5-{k}.png")
     p.fill("input[type=url]", "127.0.0.1:9000/no-esta.json"); p.click("button:has-text('Añadir')"); p.wait_for_selector("#aviso.mal:not([hidden])"); ok("https" in p.inner_text("#aviso") or "No se pudo" in p.inner_text("#aviso"), "error al añadir: " + p.inner_text("#aviso"))
     p_si = ".repo .interruptor.si"; antes = p.locator(p_si).count(); p.locator(p_si).first.click(); p.wait_for_timeout(900); ok(p.locator(p_si).count() == antes - 1, "apaga un repositorio")

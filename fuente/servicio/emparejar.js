@@ -17,7 +17,7 @@ module.exports = class Emparejador {
     const ok = typeof codigo === 'string' && codigo ? igual(codigo, a.codigo) : igual(String(pin || '').replace(/\D/g, ''), a.pin);
     if (!ok) {
       if (--a.intentos <= 0) { this.abierto = null; return { error: 'Demasiados intentos. Genera otro código en la tele.' }; }
-      return { error: 'Código incorrecto. Quedan ' + a.intentos + ' intentos.' };
+      return { error: 'Código incorrecto. Intentos restantes: ' + a.intentos + '.' };
     }
     this.abierto = null;
     const token = crypto.randomBytes(32).toString('base64url');

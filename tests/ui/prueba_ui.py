@@ -262,6 +262,9 @@ def idiomas(nav): # cada idioma: que todo quepa y no quede español suelto
         p.evaluate("abreFicha(S.apps.find(a => a.instalada).id)"); t.espera("document.querySelector('[data-k=op-ocultar]')"); t.revisa(cod + " ficha"); t.foto(f"71-{cod}-ficha")
         sueltas = p.evaluate("[...document.querySelectorAll('#barra, #pie, .pantalla.activa .acciones, .pantalla.activa .chips, .pantalla.activa h3')].map(e => e.innerText).join(' ')")
         ok(not re.search(r"\b(Ajustes|Actualizar|Instalar|Desinstalar|Volver|Ocultar)\b", sueltas), cod + ": queda español: " + sueltas[:200])
+        ok(not re.search(r"\bve\(tr\(", open("/tmp/tele/tele.js").read()), cod + ": las secciones se abren por su nombre interno, no por el traducido")
+        for m in ("No se pudo leer: La conexión se cortó", "No se pudo leer: Tardó demasiado en responder", "El archivo está mal formado: se han recuperado 3 entradas", "Código incorrecto. Intentos restantes: 2.", "La tele no está en una red de casa", "desconocido"):
+            x = p.evaluate("m => tr(m)", m); ok(x != m and "cortó" not in x and "Tardó" not in x and "$" not in x, cod + ": mensaje traducido: " + x)
         t.cierra("idioma " + cod)
 
 def respaldo(nav): # copia de las apps: panel de Ajustes, restaurar y olvidar

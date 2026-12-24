@@ -1,5 +1,7 @@
 # FAQ and troubleshooting
 
+[← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
+
 **Do I need root?**
 No. Apps that need root are marked and cannot be installed.
 

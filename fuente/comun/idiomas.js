@@ -73,7 +73,7 @@ Prueba con otra categoría o quita algún filtro.|Try another category or remove
 Quitar filtros|Clear filters|Togli i filtri|Effacer les filtres
 Borrar|Clear|Cancella|Effacer
 Resultados|Results|Risultati|Résultats
-Ideas para empezar|Ideas to start|Idee per iniziare|Pour commencer
+Ideas para empezar|Ideas to get started|Idee per iniziare|Pour commencer
 Las más populares del catálogo|The most popular in the catalogue|Le più popolari del catalogo|Les plus populaires du catalogue
 Sin resultados|No results|Nessun risultato|Aucun résultat
 Ninguna app coincide con «|No app matches “|Nessuna app corrisponde a «|Aucune appli ne correspond à «
@@ -122,7 +122,6 @@ Tus apps, en su última versión|Your apps, on their latest version|Le tue app, 
 Cuando instales apps desde Bazar TV, sus versiones nuevas saldrán aquí.|When you install apps from Bazar TV, new versions will show here.|Quando installi app da Bazar TV, le nuove versioni appariranno qui.|Quand vous installez des applis depuis Bazar TV, les nouvelles versions apparaîtront ici.
 Puede que su repositorio la haya retirado o que lo hayas apagado.|Its repository may have removed it, or you turned it off.|Il repository potrebbe averla rimossa, o l'hai disattivato.|Son dépôt l'a peut-être retirée, ou vous l'avez désactivé.
 No se pudo completar|Could not finish|Impossibile completare|Impossible de terminer
-Es esta misma tienda: no puede instalarse a sí misma.|This is the store itself: it can't install itself.|È questo negozio: non può installare se stesso.|C'est la boutique elle-même : elle ne peut pas s'installer.
 Requiere root, y tu tele no lo tiene.|Needs root, and your TV doesn't have it.|Richiede il root, che la tua TV non ha.|Nécessite le root, que votre télé n'a pas.
 No es compatible con la versión de webOS de tu tele.|Not compatible with your TV's webOS version.|Non compatibile con la versione webOS della tua TV.|Incompatible avec la version webOS de votre télé.
 Versión|Version|Versione|Version
@@ -346,7 +345,6 @@ Conectar|Connect|Collega|Connecter
 En cola en la tele|Queued on the TV|In coda sulla TV|En attente sur la télé
 Nueva|New|Nuova|Nouvelle
 Abriendo en la tele|Opening on the TV|Apertura sulla TV|Ouverture sur la télé
-No vale|Not valid|Non valida|Inadaptée
 Sin conexión|Offline|Non connesso|Hors ligne
 Actualizando…|Updating…|Aggiornamento…|Mise à jour…
 Buscar apps|Search apps|Cerca app|Rechercher des applis
@@ -367,7 +365,6 @@ Sus apps dejarán de salir en el catálogo.|Its apps will leave the catalogue.|L
 Sí|On|Sì|Oui
 No|Off|No|Non
 ← Volver|← Back|← Indietro|← Retour
-Es esta misma tienda.|This is the store itself.|È questo negozio.|C'est la boutique elle-même.
 No es compatible con tu tele.|Not compatible with your TV.|Non compatibile con la tua TV.|Incompatible avec votre télé.
 Categoría guardada|Category saved|Categoria salvata|Catégorie enregistrée
 Sin huella: se te pedirá confirmación.|No checksum: you'll be asked to confirm.|Senza impronta: ti sarà chiesta conferma.|Sans empreinte : confirmation demandée.
@@ -476,6 +473,17 @@ Redirección a una conexión no segura|Redirected to an insecure connection|Rein
 Repositorio desconocido|Unknown repository|Repository sconosciuto|Dépôt inconnu
 respuesta demasiado grande|response too large|risposta troppo grande|réponse trop grande
 Respuesta ilegible de la tele|Unreadable reply from the TV|Risposta illeggibile dalla TV|Réponse illisible de la télé
+No se pudo leer|Could not read|Impossibile leggere|Lecture impossible
+Tardó demasiado en responder|It took too long to answer|Tempo di risposta scaduto|Délai de réponse dépassé
+No es un JSON válido|Not valid JSON|JSON non valido|JSON invalide
+La conexión se cortó|The connection dropped|La connessione si è interrotta|La connexion a été coupée
+desconocido|unknown|sconosciuto|inconnu
+La tele no está en una red de casa|The TV is not on a home network|La TV non è in una rete domestica|La télé n'est pas sur un réseau domestique
+Sesión no válida|Invalid session|Sessione non valida|Session invalide
+No existe|Not found|Non esiste|Introuvable
+La tele rechazó la orden|The TV rejected the command|La TV ha rifiutato il comando|La télé a refusé la commande
+Orden rechazada|Command rejected|Comando rifiutato|Commande refusée
+Se seguirá intentando sola cada pocos segundos.|It will keep retrying by itself every few seconds.|Riproverà da solo ogni pochi secondi.|Nouvelle tentative automatique toutes les quelques secondes.
 Solo se pueden quitar los repositorios que has añadido tú|You can only remove repositories you added|Puoi rimuovere solo i repository aggiunti da te|Seuls les dépôts ajoutés par vous peuvent être retirés
 `.split('\n')) {
   const f = l.split('|'); if (f.length === 4) TEXTOS.set(f[0], f[{ en: 1, it: 2, fr: 3 }[IDIOMA]]);
@@ -486,11 +494,14 @@ const PATRONES = [
   [/^No hay espacio en la tele: instalada ocupa (.+) y quedan (.+)\. No se ha descargado\.$/, 'Not enough space on the TV: installed it takes $1 and $2 are free. Not downloaded.', 'Spazio insufficiente sulla TV: installata occupa $1 e restano $2. Non scaricata.', 'Espace insuffisant sur la télé : installée elle occupe $1 et il reste $2. Non téléchargée.'],
   [/^No hay espacio en la tele: la descarga ya pesa (.+) y quedan (.+)\. No se ha descargado\.$/, 'Not enough space on the TV: the download alone is $1 and $2 are free. Not downloaded.', 'Spazio insufficiente sulla TV: il solo download pesa $1 e restano $2. Non scaricata.', 'Espace insuffisant sur la télé : le téléchargement pèse $1 et il reste $2. Non téléchargée.'],
   [/^El repositorio anuncia (.+) y ha llegado (.+): su ficha está mal\. No se ha instalado\.$/, 'The repository announces $1 but $2 arrived: its listing is wrong. Not installed.', 'Il repository indica $1 ma sono arrivati $2: la scheda è errata. Non installata.', 'Le dépôt annonce $1 mais $2 sont arrivés : sa fiche est fausse. Non installée.'],
-  [/^El paquete dice ser «(.*)» y no la app elegida\. No se ha instalado\.$/, 'The package says it is «$1», not the chosen app. Not installed.', 'Il pacchetto dice di essere «$1», non l\'app scelta. Non installata.', 'Le paquet dit être «$1» et non l\'appli choisie. Non installée.'],
+  [/^El paquete dice ser «(.*)» y no la app elegida\. No se ha instalado\.$/, 'The package says it is “$1”, not the chosen app. Not installed.', 'Il pacchetto dice di essere «$1», non l\'app scelta. Non installata.', 'Le paquet dit être «$1» et non l\'appli choisie. Non installée.'],
+  [/^Código incorrecto\. Intentos restantes: (\d+)\.$/, 'Wrong code. Attempts left: $1.', 'Codice errato. Tentativi rimasti: $1.', 'Code incorrect. Tentatives restantes : $1.'],
+  [/^El archivo está mal formado: se han recuperado (\d+) entradas$/, 'The file is malformed: $1 entries were recovered', 'Il file è malformato: recuperate $1 voci', 'Le fichier est mal formé : $1 entrées récupérées'],
 ];
 function tr(s) {
   if (IDIOMA === 'es' || typeof s !== 'string') return s;
   for (const [re, ...v] of PATRONES) if (re.test(s)) return s.replace(re, v[{ en: 0, it: 1, fr: 2 }[IDIOMA]]);
+  const pre = /^No se pudo leer: ([\s\S]+)$/.exec(s); if (pre) return tr('No se pudo leer') + ': ' + tr(pre[1]);
   const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), t = TEXTOS.get(m[2]);
   return t === undefined ? s : m[1] + t + m[3];
 }

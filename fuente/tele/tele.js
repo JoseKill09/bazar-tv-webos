@@ -76,7 +76,7 @@ function vacio(i, t, texto, ...botones) {
 const esqueleto = (texto) => ({ k: 'esqueleto', f: texto, crear: () => h('div', { c: 'esqueleto' }, h('div', { c: 'hueso grande' }, h('div', { c: 'girando' }), h('p', {}, texto)), h('div', { c: 'huesos bajos' }, ...Array.from({ length: 7 }, () => h('div', { c: 'hueso' }))), h('div', { c: 'huesos' }, ...Array.from({ length: 8 }, () => h('div', { c: 'hueso' })))) });
 // Estados comunes a las pantallas que necesitan el catálogo. null = hay catálogo.
 function sinCatalogo() {
-  if (!S.listo) return S.error ? vacio('nube', tr('La tienda no responde'), S.error + '. Se seguirá intentando sola cada pocos segundos.', boton(tr('Reintentar ahora'), 'reintentar', () => { S.error = ''; pinta(); sondea(); }, { i: 'girar', c: 'fuerte', primero: true })) : esqueleto(tr('Preparando la tienda…'));
+  if (!S.listo) return S.error ? vacio('nube', tr('La tienda no responde'), tr(S.error) + '. ' + tr('Se seguirá intentando sola cada pocos segundos.'), boton(tr('Reintentar ahora'), 'reintentar', () => { S.error = ''; pinta(); sondea(); }, { i: 'girar', c: 'fuerte', primero: true })) : esqueleto(tr('Preparando la tienda…'));
   if (S.apps.length) return null;
   if (S.estado.cargando) return esqueleto(tr('Descargando el catálogo de los repositorios…'));
   return vacio('nube', tr('No hay apps que enseñar'), tr('No se pudo leer ningún repositorio, o están todos apagados. Comprueba que la tele tiene internet y vuelve a intentarlo.'),
@@ -131,7 +131,7 @@ function pintaBarra() {
   // Tarea en curso, a la vista desde cualquier pantalla
   const ts = enCurso(), t = ts.find((x) => x.estado !== 'espera') || ts[0], cola = t ? ts.length - 1 : 0, zona = $('.hueco-tarea', b);
   reconcilia(zona, t ? [{ k: 'tarea', f: 't', crear: () => h('div', { c: 'tarea', k: 'tarea', ok: () => { const x = enCurso()[0]; if (x && S.mapa.has(x.id)) abreFicha(x.id); else ve('actualizaciones'); } }, svg({ viewBox: '0 0 44 44', class: 'aro' }, ['circle', { cx: 22, cy: 22, r: 18 }], ['circle', { cx: 22, cy: 22, r: 18, pathLength: 100, class: 'lleno' }]), h('div', {}, h('strong'), h('em'))),
-    tras: (x) => { const sinPct = t.estado !== 'descargando'; x.classList.toggle('vueltas', sinPct); $('.lleno', x).style.strokeDasharray = (sinPct ? 25 : pct(t)) + ' 100'; $('strong', x).textContent = t.titulo || t.id; $('em', x).textContent = textoTarea(t) + (sinPct ? '' : ' · ' + pct(t) + ' %') + (cola ? ' · y ' + cola + tr(' más') : ''); } }]
+    tras: (x) => { const sinPct = t.estado !== 'descargando'; x.classList.toggle('vueltas', sinPct); $('.lleno', x).style.strokeDasharray = (sinPct ? 25 : pct(t)) + ' 100'; $('strong', x).textContent = t.titulo || t.id; $('em', x).textContent = textoTarea(t) + (sinPct ? '' : ' · ' + pct(t) + ' %') + (cola ? ' ' + tr('(y {x} más)').replace('{x}', cola) : ''); } }]
     : []);
 }
 function entra(id) {
@@ -199,7 +199,7 @@ const piezas = {
     p.push({ k: 'chips', f: JSON.stringify([cats, fama.length]), crear: () => h('div', { c: 'chips', 'data-sx': true, 'data-zona': true, 'data-bloque': true }, chip(tr('Todas'), fama.length, 'cat:todas', () => veCatalogo('todas'), undefined, 'rejilla'), ...cats.map(([c, n]) => chip(nombreCat(c), n, 'cat:' + c, () => veCatalogo(c)))) });
     if (nuevas.length) p.push(carrusel('nuevas', tr('Nuevo desde tu última visita'), nuevas, () => veCatalogo('todas')));
     p.push(carrusel('pop', tr('Más populares'), fama, () => veCatalogo('todas')));
-    if (act.length) p.push(carrusel('act', tr('Actualizaciones'), act, () => ve(tr('actualizaciones'))));
+    if (act.length) p.push(carrusel('act', tr('Actualizaciones'), act, () => ve('actualizaciones')));
     for (const [c, n] of cats) p.push(carrusel('c-' + c, nombreCat(c), fama.filter((a) => a.cat === c), () => veCatalogo(c)));
     return p;
   },
@@ -551,13 +551,13 @@ const actualizaTodo = () => unaVez('todo', async () => {
   let bien = 0, sin = 0; const mal = []; S.subiendo = true; pinta();
   try { for (const a of l) try { if (a.sinHuella) { sin++; continue; } await api('POST', 'instalar', { id: a.id }); bien++; } catch (e) { if (e.codigo === 409) { sin++; S.sinHuella.add(a.id); } else if (e.red) throw e; else mal.push(titulo(a) + ': ' + e.message); } }
   finally { S.subiendo = false; await sondea(); }
-  aviso([bien ? cuantas(bien, tr('actualización en cola'), tr('actualizaciones en cola')) : tr('No se ha puesto nada en cola'), sin ? cuantas(sin, tr('omitida'), tr('omitidas')) + tr(' por no tener huella: ') + (sin === 1 ? tr('actualízala con su botón') : tr('actualízalas una a una')) : '', mal.length ? mal[0] + (mal.length > 1 ? ' (y ' + (mal.length - 1) + ' más)' : '') : ''].filter(Boolean).join('. '), mal.length || !bien ? 'mal' : sin ? 'info' : 'bien', 8000);
+  aviso([bien ? cuantas(bien, tr('actualización en cola'), tr('actualizaciones en cola')) : tr('No se ha puesto nada en cola'), sin ? cuantas(sin, tr('omitida'), tr('omitidas')) + tr(' por no tener huella: ') + (sin === 1 ? tr('actualízala con su botón') : tr('actualízalas una a una')) : '', mal.length ? mal[0] + (mal.length > 1 ? ' ' + tr('(y {x} más)').replace('{x}', mal.length - 1) : '') : ''].filter(Boolean).join('. '), mal.length || !bien ? 'mal' : sin ? 'info' : 'bien', 8000);
 });
 const RAZONES = { sinhuella: tr('sin huella: instálala desde su ficha'), sincatalogo: tr('ya no está en ningún repositorio'), root: tr('necesita root'), incompatible: tr('no es compatible con esta tele') };
-const nombres = (l) => l.slice(0, 6).map((x) => '«' + x.titulo + '»').join(', ') + (l.length > 6 ? ' y ' + (l.length - 6) + tr(' más') : '');
+const nombres = (l) => l.slice(0, 6).map((x) => '«' + x.titulo + '»').join(', ') + (l.length > 6 ? ' ' + tr('(y {x} más)').replace('{x}', l.length - 6) : '');
 const restaura = () => unaVez('copia', async () => {
   const l = (await api('GET', 'copia')).faltan, van = l.filter((x) => x.estado === 'lista'), no = l.filter((x) => x.estado !== 'lista');
-  const porque = no.slice(0, 4).map((x) => '«' + x.titulo + '» (' + RAZONES[x.estado] + ')').join(', ') + (no.length > 4 ? ' y ' + (no.length - 4) + tr(' más') : '');
+  const porque = no.slice(0, 4).map((x) => '«' + x.titulo + '» (' + RAZONES[x.estado] + ')').join(', ') + (no.length > 4 ? ' ' + tr('(y {x} más)').replace('{x}', no.length - 4) : '');
   if (!van.length) return aviso(no.length ? tr('No se puede restaurar sola: ') + porque : tr('No falta ninguna app'), 'info', 8000);
   if (!await dialogo('bajar', tr('¿Restaurar ') + cuantas(van.length, tr('app'), tr('apps')) + '?', tr('Se instalarán ') + nombres(van) + '.' + (no.length ? tr(' Se quedan fuera: ') + porque + '.' : ''), tr('Restaurar'))) return;
   const r = await api('POST', 'restaurar', {});

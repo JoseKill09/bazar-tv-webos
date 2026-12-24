@@ -10,6 +10,5 @@ For code changes:
 - User-facing text is written in Spanish inside `tr('…')`, with its English, Italian and French translations in
   `fuente/comun/idiomas.js`.
 - Run `python3 tests/servicio/ejecutar.py` and `tests/ui/lanzar.sh prueba_ui.py` before opening a pull request.
-- Do not use real movie, series or game titles in tests or screenshots.
 
 By contributing you agree that your work is published under the GPL-3.0.

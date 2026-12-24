@@ -23,9 +23,9 @@
         "rootRequired": false,
         "ipkUrl": "https://github.com/JoseKill09/bazar-tv-webos/releases/download/v1.0/bazar-tv.ipk",
         "ipkHash": {
-          "sha256": "593a615a0018569a608fcc06725c5c27457b03e6c35fa7ab0428f1a32ea88605"
+          "sha256": "ab57f2e5abb1bbb97280ee70a5732c559fd88bdb30d104ef501ae29f56b8aede"
         },
-        "ipkSize": 591400
+        "ipkSize": 592334
       }
     }
   ]

@@ -4,7 +4,7 @@
 
 **The unofficial webOS app store for LG TVs. Browse, install and update homebrew apps from the sofa. No root.**
 
-[**Install guide**](https://josekill09.github.io/bazar-tv-webos/) · [Guía en español](https://josekill09.github.io/bazar-tv-webos/) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
+[**Install guide**](https://josekill09.github.io/bazar-tv-webos/) · [Guía en español](https://josekill09.github.io/bazar-tv-webos/?lang=es) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 
 [![Latest release](https://img.shields.io/github/v/release/JoseKill09/bazar-tv-webos?style=for-the-badge&label=Download&color=2ea44f)](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/JoseKill09/bazar-tv-webos/total?style=for-the-badge&label=Downloads&color=2b3240)](https://github.com/JoseKill09/bazar-tv-webos/releases)
@@ -15,22 +15,21 @@
 </div>
 
 Bazar TV gathers homebrew repositories for LG smart TVs into one catalogue you can browse with the remote or
-the pointer: install, update and remove IPK apps directly on the TV. It is not affiliated with LG Electronics
-or with any of the repositories it reads.
+the pointer: install, update and remove IPK apps directly on the TV.
 
 ## Features
 
 - **One catalogue** with over 500 apps, built from the webOS Homebrew repository plus about 200 author and
   community repositories. Add your own.
 - **Updates** with release notes, "Update all", version pinning and rollback to the previous version.
-- **Keeps itself up to date**: each time it opens it checks this repository and offers the new version.
+- **Keeps itself up to date**: each time it opens it looks for a new release here and offers to install it.
 - **Checks for you**: free space, root requirement and webOS compatibility before downloading, and the SHA-256
-  checksum before installing.
+  checksum before installing. If the repository publishes no checksum, it asks you first.
 - **Survives Developer Mode resets**: your app list is backed up and can be restored; optionally renews the session for you.
 - **Phone companion** (a web page served by the TV, no app to install): browse, install, manage your
   repositories, and send any IPK by link, GitHub repository or file.
-- Three text sizes, so the interface can be read comfortably from the sofa.
 - Categories, search, hide apps, sort by size.
+- Three text sizes for reading from a distance.
 - English, Español, Italiano, Français.
 
 | Catalogue | App page |
@@ -55,7 +54,8 @@ or with any of the repositories it reads.
 
 ## Install
 
-Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). An Android phone is enough; a computer works too.
+Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). You need a computer or an Android phone
+(the phone route has not been tested by the author yet).
 
 1. Enable Developer Mode on the TV.
 2. Download [`bazar-tv.ipk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk).
@@ -64,17 +64,18 @@ Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). A
 
 Already using Homebrew Channel? Add this repository in its settings: `https://josekill09.github.io/bazar-tv-webos/r.json`
 
-From then on Bazar TV updates itself.
+From then on Bazar TV offers its own updates.
 
 ## Good to know
 
-- Apps come from third parties. Bazar TV checks file integrity, **not** what an app does. Community repositories
-  are not reviewed; you can switch any of them off in Settings.
+- Apps come from third parties. Bazar TV checks that the file matches the published checksum,
+  **not** what the app does. Community repositories are not reviewed; you can switch any of them off in Settings.
 - Some apps need root and are marked as such; they are not installed.
 - Removing Developer Mode, or letting it expire, removes sideloaded apps. That is how webOS works.
 - The phone page uses plain HTTP inside your home network and is off by default.
-- No accounts and no telemetry. The TV only contacts the repositories, the app download sites, GitHub (release
-  notes and the download counter) and LG (Developer Mode renewal).
+- No accounts and no telemetry. Bazar TV only contacts the repositories, the sites that host the apps,
+  icons and screenshots, and GitHub (release notes and the download counter). Developer Mode is renewed through
+  the TV's own service, which talks to LG.
 
 ## Documentation
 
@@ -91,10 +92,23 @@ Needs Python 3 (and Docker for the tests).
 python3 herramientas/construir.py          # builds salida/tv.bazar.app_X.Y.Z.ipk
 python3 tests/servicio/ejecutar.py         # service tests
 tests/ui/lanzar.sh prueba_ui.py            # TV interface tests
+python3 tests/sim/lanzar.py --fondo        # simulated TV, needed by the phone tests
+RED="--network container:bazar-tv-sim" tests/ui/lanzar.sh prueba_movil.py
 ```
 
 Source file names and code comments are in Spanish (`fuente/tele` is the TV app, `fuente/servicio` the service).
 Issues and pull requests in English or Spanish are fine.
+
+## How it was made
+
+All of Bazar TV's code was written by [Claude](https://claude.com/claude-code), Anthropic's AI. The idea, the product decisions
+and the testing on a real TV are by [JoseKill09](https://github.com/JoseKill09).
+
+## Disclaimer
+
+Unofficial; not affiliated with or endorsed by LG Electronics or any of the repositories it reads. Bazar TV runs without
+root and does not modify the TV's system, but it installs third-party apps that it does not review. Provided without
+warranty: use it at your own risk.
 
 ## License
 

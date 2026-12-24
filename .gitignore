@@ -1,6 +1,4 @@
 salida/
-privado/
-publicar/
 __pycache__/
 *.pyc
 node_modules/

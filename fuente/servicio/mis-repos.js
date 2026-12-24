@@ -1,3 +1,2 @@
-// Tus repositorios, fijos dentro de la app: van en el IPK aunque la tele lo borre todo.
-// En una versión publicada va vacía.
+// Repositorios extra que se incluyen al compilar tu propia versión: [{ nombre, url }]. En la versión publicada va vacía.
 module.exports = [];

@@ -15,19 +15,9 @@ RESUMEN = "Unofficial webOS app store for LG TVs: browse, install and update hom
 
 
 def main():
-    # En la copia de trabajo, la release sale de la carpeta ya filtrada para publicar
-    if (RAIZ / "herramientas/exportar.py").exists():
-        subprocess.run([sys.executable, str(RAIZ / "herramientas/exportar.py")], check=True)
-        copia = RAIZ / "publicar"
-        subprocess.run([sys.executable, str(copia / "herramientas/publicar.py")], check=True, stdout=subprocess.DEVNULL)
-        shutil.rmtree(RAIZ / "salida/release", ignore_errors=True)
-        shutil.copytree(copia / "salida/release", RAIZ / "salida/release")
-        shutil.rmtree(copia / "salida")
-        print(f"Release pública preparada en {RAIZ / 'salida/release'}")
-        return
     mios = (RAIZ / "fuente/servicio/mis-repos.js").read_text()
     if not mios.rstrip().endswith("module.exports = [];"):
-        sys.exit("ERROR: fuente/servicio/mis-repos.js lleva tus repositorios; una versión pública tiene que ir con la lista vacía.")
+        sys.exit("ERROR: fuente/servicio/mis-repos.js debe llevar la lista vacía para publicar.")
     subprocess.run([sys.executable, str(RAIZ / "herramientas/construir.py")], check=True, stdout=subprocess.DEVNULL)
     v = json.loads((RAIZ / "fuente/tele/appinfo.json").read_text())["version"]
     ipk = RAIZ / "salida" / f"tv.bazar.app_{v}.ipk"

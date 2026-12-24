@@ -44,16 +44,14 @@ def main():
             if (c in info or c in ("main", "icon")) and not (app / str(info.get(c, "?"))).is_file(): error(f"appinfo.json: falta el archivo de «{c}» ({info.get(c)})")
         copia_servicio(serv)
         shutil.copy(FUENTE / "comun" / "idiomas.js", serv / "web")
-        if (RAIZ / "privado/mis-repos.js").exists(): shutil.copy(RAIZ / "privado/mis-repos.js", serv / "mis-repos.js")  # tus repositorios fijos: nunca se publican
-        copia = "-privada" if (RAIZ / "herramientas/exportar.py").exists() else ""  # la de trabajo no se confunde con la publicada
-        salida = RAIZ / "salida" / f"{APP}_{v}{copia}.ipk"; salida.parent.mkdir(exist_ok=True)
+        salida = RAIZ / "salida" / f"{APP}_{v}.ipk"; salida.parent.mkdir(exist_ok=True)
         empaquetar_ipk.main(app, salida, serv)
     b = salida.read_bytes(); nombres, p = [], 8
     while p < len(b):  # se relee lo escrito para comprobar el contenido final
         n = int(b[p + 48:p + 58])
         if b[p:p + 16].strip() == b"data.tar.gz": nombres = tarfile.open(fileobj=io.BytesIO(b[p + 60:p + 60 + n])).getnames()
         p += 60 + n + n % 2
-    mal = [x for x in nombres if re.search(r"futuro|tests?/|/\.[^/]|__pycache__", x[1:])]
+    mal = [x for x in nombres if re.search(r"tests?/|/\.[^/]|__pycache__", x[1:])]
     if mal or not any(x.endswith("/Exo2-OFL.txt") for x in nombres): error(f"contenido inesperado en el IPK: {mal}")
     h = hashlib.sha256(b).hexdigest(); salida.with_name(salida.name + ".sha256").write_text(f"{h}  {salida.name}\n")
     print("\n".join(sorted(nombres))); print("sha256", h)

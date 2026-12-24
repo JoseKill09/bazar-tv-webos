@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ejecuta en la tele la orden pasada como argumento (usuario prisoner, sin root).
-# Configuración: TV_IP (y, si hace falta, TV_KEY) en el entorno o en ~/.config/webos-tv/env
+# Necesita el modo desarrollador. Configuración: TV_IP (y, opcional, TV_KEY: la clave SSH que da Key Server) en el entorno o en ~/.config/webos-tv/env
 D="$HOME/.config/webos-tv"
 [ -f "$D/env" ] && . "$D/env"
 : "${TV_IP:?Falta TV_IP: la dirección de tu tele}"

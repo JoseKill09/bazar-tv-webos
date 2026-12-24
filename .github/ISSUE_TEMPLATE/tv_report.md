@@ -1,7 +1,6 @@
 ---
 name: It works (or not) on my TV
 about: Help us list supported models
-labels: compatibility
 ---
 
 **TV model:**

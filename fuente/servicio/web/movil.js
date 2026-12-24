@@ -120,13 +120,13 @@ function icono(a) {
 function fila(a, sub, boton) {
   return h('div', { c: 'fila' }, icono(a), h('button', { c: 'que', ok: () => abre(a.id) }, h('strong', {}, a.titulo, a.nueva && h('span', { c: 'marca' }, tr('Nueva'))), h('span', {}, sub)), boton);
 }
-const botonDe = (a) => (a.actualiza ? h('button', { c: 'fuerte', ok: () => instala(a) }, tr('Actualizar')) : a.instalada ? h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')) : !a.root && a.compatible !== false ? h('button', { ok: () => instala(a) }, tr('Instalar')) : h('span', { c: 'suave' }, a.root ? 'Root' : tr('No vale')));
-const VISTAS = [['catalogo', tr('Catálogo')], ['actualizaciones', tr('Novedades')], ['mias', tr('Mis apps')], ['ipk', 'IPK'], ['repos', tr('Repositorios')]];
+const botonDe = (a) => (a.actualiza ? h('button', { c: 'fuerte', ok: () => instala(a) }, tr('Actualizar')) : a.instalada ? h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')) : !a.root && a.compatible !== false ? h('button', { ok: () => instala(a) }, tr('Instalar')) : h('span', { c: 'suave' }, a.root ? 'Root' : tr('No compatible')));
+const VISTAS = [['catalogo', tr('Catálogo')], ['actualizaciones', tr('Actualizar')], ['mias', tr('Mis apps')], ['ipk', 'IPK'], ['repos', tr('Repositorios')]];
 const porActualizar = () => S.apps.filter((a) => a.actualiza).sort((a, b) => (a.id === 'tv.bazar.app') - (b.id === 'tv.bazar.app')); // la tienda, al final: al instalarse se cierra
 function cabeza() {
   const sub = S.cortada ? tr('Sin conexión') : S.estado && S.estado.cargando ? tr('Actualizando…') : S.estado && S.estado.info && S.estado.info.modelName ? S.estado.info.modelName : '';
   const s = $('#cab small'); if (s && s.textContent !== sub) s.textContent = sub;
-  const b = $('#menu').children[1], n = porActualizar().length; if (b) b.textContent = tr('Novedades') + (n ? ' (' + n + ')' : '');
+  const b = $('#menu').children[1], n = porActualizar().length; if (b) b.textContent = tr('Actualizar') + (n ? ' (' + n + ')' : '');
 }
 function ve(v) {
   S.vista = v; S.tope = 40; scrollTo(0, 0); monta(); pinta();
@@ -237,7 +237,7 @@ function pinta() {
       h('h2', {}, tr('Instaladas') + ' (' + (ins.length + S.sueltas.length) + ')'),
       h('div', { c: 'botones' }, S.estado && S.estado.espacio ? h('span', { c: 'suave' }, tr('Quedan libres en la tele: ') + (tam(S.estado.espacio.libre) || '0 kB')) : '', h('button', { ok: () => { S.porTam = !S.porTam; pinta(); } }, S.porTam ? tr('Ordenar por nombre') : tr('Ordenar por tamaño'))),
       ...ins.map((a) => fila(a, [conV(a.instalada), a.ocupa ? tam(a.ocupa) : '', a.fijada ? tr('fijada') : ''].filter(Boolean).join(' · '), botonDe(a))),
-      ...[...S.sueltas].sort(orden_).map((a) => h('div', { c: 'fila' }, icono(a), h('div', { c: 'que' }, h('strong', {}, a.titulo), h('span', {}, [conV(a.version), a.ocupa ? tam(a.ocupa) : '', tr('fuera del catálogo')].filter(Boolean).join(' · '))), h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')), h('button', { c: 'rojo', ok: () => quita(a) }, tr('Quitar')))));
+      ...[...S.sueltas].sort(orden_).map((a) => h('div', { c: 'fila' }, icono(a), h('div', { c: 'que' }, h('strong', {}, a.titulo), h('span', {}, [conV(a.version), a.ocupa ? tam(a.ocupa) : '', tr('fuera del catálogo')].filter(Boolean).join(' · '))), h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')), h('button', { c: 'rojo', ok: () => quita(a) }, tr('Desinstalar')))));
   } else pintaRepos(v);
 }
 

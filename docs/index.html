@@ -24,7 +24,7 @@
 <section class="hero">
   <div>
     <h1><span lang="en">The app store your LG TV was missing</span><span lang="es">La tienda de apps que le faltaba a tu tele LG</span></h1>
-    <p class="lead"><span lang="en">Hundreds of homebrew apps for webOS, installed and updated from the sofa. No root. Setting it up takes four steps, and a phone is enough.</span><span lang="es">Cientos de apps libres para webOS, que se instalan y actualizan desde el sofá. Sin root. Se prepara en cuatro pasos y basta con un móvil.</span></p>
+    <p class="lead"><span lang="en">Hundreds of homebrew apps for webOS, installed and updated from the sofa. No root. Setting it up takes four steps, from a computer or an Android phone.</span><span lang="es">Cientos de apps homebrew para webOS, que se instalan y actualizan desde el sofá. Sin root. Se prepara en cuatro pasos, desde un ordenador o un móvil Android.</span></p>
     <p class="actions"><a class="btn" href="#install"><span lang="en">Install it</span><span lang="es">Instalarla</span></a><a class="btn quiet" href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk"><span lang="en">Download the IPK</span><span lang="es">Descargar el IPK</span></a></p>
   </div>
   <img class="shot" src="img/home.png" width="1920" height="1080" alt="Bazar TV home screen on an LG TV">
@@ -54,23 +54,24 @@
     <div role="tabpanel" id="p-android" aria-labelledby="t-android">
       <ol>
         <li><span lang="en">Connect the phone to the same Wi-Fi as the TV.</span><span lang="es">Conecta el móvil a la misma Wi-Fi que la tele.</span></li>
-        <li><span lang="en">Install <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>: on that page, download the file ending in <code>universal.apk</code>. It is a free tool by the webOS Homebrew project.</span><span lang="es">Instala <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>: en esa página, descarga el archivo que acaba en <code>universal.apk</code>. Es una herramienta gratuita del proyecto webOS Homebrew.</span></li>
+        <li><span lang="en">Install <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>: on that page, download the file ending in <code>universal.apk</code>. It is a free tool by the webOS Homebrew project. The author has not tested this route yet: if it fails, use a computer.</span><span lang="es">Instala <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>: en esa página, descarga el archivo que acaba en <code>universal.apk</code>. Es una herramienta gratuita del proyecto webOS Homebrew. El autor aún no ha probado esta vía: si falla, usa un ordenador.</span></li>
         <li><span lang="en"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">Download Bazar TV</a> (<code>bazar-tv.ipk</code>).</span><span lang="es"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">Descarga Bazar TV</a> (<code>bazar-tv.ipk</code>).</span></li>
         <li><span lang="en">In Dev Manager, add your TV with the IP address and passphrase from step 2, then choose to install an app and pick <code>bazar-tv.ipk</code>.</span><span lang="es">En Dev Manager, añade tu tele con la IP y la clave del paso 2, elige instalar una app y selecciona <code>bazar-tv.ipk</code>.</span></li>
       </ol>
     </div>
-    <div role="tabpanel" id="p-pc" aria-labelledby="t-pc" hidden>
+    <div role="tabpanel" id="p-pc" aria-labelledby="t-pc">
       <ol>
         <li><span lang="en">Install <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a> for Windows, macOS or Linux.</span><span lang="es">Instala <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a> para Windows, macOS o Linux.</span></li>
         <li><span lang="en"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">Download Bazar TV</a>.</span><span lang="es"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">Descarga Bazar TV</a>.</span></li>
         <li><span lang="en">Add the TV with its IP address and passphrase, open <strong>Apps</strong>, choose <strong>Install</strong> and pick the file.</span><span lang="es">Añade la tele con su IP y su clave, abre <strong>Apps</strong>, pulsa <strong>Install</strong> y elige el archivo.</span></li>
       </ol>
-      <p><span lang="en">Prefer the command line? LG's tools work too:</span><span lang="es">¿Prefieres la terminal? También sirven las herramientas de LG:</span></p>
+      <p><span lang="en">Prefer the command line? LG's <a href="https://webostv.developer.lge.com/develop/tools/cli-installation">webOS TV CLI</a> works too. Name the TV <code>tv</code> when asked:</span><span lang="es">¿Prefieres la terminal? También sirve la <a href="https://webostv.developer.lge.com/develop/tools/cli-installation">CLI de webOS TV</a> de LG. Llama <code>tv</code> a la tele cuando te lo pida:</span></p>
       <pre><code>ares-setup-device
-ares-novacom --device tv --getkey
-ares-install --device tv bazar-tv.ipk</code></pre>
+ares-novacom --getkey -d tv
+ares-install -d tv bazar-tv.ipk
+ares-launch -d tv tv.bazar.app</code></pre>
     </div>
-    <div role="tabpanel" id="p-hb" aria-labelledby="t-hb" hidden>
+    <div role="tabpanel" id="p-hb" aria-labelledby="t-hb">
       <p><span lang="en">If the TV already has Homebrew Channel, you do not need anything else. Open its settings, choose <strong>Add repository</strong> and enter:</span><span lang="es">Si la tele ya tiene Homebrew Channel, no necesitas nada más. Abre sus ajustes, elige <strong>Add repository</strong> y escribe:</span></p>
       <pre><code>https://josekill09.github.io/bazar-tv-webos/r.json</code></pre>
       <p><span lang="en">Bazar TV then appears in its list.</span><span lang="es">Bazar TV aparecerá en su lista.</span></p>
@@ -78,7 +79,7 @@ ares-install --device tv bazar-tv.ipk</code></pre>
   </article>
   <article>
     <h2><b>4</b><span lang="en">Open Bazar TV and keep it alive</span><span lang="es">Abre Bazar TV y mantenla activa</span></h2>
-    <p><span lang="en">Bazar TV is now among your TV's apps, and it updates itself from there. Developer Mode expires after a while, and the TV then deletes the apps you installed this way. Go to <strong>Settings → Your TV</strong> and turn on <strong>Keep it active</strong> so Bazar TV renews it for you.</span><span lang="es">Bazar TV ya está entre las apps de la tele, y desde ahí se actualiza sola. El modo desarrollador caduca al cabo de un tiempo y la tele borra entonces las apps instaladas así. Entra en <strong>Ajustes → Tu tele</strong> y activa <strong>Mantenerlo activo</strong> para que Bazar TV lo renueve.</span></p>
+    <p><span lang="en">Bazar TV is now among your TV's apps, and it offers its own updates when you open it. Developer Mode expires after a while, and the TV then deletes the apps you installed this way. Go to <strong>Settings → Your TV</strong> and turn on <strong>Keep it active</strong> so Bazar TV renews it for you.</span><span lang="es">Bazar TV ya está entre las apps de la tele, y al abrirla te ofrece sus actualizaciones. El modo desarrollador caduca al cabo de un tiempo y la tele borra entonces las apps instaladas así. Entra en <strong>Ajustes → Tu tele</strong> y activa <strong>Mantenerlo activo</strong> para que Bazar TV lo renueve.</span></p>
   </article>
 </section>
 
@@ -87,19 +88,19 @@ ares-install --device tv bazar-tv.ipk</code></pre>
   <img src="img/phone-repositories.png" width="1082" height="2202" loading="lazy" alt="Bazar TV on a phone: repositories">
   <div>
     <h2><span lang="en">Then control it from your phone</span><span lang="es">Después, contrólala desde el móvil</span></h2>
-    <p><span lang="en">On the TV, open <strong>Settings → Phone</strong> and scan the QR code. Any phone works, iPhone included, with nothing to install. Browse the catalogue, manage repositories or send an IPK file straight to the TV.</span><span lang="es">En la tele, abre <strong>Ajustes → Teléfono</strong> y escanea el código QR. Sirve cualquier móvil, también iPhone, sin instalar nada. Explora el catálogo, gestiona los repositorios o envía un IPK directamente a la tele.</span></p>
+    <p><span lang="en">On the TV, open <strong>Settings → Phone</strong>, turn on <strong>Phone connection</strong>, press <strong>Show code</strong> and scan the QR code. Any phone works, iPhone included, with nothing to install. Browse the catalogue, manage repositories or send an IPK file straight to the TV.</span><span lang="es">En la tele, abre <strong>Ajustes → Teléfono</strong>, enciende <strong>Conexión con el móvil</strong>, pulsa <strong>Mostrar código</strong> y escanea el código QR. Sirve cualquier móvil, también iPhone, sin instalar nada. Explora el catálogo, gestiona los repositorios o envía un IPK directamente a la tele.</span></p>
   </div>
 </section>
 
 <section class="faq">
   <h2><span lang="en">If something goes wrong</span><span lang="es">Si algo falla</span></h2>
   <details><summary><span lang="en">Dev Manager cannot connect to the TV</span><span lang="es">Dev Manager no conecta con la tele</span></summary><p><span lang="en">Check that both are on the same network, that the Developer Mode app is open with Key Server on, and that you typed the passphrase with the same upper and lower case. Guest Wi-Fi networks often block devices from seeing each other.</span><span lang="es">Comprueba que estén en la misma red, que la app Developer Mode siga abierta con Key Server encendido y que la clave tenga las mismas mayúsculas y minúsculas. Las redes Wi-Fi de invitados suelen impedir que los aparatos se vean.</span></p></details>
-  <details><summary><span lang="en">I only have an iPhone</span><span lang="es">Solo tengo un iPhone</span></summary><p><span lang="en">You need a computer, or someone's Android phone, for the first installation. After that the iPhone can do everything through the phone page.</span><span lang="es">Para la primera instalación necesitas un ordenador o el Android de alguien. Después, el iPhone puede hacerlo todo desde la web del móvil.</span></p></details>
-  <details><summary><span lang="en">My apps disappeared</span><span lang="es">Han desaparecido mis apps</span></summary><p><span lang="en">Developer Mode expired. Turn it on again, reinstall Bazar TV and restore your list from Settings → Your apps, if the backup survived.</span><span lang="es">El modo desarrollador ha caducado. Vuelve a activarlo, reinstala Bazar TV y recupera tu lista en Ajustes → Tus apps, si la copia sigue ahí.</span></p></details>
+  <details><summary><span lang="en">I only have an iPhone</span><span lang="es">Solo tengo un iPhone</span></summary><p><span lang="en">You need a computer, or someone's Android phone, for the first installation. After that you can browse, install and update apps from the iPhone.</span><span lang="es">Para la primera instalación necesitas un ordenador o el Android de alguien. Después, desde el iPhone puedes explorar, instalar y actualizar apps.</span></p></details>
+  <details><summary><span lang="en">My apps disappeared</span><span lang="es">Han desaparecido mis apps</span></summary><p><span lang="en">Developer Mode expired. Turn it on again, reinstall Bazar TV and restore your list from <strong>Settings → Your apps</strong>, if the backup survived.</span><span lang="es">El modo desarrollador ha caducado. Vuelve a activarlo, reinstala Bazar TV y recupera tu lista en <strong>Ajustes → Tus apps</strong>, si la copia sigue ahí.</span></p></details>
   <details><summary><span lang="en">Does it work on my TV?</span><span lang="es">¿Funciona en mi tele?</span></summary><p><span lang="en">It has only been tested on an LG 43NANO81 (webOS SDK 11.2.0). Older TVs may not run it. <a href="https://github.com/JoseKill09/bazar-tv-webos/issues">Tell us how it goes on yours</a>.</span><span lang="es">Solo se ha probado en una LG 43NANO81 (webOS SDK 11.2.0). Puede que no funcione en teles antiguas. <a href="https://github.com/JoseKill09/bazar-tv-webos/issues">Cuéntanos qué tal en la tuya</a>.</span></p></details>
 </section>
 </main>
-<footer><p><span lang="en">Free software under the GPL-3.0. Not affiliated with LG Electronics. Apps come from third parties.</span><span lang="es">Software libre con licencia GPL-3.0. Sin relación con LG Electronics. Las apps son de terceros.</span> <a href="https://github.com/JoseKill09/bazar-tv-webos">GitHub</a></p></footer>
+<footer><p><span lang="en">Free software under the GPL-3.0. Not affiliated with LG Electronics. Apps come from third parties.</span><span lang="es">Software libre con licencia GPL-3.0. Sin relación con LG Electronics. Las apps son de terceros.</span> <a href="https://github.com/JoseKill09/bazar-tv-webos">GitHub</a> · <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/PHONE.md"><span lang="en">Phone companion</span><span lang="es">Uso desde el móvil (en inglés)</span></a> · <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/FAQ.md"><span lang="en">FAQ</span><span lang="es">Preguntas frecuentes (en inglés)</span></a></p></footer>
 <script src="page.js"></script>
 </body>
 </html>
