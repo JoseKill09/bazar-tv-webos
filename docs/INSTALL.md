@@ -109,6 +109,9 @@ The session expires after about 1000 hours, and the TV then removes sideloaded a
 - On Android: **More → Notifications and session**, turn on **Renew the developer session**. The first time, turn Key Server on and
   type the 6 characters next to **Passphrase** (they are used once and not saved); turn it off again afterwards.
 
+If you renewed from the phone and the TV still shows the old hours, the session is renewed, but the TV does not update its counter until you restart it.
+This applies to LG's Developer Mode app and to **Settings → Your TV** in Bazar TV. After restarting, it should show close to 1000 hours.
+
 Use only one app to renew it. If the apps are already gone, restore them from **Settings → Your apps** on the TV, or from the phone.
 
 ## Updating

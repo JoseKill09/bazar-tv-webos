@@ -113,6 +113,10 @@ turn it off afterwards.
 
 ## Developer Mode session
 
+**I renewed the session from the phone, but the TV still shows the old hours.**
+That is normal: the session is renewed, but the TV does not update its counter until you restart it.
+This applies to LG's Developer Mode app and to **Settings → Your TV** in Bazar TV. After restarting, it should show close to 1000 hours.
+
 **Why do my apps disappear, and how do I renew the session?**
 LG's Developer Mode session runs out after about 1000 hours, and the TV then removes sideloaded apps. On the TV, **Settings → Your TV**
 has **Keep it active** and **Renew now**. In the Android app, open **More → Notifications and session**, turn on **Renew the developer
