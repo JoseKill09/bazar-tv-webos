@@ -15,7 +15,16 @@ The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the
 
 ## 2. Install Bazar TV (only once)
 
-### webOS Dev Manager (easiest)
+### Bazar TV app for Android (easiest)
+
+For Android 8.0 or newer. The app also guides you through step 1, so you can start here.
+
+1. Download [bazar-tv.apk](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk) on the phone and open it.
+   It is not on Google Play, so Android asks you to allow installing it.
+2. Connect the phone to the same Wi-Fi as the TV, open the app and choose **Phone and Bazar TV**.
+3. Follow its steps. It looks for the TV by itself, asks for the passphrase, and downloads and installs Bazar TV.
+
+### webOS Dev Manager
 
 The computer or phone must be on the same network as the TV.
 

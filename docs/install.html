@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Bazar TV on an LG TV: every way, step by step</title>
-<meta name="description" content="Every way to install Bazar TV on an LG webOS TV without root: Homebrew Channel, webOS Dev Manager, one command for Windows, macOS, Linux and Termux, or LG tools.">
+<meta name="description" content="Every way to install Bazar TV on an LG webOS TV without root: the Bazar TV app for Android, Homebrew Channel, webOS Dev Manager, one command for Windows, macOS, Linux and Termux, or LG tools.">
 <link rel="canonical" href="https://josekill09.github.io/bazar-tv-webos/install.html">
 <meta property="og:title" content="Install Bazar TV on an LG TV">
 <meta property="og:description" content="Browse, install and update homebrew apps on your LG TV. No root.">
@@ -23,9 +23,10 @@
 <main id="top" class="install">
   <h1><span lang="en">Install Bazar TV</span><span lang="es">Instalar Bazar TV</span></h1>
   <p class="lead"><span lang="en">All of these end the same way: Bazar TV on your TV. They go from the easiest to the most technical.</span><span lang="es">Todas acaban igual: con Bazar TV en tu tele. Van de la más fácil a la más técnica.</span></p>
-  <p class="note"><span lang="en">Before you start, the TV needs <a href="./#install">Developer Mode</a>, with <strong>Key Server</strong> on and its app open. Your phone or computer must be on the same network. With Homebrew Channel you need none of this.</span><span lang="es">Antes de empezar, la tele necesita el <a href="./#install">modo desarrollador</a>, con <strong>Key Server</strong> encendido y su app abierta. Tu móvil u ordenador debe estar en la misma red. Con Homebrew Channel no hace falta nada de esto.</span></p>
+  <p class="note"><span lang="en">Before you start, the TV needs <a href="./#install">Developer Mode</a>, with <strong>Key Server</strong> on and its app open. Your phone or computer must be on the same network. The Android app shows you how to do it, and with Homebrew Channel you need none of this.</span><span lang="es">Antes de empezar, la tele necesita el <a href="./#install">modo desarrollador</a>, con <strong>Key Server</strong> encendido y su app abierta. Tu móvil u ordenador debe estar en la misma red. La app de Android te enseña a hacerlo, y con Homebrew Channel no hace falta nada de esto.</span></p>
   <nav aria-label="Index">
     <ol class="ways">
+      <li><a href="#android"><strong><span lang="en">Bazar TV app for Android</span><span lang="es">App de Bazar TV para Android</span></strong><span lang="en">The simplest: from your phone (Android 8.0 or newer), with the whole process guided step by step.</span><span lang="es">La más sencilla: desde el móvil (Android 8.0 o posterior), con todo el proceso guiado paso a paso.</span></a></li>
       <li><a href="#homebrew"><strong>Homebrew Channel</strong><span lang="en">If your TV already has it. From the TV itself.</span><span lang="es">Si tu tele ya lo tiene. Desde la propia tele.</span></a></li>
       <li><a href="#dev-manager"><strong>webOS Dev Manager</strong><span lang="en">A free app with buttons, for Android, Windows, macOS and Linux.</span><span lang="es">Una app gratuita con botones, para Android, Windows, macOS y Linux.</span></a></li>
       <li><a href="#command"><strong><span lang="en">One command</span><span lang="es">Un solo comando</span></strong><span lang="en">Paste one line: it finds the TV, asks for the passphrase and installs the latest version.</span><span lang="es">Pega una línea: busca la tele, pide la clave e instala la última versión.</span></a></li>
@@ -34,8 +35,18 @@
     </ol>
   </nav>
   <div class="steps">
+    <article id="android">
+      <h2><b>1</b><span lang="en">Bazar TV app for Android</span><span lang="es">App de Bazar TV para Android</span></h2>
+      <p class="when"><span lang="en">The simplest: from your phone (Android 8.0 or newer), with the whole process guided step by step.</span><span lang="es">La más sencilla: desde el móvil (Android 8.0 o posterior), con todo el proceso guiado paso a paso.</span></p>
+      <ol>
+        <li><span lang="en"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk">Download the app</a> (<code>bazar-tv.apk</code>) on your phone and open the file. It is not on Google Play, so Android asks you to allow installing it.</span><span lang="es"><a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk">Descarga la app</a> (<code>bazar-tv.apk</code>) en el móvil y abre el archivo. No está en Google Play, así que Android te pedirá permiso para instalarla.</span></li>
+        <li><span lang="en">Connect the phone to the same Wi-Fi as the TV, open the app and choose <strong>Phone and Bazar TV</strong>.</span><span lang="es">Conecta el móvil a la misma Wi-Fi que la tele, abre la app y elige <strong>Móvil y Bazar TV</strong>.</span></li>
+        <li><span lang="en">Follow its steps. If Developer Mode is not on yet, it shows you how to turn it on. Then it looks for your TV by itself.</span><span lang="es">Sigue sus pasos. Si aún no tienes el modo desarrollador, te enseña a activarlo. Después busca tu tele por su cuenta.</span></li>
+        <li><span lang="en">Type the 6-character <strong>passphrase</strong> shown on the TV. The app downloads Bazar TV and installs it.</span><span lang="es">Escribe la clave de 6 caracteres (<strong>passphrase</strong>) que sale en la tele. La app descarga Bazar TV y la instala.</span></li>
+      </ol>
+    </article>
     <article id="homebrew">
-      <h2><b>1</b>Homebrew Channel</h2>
+      <h2><b>2</b>Homebrew Channel</h2>
       <p class="when"><span lang="en">If your TV already has it. From the TV itself.</span><span lang="es">Si tu tele ya lo tiene. Desde la propia tele.</span></p>
       <ol>
         <li><span lang="en">Open Homebrew Channel, go to its settings and choose <strong>Add repository</strong>.</span><span lang="es">Abre Homebrew Channel, entra en sus ajustes y elige <strong>Add repository</strong>.</span></li>
@@ -45,7 +56,7 @@
       <p><span lang="en">Bazar TV then appears in its list: install it from there.</span><span lang="es">Bazar TV aparecerá en su lista: instálala desde ahí.</span></p>
     </article>
     <article id="dev-manager">
-      <h2><b>2</b>webOS Dev Manager</h2>
+      <h2><b>3</b>webOS Dev Manager</h2>
       <p class="when"><span lang="en">A free app with buttons, for Android, Windows, macOS and Linux.</span><span lang="es">Una app gratuita con botones, para Android, Windows, macOS y Linux.</span></p>
       <ol>
         <li><span lang="en">Install <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>. On Android, download the file ending in <code>universal.apk</code>.</span><span lang="es">Instala <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a>. En Android, descarga el archivo que acaba en <code>universal.apk</code>.</span></li>
@@ -55,7 +66,7 @@
       </ol>
     </article>
     <article id="command">
-      <h2><b>3</b><span lang="en">One command</span><span lang="es">Un solo comando</span></h2>
+      <h2><b>4</b><span lang="en">One command</span><span lang="es">Un solo comando</span></h2>
       <p class="when"><span lang="en">Paste one line: it finds the TV, asks for the passphrase and installs the latest version.</span><span lang="es">Pega una línea: busca la tele, pide la clave e instala la última versión.</span></p>
       <h3>Windows (PowerShell)</h3>
       <div class="cmd"><pre><code>irm https://josekill09.github.io/bazar-tv-webos/install.ps1 | iex</code></pre><button data-copy><span lang="en">Copy</span><span lang="es">Copiar</span></button></div>
@@ -66,7 +77,7 @@
       <p><span lang="en">Running a script from the internet means trusting it, so you can read it first: <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/install.ps1">install.ps1</a>, <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/install.sh">install.sh</a>. It leaves nothing behind on your device.</span><span lang="es">Ejecutar un programa de internet es confiar en él, así que puedes leerlo antes: <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/install.ps1">install.ps1</a>, <a href="https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/install.sh">install.sh</a>. No deja nada en tu dispositivo.</span></p>
     </article>
     <article id="ai">
-      <h2><b>4</b><span lang="en">Ask an AI assistant</span><span lang="es">Pídeselo a una IA</span></h2>
+      <h2><b>5</b><span lang="en">Ask an AI assistant</span><span lang="es">Pídeselo a una IA</span></h2>
       <p class="when"><span lang="en">If you use Claude Code, or another AI that can run commands on your computer.</span><span lang="es">Si usas Claude Code u otra IA que pueda ejecutar órdenes en tu ordenador.</span></p>
       <p><span lang="en">Paste this, and review the commands it asks to run before accepting them. A chat in the browser cannot reach your TV.</span><span lang="es">Pega esto y revisa las órdenes que quiera ejecutar antes de aceptarlas. Un chat en el navegador no puede llegar a tu tele.</span></p>
       <div class="cmd"><pre><code><span lang="en">Install Bazar TV on my LG TV following https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/INSTALL.md
@@ -76,7 +87,7 @@ El modo desarrollador y Key Server ya están encendidos. Pídeme la IP de la tel
 Cuando termines, recuérdame que apague Key Server.</span></code></pre><button data-copy><span lang="en">Copy</span><span lang="es">Copiar</span></button></div>
     </article>
     <article id="lg-cli">
-      <h2><b>5</b><span lang="en">LG command line tools</span><span lang="es">Herramientas de LG</span></h2>
+      <h2><b>6</b><span lang="en">LG command line tools</span><span lang="es">Herramientas de LG</span></h2>
       <p class="when"><span lang="en">For developers who already use them.</span><span lang="es">Para desarrolladores que ya las usan.</span></p>
       <ol>
         <li><span lang="en">Install LG's <a href="https://webostv.developer.lge.com/develop/tools/cli-installation">webOS TV CLI</a> and <a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">download Bazar TV</a>.</span><span lang="es">Instala la <a href="https://webostv.developer.lge.com/develop/tools/cli-installation">CLI de webOS TV</a> de LG y <a href="https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk">descarga Bazar TV</a>.</span></li>
