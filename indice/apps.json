@@ -110,10 +110,21 @@
     "id": "com.ljam96.tailscale",
     "num": 1411713945
   },
+  "Luciano-Gert/webos-quick-menu": {
+    "cat": "system",
+    "id": "io.github.lucianogert.quickmenu",
+    "num": 1508105023,
+    "root": true
+  },
   "MarcelReichelt/lg-remote-branded-key-replacer": {
     "cat": "system",
     "id": "org.webosbrew.keyreplacer",
     "num": 1327614417
+  },
+  "Maurxp/GFNwebOS": {
+    "cat": "game",
+    "id": "io.github.gfnwebos",
+    "num": 1497135177
   },
   "Montydevil/Museio": {
     "cat": "multimedia",
@@ -349,6 +360,12 @@
     "id": "com.signage.tvplayer",
     "num": 1509288694
   },
+  "acuntex/takt": {
+    "cat": "multimedia",
+    "id": "com.github.acuntex.takt",
+    "num": 1463381823,
+    "root": true
+  },
   "affectman/rustylight": {
     "cat": "game",
     "id": "dev.rustylight.client",
@@ -385,6 +402,12 @@
     "cat": "streaming",
     "id": "com.xtrmiptv.app",
     "num": 1442719212
+  },
+  "andreswhr/octane-kick": {
+    "archivo": "_arm\\.ipk$",
+    "cat": "streaming",
+    "id": "io.github.andreswhr.octane.kick",
+    "num": 1497908886
   },
   "andrewmagness/webos-dispatcharr": {
     "cat": "homemedia",
@@ -496,6 +519,12 @@
     "num": 1471522128,
     "root": true
   },
+  "evilbananas/nightlight-webos": {
+    "cat": "utility",
+    "id": "org.nightlightwebos.app",
+    "num": 1456571402,
+    "root": true
+  },
   "fatgue/lg-vision-launcher": {
     "cat": "launcher",
     "id": "com.vision.launcher",
@@ -516,6 +545,11 @@
     "cat": "homemedia",
     "id": "tv.dtvplus.webos.overlay",
     "num": 1463499977
+  },
+  "foxi69/youtube-webos": {
+    "cat": "streaming",
+    "id": "io.github.foxi69.foxtended",
+    "num": 1409381107
   },
   "frandevaux/siesta": {
     "cat": "homemedia",
@@ -769,10 +803,38 @@
     "id": "com.qplaytv.app",
     "num": 1506275738
   },
+  "ohmybahgosh/LG-USB-2-ETH0": {
+    "cat": "utility",
+    "id": "org.ohmybahgosh.lgusb2eth0",
+    "num": 972362096,
+    "root": true
+  },
+  "ohmybahgosh/WEBOS-ENTWARE-INSTALLER": {
+    "cat": "system",
+    "id": "org.ohmybahgosh.entware",
+    "num": 974554886,
+    "root": true
+  },
+  "ohmybahgosh/WEBOS-FW-BLOCK": {
+    "cat": "system",
+    "id": "org.ohmybahgosh.fwblock",
+    "num": 1464823411,
+    "root": true
+  },
   "pabsi/lg-webos-fireplace": {
     "cat": "screensaver",
     "id": "com.fireplace.player",
     "num": 1505461014
+  },
+  "page437/webos-exit-game": {
+    "cat": "game",
+    "id": "io.github.page437.exitgame",
+    "num": 1508985289
+  },
+  "page437/webos-webradio": {
+    "cat": "multimedia",
+    "id": "io.github.page437.webradio",
+    "num": 1507630388
   },
   "pajretX/webos-doom-launcher": {
     "cat": "game",
@@ -834,6 +896,12 @@
     "cat": "utility",
     "id": "com.lgvpn.app",
     "num": 1499072301
+  },
+  "samyn92/aerial-home": {
+    "cat": "launcher",
+    "id": "io.github.samyn92.aerialhome",
+    "num": 1424761760,
+    "root": true
   },
   "sanchousmutant/cleaner_webos": {
     "cat": "system",
