@@ -3,9 +3,14 @@
 [← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
 
 **Do I need root?**
-Bazar TV does not need it. Apps that say they need root are marked; if your TV has no root you can still install them after a confirmation, but they might not work. Be aware that "does not need
-root" is what each repository declares about its own apps: Bazar TV cannot check it, so it is not a guarantee. If the TV
-itself is rooted, an app has far more reach than it would otherwise.
+Not for Bazar TV: LG's Developer Mode is enough. It depends on the app you want to install:
+- Apps that do not need root are the ones meant for a TV without it.
+- Apps that need root can be installed too, but if your TV has no root they might not work, or only in part. About 200 of the nearly 700 apps in the
+  catalogue ask for it (counted on 26 Dec 2026). Bazar TV marks them and asks you to confirm.
+- Some repositories do not say whether their app needs root. In that case the app's page tells you so.
+
+What each repository declares about its apps is not a guarantee: Bazar TV cannot check it. If the TV itself is rooted, an app has far more
+reach than it would otherwise. Bazar TV does not root your TV.
 
 **How did people install unofficial apps before, and what changes?**
 They were scattered over dozens of places: you searched GitHub project by project, or added to Homebrew Channel the repositories that
@@ -52,7 +57,7 @@ Yes: **Settings → Repositories**, or the Repositories tab on the phone. It mus
 
 **What is Bazar TV, and how is it different from other options?**
 It is one catalogue that merges the webOS Homebrew repository and about 200 author and community repositories (nearly 700 apps), with
-install, update and remove from the TV remote, an Android phone or an iPhone, and no root. Other tools install one file or read one
+install, update and remove from the TV remote, an Android phone or an iPhone, and Bazar TV itself needs no root. Other tools install one file or read one
 repository at a time. It is unofficial and has no relation with LG.
 
 **Is it the biggest catalogue?**

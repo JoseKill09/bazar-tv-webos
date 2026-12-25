@@ -10,6 +10,9 @@ the Android app, webOS Dev Manager, Homebrew Channel, one command, LG's command 
 You only do this once. Before, each unofficial app meant finding its project, or a repository that included it, and often sending the file to
 the TV yourself. Once Bazar TV is installed, you find, install and update them from the TV.
 
+**Root:** installing Bazar TV does not need it. From Bazar TV you can install apps that need no root and also apps that do, but without root on
+your TV those might not work. They are marked, and you get a warning first.
+
 ## 1. Enable Developer Mode
 
 1. Create a free account at the [LG developer site](https://webostv.developer.lge.com/).

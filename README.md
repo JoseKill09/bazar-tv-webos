@@ -2,7 +2,7 @@
 
 # Bazar TV
 
-**The unofficial webOS app store for LG TVs. Browse, install and update homebrew apps from the sofa. No root.**
+**The unofficial webOS app store for LG TVs. Browse, install and update homebrew apps from the sofa. Bazar TV itself needs no root.**
 
 [**Install guide**](https://josekill09.github.io/bazar-tv-webos/install.html) · [Home page](https://josekill09.github.io/bazar-tv-webos/) · [En español](https://josekill09.github.io/bazar-tv-webos/?lang=es) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 
@@ -20,7 +20,8 @@ the pointer: install, update and remove IPK apps directly on the TV.
 - **One unified catalogue**: the webOS Homebrew repository plus about 200 author and community repositories, nearly 700 apps. It is the
   largest unified catalogue of unofficial apps for LG TVs that we could find (December 2026).
 - **It keeps itself current**: new apps and versions appear without installing a new Bazar TV.
-- **No root**, no accounts, no telemetry.
+- **Bazar TV works without root.** You can install apps that need no root and also apps that ask for it; without root on your TV, those might not work.
+- No accounts, no telemetry.
 - **Three ways to use it**: on the TV with the remote (it does everything), with the Android app (optional, alone or alongside Bazar TV on the TV),
   or from an iPhone through a web page the TV serves.
 
@@ -87,9 +88,18 @@ Bazar TV also helps webOS projects get noticed, especially new ones. If you publ
 `bazar-tv-app` to your project. Once it is approved and the catalogue updates, it appears on the home screen of every user
 who already has Bazar TV, under **New since your last visit**, the next time they open it. [How to list your app](docs/DEVELOPERS.md).
 
+## Root: what you need to know
+
+- **Bazar TV itself does not need root**, only LG's Developer Mode.
+- **Apps that do not need root** are the ones meant for a TV without it.
+- **Apps that need root can be installed too**, but if your TV has no root they might not work, or only in part. About 200 of the nearly 700 apps in the
+  catalogue ask for it (counted on 26 Dec 2026).
+- Bazar TV marks them and warns you before installing. The information comes from each repository, and some do not say whether their app needs root.
+- Bazar TV does not root your TV.
+
 ## Requirements
 
-- An LG TV running webOS with **Developer Mode** enabled. Root is not needed.
+- An LG TV running webOS with **Developer Mode** enabled. Bazar TV does not need root; [some of the apps do](#root-what-you-need-to-know).
 - A reasonably recent webOS: the background service needs a modern Node.js on the TV.
   **Tested only on an LG 43NANO81 (webOS SDK 11.2.0).** Reports from other models are very welcome.
 
@@ -121,7 +131,6 @@ From then on Bazar TV offers its own updates.
   repositories (about 5 seconds on our TV, longer on a slow connection).
 - Apps come from third parties. Bazar TV checks that the file matches the published checksum,
   **not** what the app does. Community repositories are not reviewed; you can switch any of them off in Settings.
-- Some apps need root and are marked as such. Without root on your TV you can still install them after a warning, but they might not work.
 - Removing Developer Mode, or letting it expire, removes sideloaded apps. That is how webOS works.
 - The phone page uses plain HTTP inside your home network and is off by default.
 - No accounts and no telemetry. Bazar TV only contacts the repositories, the sites that host the apps,
@@ -175,4 +184,4 @@ Read the full [legal notice](DISCLAIMER.md#english) · [aviso legal en español]
 
 [GPL-3.0](LICENSE). The bundled Exo 2 font is under the [SIL Open Font License](fuente/comun/Exo2-OFL.txt).
 
-<sub>Keywords: webOS app store, LG TV app store, webOS TV homebrew store, Homebrew Channel alternative, IPK installer, developer mode, sideload apps on LG smart TV, no root.</sub>
+<sub>Keywords: webOS app store, LG TV app store, webOS TV homebrew store, Homebrew Channel alternative, IPK installer, developer mode, sideload apps on LG smart TV, works without root.</sub>
