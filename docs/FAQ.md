@@ -17,6 +17,12 @@ Icons and screenshots in the catalogue are loaded from the servers of each repos
 therefore shows your home IP address to them, as visiting any web page would. Apps are also downloaded from the
 authors' own servers or GitHub.
 
+**Why do I see so few apps the first time?**
+The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it reads
+the other repositories, about 200, and then the full catalogue available that day appears by itself, nearly 700 apps. On our TV it took about
+5 seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
+If it finishes and there are still few, check **Settings → Repositories** for errors.
+
 **My apps disappeared.**
 The Developer Mode session probably expired. Enable it again, reinstall Bazar TV and use
 **Settings → Your apps** to restore your backup, if the backup survived on the TV.

@@ -117,6 +117,8 @@ From then on Bazar TV offers its own updates.
 
 ## Good to know
 
+- The first time you open it you will see about 80 apps; the full catalogue, nearly 700, appears by itself when it finishes reading the
+  repositories (about 5 seconds on our TV, longer on a slow connection).
 - Apps come from third parties. Bazar TV checks that the file matches the published checksum,
   **not** what the app does. Community repositories are not reviewed; you can switch any of them off in Settings.
 - Some apps need root and are marked as such. Without root on your TV you can still install them after a warning, but they might not work.

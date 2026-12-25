@@ -95,6 +95,12 @@ app (**Scan QR**), or type the address and PIN. An iPhone or iPad needs no app: 
 Once Bazar TV is on the TV, you can turn **Key Server** off in the Developer Mode app. While it is on, the TV offers its
 (encrypted) SSH key to everyone on your network, protected only by the 6-character passphrase. You do not need it again to use Bazar TV.
 
+### The first time you open it
+
+The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it reads
+the other repositories, about 200, and then the full catalogue available that day appears by itself, nearly 700 apps. On our TV it took about
+5 seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
+
 ## 4. The Developer Mode session
 
 The session expires after about 1000 hours, and the TV then removes sideloaded apps. Renewing it is optional:
