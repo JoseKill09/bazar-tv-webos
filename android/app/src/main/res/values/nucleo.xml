@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del núcleo de la tienda: errores al leer repositorios y avisos de las novedades -->
+<resources>
+    <string name="nuc_sin_conexion">Couldn’t connect</string>
+    <string name="nuc_http">The server answered with error %1$s</string>
+    <string name="nuc_redireccion_insegura">It redirects to an insecure connection</string>
+    <string name="nuc_redirecciones">Too many redirects</string>
+    <string name="nuc_demasiado_grande">The response is too big</string>
+    <string name="nuc_tiempo">It took too long to answer</string>
+    <string name="nuc_sin_formato">It doesn’t look like a repository</string>
+    <string name="nuc_json_roto">The file is damaged</string>
+    <string name="nuc_ninguna_app">No app could be read</string>
+    <string name="nuc_enlace_no_seguro">The address must start with https://</string>
+    <string name="nuc_sin_ipk">There’s no .ipk file there</string>
+    <string name="nuc_no_leido">Couldn’t read it: %1$s</string>
+    <string name="nuc_descarga_cortada">The download was cut off</string>
+    <string name="nuc_sin_espacio">There’s not enough space on the phone</string>
+    <plurals name="nuc_rescate">
+        <item quantity="one">The file is malformed: %1$d entry was recovered</item>
+        <item quantity="other">The file is malformed: %1$d entries were recovered</item>
+    </plurals>
+    <string name="nuc_preliminar">Pre-release.</string>
+    <string name="nuc_con_copia">%1$s Showing the copy from %2$s.</string>
+    <string name="nuc_hace_menos_hora">less than an hour ago</string>
+    <string name="nuc_hace_horas">%1$d h ago</string>
+    <plurals name="nuc_hace_dias">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <string name="nuc_limite_github">GitHub has limited requests for a while.</string>
+    <string name="nuc_no_consulta">Couldn’t check the release notes.</string>
+    <string name="nuc_sin_notas">The author hasn’t written notes for these versions.</string>
+    <string name="nuc_sin_novedades">The author hasn’t published this app’s release notes.</string>
+</resources>

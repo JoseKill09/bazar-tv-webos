@@ -16,6 +16,6 @@ with tempfile.TemporaryDirectory(prefix="bazar-tests-") as t:
     base = ["docker", "run", "--rm", "--init", "--network", "none", "-v", f"{RAIZ}/fuente:/bazar/fuente:ro", "-v", f"{RAIZ}/tests:/bazar/tests:ro", "-v", f"{t}:/t:ro",
             "-e", "SIM_GENERADO=/t/generado", "-e", "SERVICIO=/t/servicio", "node:22-slim", "node", "--test", "--test-reporter=spec"]
     if len(sys.argv) > 1: base.append("--test-name-pattern=" + sys.argv[1])
-    for grupo in (["catalogo", "ipk", "novedades", "servicio", "ampliacion", "copia", "nuevo"], ["real/tele"]):
+    for grupo in (["catalogo", "ipk", "novedades", "servicio", "ampliacion", "copia", "nuevo", "raiz", "seguridad", "tanda2"], ["real/tele"]):
         fallos |= subprocess.call(base + [f"/bazar/tests/servicio/{g}.test.js" for g in grupo])
 sys.exit(1 if fallos else 0)

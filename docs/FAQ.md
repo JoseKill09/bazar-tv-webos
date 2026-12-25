@@ -3,7 +3,14 @@
 [← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
 
 **Do I need root?**
-No. Apps that need root are marked and cannot be installed.
+Bazar TV does not need it. Apps that say they need root are marked; if your TV has no root you can still install them after a confirmation, but they might not work. Be aware that "does not need
+root" is what each repository declares about its own apps: Bazar TV cannot check it, so it is not a guarantee. If the TV
+itself is rooted, an app has far more reach than it would otherwise.
+
+**Who can see that I use Bazar TV?**
+Icons and screenshots in the catalogue are loaded from the servers of each repository's author. Opening the catalogue
+therefore shows your home IP address to them, as visiting any web page would. Apps are also downloaded from the
+authors' own servers or GitHub.
 
 **My apps disappeared.**
 The Developer Mode session probably expired. Enable it again, reinstall Bazar TV and use

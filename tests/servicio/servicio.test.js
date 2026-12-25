@@ -16,11 +16,11 @@ caso('instala, actualiza, abre y quita', async (w, inicia) => {
 });
 caso('prioridad y seguimiento del repositorio de origen, también tras reiniciar', async (w, inicia) => {
   w.rutas['/1.json'] = { packages: [entrada('buena-1.0.0')] }; w.rutas['/2.json'] = { packages: [entrada('buena-1.2.0')] };
-  let S = await inicia(['/1.json', '/2.json']); A.equal((await mejor(S)).version, '1.0.0');
-  await instala(S, { id: B }); A.equal((await mejor(S)).actualiza, false, 'la copia más alta del segundo no se ofrece como actualización');
+  let S = await inicia(['/1.json', '/2.json']); A.equal((await mejor(S)).version, '1.2.0', 'a igual nivel, la versión más nueva');
+  await instala(S, { id: B, origen: (await S.get('app?id=' + B)).origenes.find((o) => o.version === '1.0.0').clave }); A.equal((await mejor(S)).actualiza, false, 'la copia más alta del segundo no se ofrece como actualización');
   const f = await S.get('app?id=' + B), otro = f.origenes.find((o) => o.version === '1.2.0'); A.equal(f.origenes.length, 2); A.ok(!('ipk' in otro) && otro.verificable);
   A.equal((await S.post('instalar', { id: B, origen: 'inventado' })).codigo, 400);
-  await instala(S, { id: B, origen: otro.clave }); A.equal((await mejor(S)).version, '1.2.0');
+  A.equal((await S.post('instalar', { id: B, origen: otro.clave })).d.codigo, 'origen', 'otro repositorio distinto al seguido pide confirmar'); await instala(S, { id: B, origen: otro.clave, otroOrigen: true }); A.equal((await mejor(S)).version, '1.2.0');
   w.rutas['/2.json'] = { packages: [entrada('buena-9.0.0')] }; await S.refresca(); A.equal((await mejor(S)).version, '9.0.0'); A.equal((await mejor(S)).actualiza, true);
   const base = S.base; await S.para(); S.parado = true; S = await inicia(['/1.json', '/2.json'], { base });
   A.equal((await mejor(S)).version, '9.0.0'); A.equal((await mejor(S)).instalada, '1.2.0');
@@ -52,12 +52,12 @@ caso('rechaza huella incorrecta, id interno distinto, archivo que no es IPK y de
   A.match((await S.post('instalar', { id: 'a.enorme' })).d.error, /espacio/);
   A.ok(!S.tele().diario.some(([q]) => q === 'instala'), 'nada de esto debe llegar al instalador');
 });
-caso('sin huella pide confirmación; root e incompatible se rechazan', async (w, inicia) => {
+caso('sin huella pide confirmación; root pide su propio aviso e incompatible se rechaza', async (w, inicia) => {
   w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0', {}, { ipkHash: undefined }), entrada('segunda-1.0.0', {}, { rootRequired: true }), entrada('tercera-1.0.0', { requirements: { webosRelease: '<11' } }), entrada('buena-1.0.0', {}, { id: 'tv.bazar.app' })] };
   const S = await inicia(['/r.json']);
-  for (const x of [undefined, false, 1, 'true']) A.equal((await S.post('instalar', { id: B, sinHuella: x })).codigo, 409);
+  for (const x of [undefined, false, 1, 'true']) { const r = await S.post('instalar', { id: B, sinHuella: x }); A.equal(r.codigo, 409); A.equal(r.d.codigo, 'huella'); }
   A.equal((await instala(S, { id: B, sinHuella: true })).estado, 'hecho');
-  A.match((await S.post('instalar', { id: 'org.ejemplo.segunda' })).d.error, /root/); A.match((await S.post('instalar', { id: 'org.ejemplo.tercera' })).d.error, /compatible/);
+  { const r = await S.post('instalar', { id: 'org.ejemplo.segunda' }); A.equal(r.codigo, 409); A.equal(r.d.codigo, 'root'); } A.match((await S.post('instalar', { id: 'org.ejemplo.tercera' })).d.error, /compatible/);
   A.equal((await S.post('instalar', { id: 'tv.bazar.app' })).codigo, 404); // la de un repositorio ajeno ni se ofrece
   for (const id of ['no.existe', '__proto__', null, 5, {}, ['x']]) A.equal((await S.post('instalar', { id })).codigo, 404);
 });

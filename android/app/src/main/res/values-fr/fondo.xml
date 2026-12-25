@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos y sesión de desarrollador -->
+<resources>
+    <string name="fon_titulo">Notifications et session</string>
+    <string name="fon_sub">Facultatives et désactivées au départ. Elles fonctionnent en arrière-plan et n’installent jamais rien.</string>
+    <string name="fon_sesion_t">Renouveler la session développeur</string>
+    <string name="fon_sesion_d">Tous les 3 jours, elle demande à LG de relancer le compte à rebours de 1 000 heures, pour que la TV ne supprime pas vos applications.</string>
+    <string name="fon_nov_t">Notification de mises à jour</string>
+    <string name="fon_nov_d">Une fois par jour, une seule notification si vos applications installées ont une nouvelle version. La TV n’a pas besoin d’être allumée.</string>
+    <string name="fon_bor_t">Notification d’applications supprimées</string>
+    <string name="fon_bor_d">Vous prévient si la TV répond mais a perdu le mode développeur ou toutes vos applications, afin que vous puissiez les restaurer. Elle ne vérifie que sur votre Wi-Fi à la maison.</string>
+    <plurals name="fon_quedan"><item quantity="one">%d jour restant</item><item quantity="many">%d jours restants</item><item quantity="other">%d jours restants</item></plurals>
+    <string name="fon_quedan_hoy">Il reste moins d’un jour</string>
+    <string name="fon_quedan_nada">Pas encore vérifié</string>
+    <string name="fon_ultima">Dernière fois : %1$s</string>
+    <string name="fon_siguiente">Prochaine, vers : %1$s</string>
+    <string name="fon_nunca">jamais</string>
+    <string name="fon_pronto">bientôt</string>
+    <string name="fon_proximas">dans les prochaines heures</string>
+    <string name="fon_renovar">Renouveler maintenant</string>
+    <string name="fon_renovando">Renouvellement…</string>
+    <string name="fon_leer">Lire le code depuis la TV</string>
+    <string name="fon_leyendo">Lecture…</string>
+    <string name="fon_res_bien">Session renouvelée.</string>
+    <string name="fon_res_temporal">Je n’ai pas pu la renouveler pour le moment (pas de connexion, ou LG n’a pas répondu). Je réessaierai.</string>
+    <string name="fon_res_rechazada">LG ne reconnaît plus cette session. Sur la TV, ouvrez l’application Developer Mode et vérifiez que la session est active et qu’il lui reste du temps. Puis relisez le code ici.</string>
+    <string name="fon_res_sin_codigo">Le code n’a pas encore été lu. Lisez-le depuis la TV une fois ; pour cela, j’ai besoin de votre passphrase SSH.</string>
+    <string name="fon_acc_sin_respuesta">La TV n’a pas répondu. Allumez-la, connectez-vous à votre Wi-Fi à la maison et réessayez.</string>
+    <string name="fon_acc_sin_codigo">Je n’ai pas trouvé de code valide sur la TV. Le mode développeur est-il activé ?</string>
+    <string name="fon_acc_clave_incorrecta">Cette passphrase n’ouvre pas la TV.</string>
+    <string name="fon_clave_t">Passphrase SSH</string>
+    <string name="fon_clave_d">J’en ai besoin une fois pour lire le code depuis la TV. Elle n’est pas enregistrée.</string>
+    <string name="fon_clave_campo">Passphrase</string>
+    <string name="fon_seguir">Continuer</string>
+    <string name="fon_cancelar">Annuler</string>
+    <string name="fon_limites_t">Bon à savoir</string>
+    <string name="fon_limites">Renouveler n’empêche pas LG de désactiver le mode développeur si vous vous connectez sur une autre TV avec le même compte, ou si la TV redémarre de nombreuses fois sans internet. Cela utilise un service LG non officiel qui pourrait cesser de fonctionner.</string>
+    <string name="fon_uno">Une seule application devrait renouveler la session. Inutile d’utiliser en même temps d’autres applications qui la renouvellent.</string>
+    <string name="fon_perm_t">Les notifications sont bloquées</string>
+    <string name="fon_perm">Sans cette autorisation, je ne peux pas afficher de notifications. Autorisez-les dans les réglages du système et réactivez l’interrupteur.</string>
+    <string name="fon_perm_ajustes">Ouvrir les réglages des notifications</string>
+    <string name="fon_bat_t">Tâches en arrière-plan</string>
+    <string name="fon_bat">Certains téléphones limitent les tâches en arrière-plan pour économiser la batterie ; les notifications peuvent donc arriver en retard. Dans ce cas, cherchez Bazar TV dans les réglages de la batterie.</string>
+    <string name="fon_bat_ajustes">Ouvrir les réglages de la batterie</string>
+    <string name="fon_inv_t">Des notifications ?</string>
+    <string name="fon_inv">Bazar TV peut renouveler votre session développeur pour que la TV garde vos applications, et vous prévenir des mises à jour ou des applications supprimées. Elles sont désactivées tant que vous ne les activez pas.</string>
+    <string name="fon_inv_ver">Voir les notifications</string>
+    <string name="fon_inv_no">Pas maintenant</string>
+    <string name="fon_canal_sesion">Session développeur</string>
+    <string name="fon_canal_novedades">Mises à jour</string>
+    <string name="fon_canal_borradas">Applications supprimées</string>
+    <string name="fon_publico">Vous avez une notification</string>
+    <string name="fon_y_mas"> et plus</string>
+    <string name="fon_av_falla_t">Je n’ai pas pu renouveler la session</string>
+    <string name="fon_av_falla">Cela échoue depuis plusieurs jours. Vérifiez que le téléphone a internet et ouvrez Bazar TV.</string>
+    <string name="fon_av_rechazada_t">LG ne reconnaît pas la session</string>
+    <string name="fon_av_rechazada">Ouvrez Bazar TV, Notifications et session, et relisez le code depuis la TV.</string>
+    <string name="fon_av_poca_t">La session développeur est sur le point d’expirer</string>
+    <plurals name="fon_av_poca"><item quantity="one">%d jour restant. Ouvrez Bazar TV et renouvelez-la.</item><item quantity="many">%d jours restants. Ouvrez Bazar TV et renouvelez-la.</item><item quantity="other">%d jours restants. Ouvrez Bazar TV et renouvelez-la.</item></plurals>
+    <plurals name="fon_av_act_t"><item quantity="one">%d mise à jour disponible</item><item quantity="many">%d mises à jour disponibles</item><item quantity="other">%d mises à jour disponibles</item></plurals>
+    <string name="fon_av_modo_t">La TV a perdu le mode développeur</string>
+    <string name="fon_av_modo">La TV répond mais le mode développeur est désactivé ; vos applications ont peut-être disparu. Ouvrez Mes applications pour les restaurer.</string>
+    <string name="fon_av_apps_t">Vos applications semblent avoir disparu</string>
+    <string name="fon_av_apps">La TV répond mais aucune de vos applications n’est installée. Ouvrez Mes applications pour les restaurer.</string>
+</resources>

@@ -11,6 +11,11 @@ test('tele.js: líneas partidas, ruido, rechazo, fallo, corte y final sin salto'
   caso('sinsalto'); await T.instala('org.x', IPK); caso('rechaza'); await A.rejects(T.instala('org.x', IPK), /Denied/); caso('falla'); await A.rejects(T.quita('org.x'), /FAILED_IPKG_INSTALL/); caso('corta'); await A.rejects(T.quita('org.x'), /cortó/); caso('');
   await espera(200); A.equal(cp.execSync('grep -l luna-send-pu[b] /proc/[0-9]*/cmdline 2>/dev/null | grep -v self | wc -l', { shell: '/bin/sh' }).toString().trim(), '0', 'quedan procesos luna vivos');
 });
+test('tele.raiz: solo root:true cuenta; sin Homebrew Channel, denegado o ilegible es sin root', async () => {
+  const T = require('/tmp/servicio/tele.js');
+  for (const [c, v] of [['raiz', true], ['sinraiz', false], ['raizmal', false], ['raizbasura', false], ['', false]]) { caso(c); A.strictEqual(await T.raiz(), v, 'caso «' + c + '»'); }
+  caso('');
+});
 test('el servicio real ignora el modo simulado, exige https y se retira al reinstalarse', async () => {
   const env = Object.assign({}, process.env, { NODE_TEST_CONTEXT: '', NODE_PATH: path.join(__dirname, 'modulos'), BAZAR_SIMULADO: '1', BAZAR_TELE: '/no/existe.js', BAZAR_DATOS: '/tmp/no-usar', BAZAR_REPOS: '[]', TMPDIR: '/tmp/otra' });
   const nace = () => { const h = cp.fork('/tmp/servicio/service.js', { env, silent: true }); h.err = ''; h.stderr.on('data', (d) => { h.err += d; }); let n = 0; h.sesion = (app = 'tv.bazar.app') => new Promise((si, no) => { const k = ++n, f = (m) => { if (m.n === k) { h.off('message', f); si(m.r); } }; h.on('message', f); h.on('exit', () => no(new Error('murió: ' + h.err))); h.send({ n: k, metodo: 'sesion', app }); }); return h; };

@@ -22,5 +22,7 @@ caso('lo que no se puede restaurar se explica y se puede olvidar; los repositori
   A.deepEqual((await lista(S)).map((x) => x.estado), ['sincatalogo']);
   const r = (await S.post('restaurar')).d; A.equal(r.puestas, 0); A.equal(r.omitidas.length, 1);
   A.deepEqual(JSON.parse(fs.readFileSync(path.join(S.datos, 'repos-exportados.json'))).map((x) => x.nombre), ['uno']);
-  await S.post('olvidar'); A.equal((await lista(S)).length, 0); A.equal((await S.get('estado')).copiadas, 0);
+  const van = await lista(S); await S.post('olvidar', { ids: [van[0].id, 'no.existe'] }); A.equal((await lista(S)).length, van.length - 1, 'se puede olvidar solo una');
+  await S.post('olvidar', { ids: [] }); A.equal((await lista(S)).length, van.length - 1, 'una lista vacía no olvida nada');
+  await S.post('olvidar', {}); A.equal((await lista(S)).length, 0); A.equal((await S.get('estado')).copiadas, 0);
 });

@@ -1,15 +1,18 @@
 'use strict';
 // Pantallas de Bazar TV.
-const S = { apps: [], mapa: new Map(), sueltas: [], estado: null, repos: null, sello: null, listo: false, error: '', cortada: false, seccion: 'inicio', ficha: null, intacta: true, avisarFin: false,
-  ajuste: 'repos', movil: null, cat: 'todas', filtro: { compat: false, inst: false }, orden: 'popular', texto: '', sinHuella: new Set(), nov: new Map(), abierta: '', nivelRepo: 'todos', anadido: '', hero: 0, subiendo: false };
+const S = { apps: [], mapa: new Map(), sueltas: [], estado: null, repos: null, sello: null, listo: false, error: '', cortada: false, seccion: 'inicio', ficha: null, intacta: true, refrescando: false, refN: 0,
+  pila: [], ajuste: 'repos', movil: null, cat: 'todas', filtro: { compat: false, inst: false }, orden: 'popular', texto: '', sinHuella: new Set(), nov: new Map(), abierta: '', nivelRepo: 'todos', anadido: '', hero: 0, subiendo: false };
 const YO = 'tv.bazar.app';
 const SECCIONES = [['buscar', tr('Buscar'), 'lupa'], ['inicio', tr('Inicio'), 'casa'], ['catalogo', tr('Catálogo'), 'rejilla'], ['actualizaciones', tr('Actualizaciones'), 'subir'], ['mias', tr('Mis apps'), 'bolsa'], ['ajustes', tr('Ajustes'), 'ajustes']];
 
 // ---------- Datos derivados
 const titulo = (a) => String(a.titulo || a.id || tr('App sin nombre'));
 const porNombre = (a, b) => titulo(a).localeCompare(titulo(b), 'es', { sensitivity: 'base', numeric: true });
-const porFama = (a, b) => (b.descargas || 0) - (a.descargas || 0) || porNombre(a, b);
-const vale = (a) => !a.root && a.compatible !== false;
+const sinMant = (a) => !!a.archivada || (a.actividad > 0 && Date.now() - a.actividad > 730 * 864e5);
+const esFork = (a) => !!(a.matriz || a.matrizUrl);
+const porFama = (a, b) => sinMant(a) - sinMant(b) || (b.descargas || 0) - (a.descargas || 0) || porNombre(a, b);
+const vale = (a) => !a.root && a.compatible !== false; // filtro «Compatibles sin root»
+const instalable = (a) => a.compatible !== false; // el root ya no impide instalar
 const aLaVista = () => S.apps.filter((a) => a.id !== YO && !a.oculta); // lo ocultado sigue en Mis apps y Actualizaciones
 const instaladas = () => S.apps.filter((a) => a.instalada && a.id !== YO).sort(porNombre);
 const porActualizar = () => S.apps.filter((a) => a.instalada && a.actualiza).sort((a, b) => (b.id === YO) - (a.id === YO) || porNombre(a, b)); // la tienda, la primera
@@ -38,9 +41,9 @@ function marca(a) {
   return null;
 }
 function tarjeta(a, pref) {
-  return { k: a.id, f: [a.titulo, a.icono, a.cat, a.repo, a.version, a.instalada, a.actualiza, a.root, a.compatible, a.fijada].join('|'), crear: () =>
-    h('div', { c: 'tarjeta' + (vale(a) || a.instalada ? '' : ' apagada'), k: pref + a.id, ok: () => abreFicha(a.id), 'aria-label': titulo(a) },
-      h('div', { c: 'cuadro' }, icono(a), a.root && h('b', { c: 'marca root' }, ico('candado'), 'Root'), marca(a)), h('strong', {}, titulo(a)), h('em', {}, nombreCat(a.cat) + (a.repo ? ' · ' + a.repo : ''))) };
+  return { k: a.id, f: [a.titulo, a.icono, a.cat, a.repo, a.version, a.instalada, a.actualiza, a.root, a.compatible, a.fijada, a.archivada, a.actividad, a.matriz, a.matrizUrl].join('|'), crear: () =>
+    h('div', { c: 'tarjeta' + (instalable(a) || a.instalada ? '' : ' apagada'), k: pref + a.id, ok: () => abreFicha(a.id), 'aria-label': titulo(a) },
+      h('div', { c: 'cuadro' }, icono(a), a.root && h('b', { c: 'marca root' }, ico('candado'), 'Root'), marca(a)), h('strong', {}, titulo(a)), h('em', {}, nombreCat(a.cat) + (a.repo ? ' · ' + a.repo : '') + (esFork(a) ? ' · ' + tr('Fork') : ''), sinMant(a) && h('span', { c: 'sinmant' }, ' · ' + tr('Sin mantenimiento')))) };
 }
 const cabecera = (texto, n, ...mas) => h('div', { c: 'titular' }, h('h2', {}, texto), n !== null && n !== undefined && h('small', {}, typeof n === 'number' ? num(n) : n), h('i', { c: 'aire' }), ...mas);
 
@@ -93,14 +96,15 @@ function creaPantalla(id) {
 const visible = () => (S.ficha ? 'ficha' : S.seccion);
 function muestraPantalla() { Extra.ambiente(); for (const [id, p] of Object.entries(pantallas)) p.classList.toggle('activa', id === visible()); }
 function ve(seccion, conFoco) {
-  const cambia = S.seccion !== seccion || S.ficha; S.ficha = null; S.seccion = seccion;
+  const cambia = S.seccion !== seccion || S.ficha; S.ficha = null; S.pila = []; S.seccion = seccion;
   if (cambia) { muestraPantalla(); pinta(); }
   if (seccion === 'ajustes') veAjuste(S.ajuste);
   if (seccion === 'actualizaciones' && cambia && S.listo) comprueba();
   if (conFoco !== false) Foco.recupera();
 }
-function abreFicha(id) {
+function abreFicha(id, apila, resto) {
   if (!S.mapa.has(id)) return aviso(tr('Esta app ya no está en el catálogo'), 'mal');
+  S.pila = resto || (apila && S.ficha ? S.pila.concat(S.ficha.id) : []);
   S.ficha = { id, datos: null, error: '', origen: '', ver: 'desc' };
   pantallas.ficha.replaceChildren(); pantallas.ficha._ultimo = null;
   muestraPantalla(); pinta(); Foco.recupera(); cargaFicha();
@@ -108,6 +112,7 @@ function abreFicha(id) {
 function atras() {
   const c = Foco.capa();
   if (c) return c._cierra();
+  if (S.ficha && S.pila.length) { const r = S.pila.slice(), id = r.pop(); if (S.mapa.has(id)) return abreFicha(id, false, r); }
   if (S.ficha) { S.ficha = null; muestraPantalla(); pinta(); return Foco.recupera(); }
   if (S.seccion !== 'inicio') return ve('inicio');
   const P = window.PalmSystem || window.webOSSystem;
@@ -191,6 +196,12 @@ setInterval(() => {
   if (p && visible() === 'inicio' && !document.hidden && !Foco.capa() && !Foco.lento.matches && !p.contains(document.activeElement) && !p.matches(':hover')) gira(1);
 }, 8000);
 
+function avisoViejo() {
+  const e = S.estado; if (!e || !e.catalogoViejo || !S.apps.length) return null;
+  const f = e.catalogoDe ? new Date(e.catalogoDe).toLocaleDateString(LOCALE) : '—';
+  return { k: 'viejo', f: f, crear: () => h('div', { c: 'viejo', 'data-zona': true, 'data-bloque': true, role: 'note' }, ico('aviso'), h('span', {}, tr('Catálogo guardado el ' + f + '. Puede no estar al día.')), boton(tr('Reintentar'), 'reintentar-viejo', refresca, { i: 'girar' })) };
+}
+const conViejo = (id, l) => { const a = ['inicio', 'catalogo', 'buscar'].includes(id) && l.length && l[0].k !== 'espera' ? avisoViejo() : null; return a ? [a].concat(l) : l; };
 const piezas = {
   inicio() {
     const v = sinCatalogo(); if (v) return [v];
@@ -211,7 +222,7 @@ const piezas = {
     const p = [
       { k: 'cab', f: [l.length, S.cat, f.compat, f.inst, S.orden].join(), crear: () => h('div', { c: 'filtros', 'data-zona': true, 'data-bloque': true }, h('h1', {}, S.cat === 'todas' ? tr('Catálogo') : nombreCat(S.cat)), h('small', {}, cuantas(l.length, tr('app'), tr('apps'))), h('i', { c: 'aire' }),
         chip(tr('Compatibles sin root'), null, 'f-compat', pon(() => { f.compat = !f.compat; }), f.compat, f.compat ? 'bien' : 'escudo'), chip(tr('Instaladas'), null, 'f-inst', pon(() => { f.inst = !f.inst; }), f.inst, f.inst ? 'bien' : 'bajar'), h('i', { c: 'raya' }), h('small', {}, tr('Orden')),
-        chip(tr('Popularidad'), null, 'o-pop', pon(() => { S.orden = 'popular'; }), S.orden === 'popular'), chip(tr('Nombre'), null, 'o-nom', pon(() => { S.orden = 'nombre'; }), S.orden === 'nombre')) },
+        chip(tr('Popularidad'), null, 'o-pop', pon(() => { S.orden = 'popular'; }), S.orden === 'popular'), chip(tr('Nombre'), null, 'o-nom', pon(() => { S.orden = 'nombre'; }), S.orden === 'nombre'), h('i', { c: 'raya' }), boton(tr('Actualizar catálogo'), 'refrescar-cat', refresca, { i: 'girar' })), tras: () => ocupaRefresco() },
       { k: 'chips', f: JSON.stringify([categorias().map(([c]) => [c, n(c)]), S.cat]), crear: () => h('div', { c: 'chips', 'data-sx': true, 'data-zona': true, 'data-bloque': true }, chip(tr('Todas'), base.length, 'cat:todas', pon(() => { S.cat = 'todas'; }), S.cat === 'todas'), ...categorias().map(([c]) => chip(nombreCat(c), n(c), 'cat:' + c, pon(() => { S.cat = c; }), S.cat === c))) }
     ];
     p.push(l.length ? rejilla('cat', l, sello) : vacio('lupa', tr('Nada con estos filtros'), tr('Prueba con otra categoría o quita algún filtro.'), boton(tr('Quitar filtros'), 'sin-filtros', pon(() => { S.cat = 'todas'; f.compat = f.inst = false; }), { i: 'mal', c: 'fuerte' })));
@@ -320,13 +331,15 @@ function piezasFicha() {
   const capturas = d ? (d.capturas || []).map(urlImagen).filter(Boolean) : [];
   const version = o ? o.version : a.version, root = o ? o.root : a.root ? true : undefined, comp = o ? o.compatible : a.compatible, t = tareaDe(a.id);
   const ultima = ((S.estado && S.estado.tareas) || []).filter((x) => x.id === a.id).pop(), fallo = ultima && ultima.fin && ultima.estado === 'error' ? tr(String(ultima.error || 'No se pudo completar')) : '';
-  const motivo = root === true ? tr('Requiere root, y tu tele no lo tiene.') : comp === false ? tr('No es compatible con la versión de webOS de tu tele.') : '';
+  const motivo = comp === false ? tr('No es compatible con la versión de webOS de tu tele.') : '';
   const izq = [
-    { k: 'cab', f: JSON.stringify([a.titulo, a.resumen, a.icono, version, a.instalada, o ? o.tam : a.tam, a.cat, a.descargas, o ? [o.repoNombre, o.nivel] : [a.repo, a.nivel]]), crear: () => h('div', { c: 'cab-ficha' }, icono(a, 'gigante'), h('div', { c: 'texto' }, h('small', {}, nombreCat(a.cat)), h('h1', {}, titulo(a)), h('p', {}, a.resumen || tr('El repositorio no incluye una descripción corta.')),
-      h('div', { c: 'datos' }, ...[[tr('Versión'), String(version || '—')], [tr('Tamaño'), tam(o ? o.tam : a.tam) || tr('No indicado')], [tr('Descargas'), a.descargas ? num(a.descargas) : tr('Sin datos')], [tr('Repositorio'), (o ? o.repoNombre : a.repo) || '—']].map(([n, v]) => h('div', {}, h('em', {}, n), h('b', {}, v))), nivel(o ? o.nivel : a.nivel)))) },
-    { k: 'acciones', f: JSON.stringify([!!d, t ? [t.n, t.estado] : 0, a.instalada, a.actualiza, version, motivo, f.origen, fallo, !!f.pidiendo]), crear: () => h('div', { c: 'acciones', 'data-zona': true, 'data-grupo': 'acciones' }, ...acciones(a, o, t, motivo, fallo, d)), tras: (e) => { const b = $('.barra-pct i', e); if (b && t) { const s = t.estado === 'descargando'; b.style.transform = 'scaleX(' + (s ? pct(t) / 100 : 1) + ')'; $('.cifra', e).textContent = s ? pct(t) + ' %' : ''; } } }
+    { k: 'cab', f: JSON.stringify([a.titulo, a.resumen, a.icono, version, a.instalada, o ? o.tam : a.tam, a.cat, a.descargas, o ? [o.repoNombre, o.nivel] : [a.repo, a.nivel], root]), crear: () => h('div', { c: 'cab-ficha' }, icono(a, 'gigante'), h('div', { c: 'texto' }, h('small', {}, nombreCat(a.cat)), h('h1', {}, titulo(a)), h('p', {}, a.resumen || tr('El repositorio no incluye una descripción corta.')),
+      h('div', { c: 'datos' }, ...[[tr('Versión'), String(version || '—')], [tr('Tamaño'), tam(o ? o.tam : a.tam) || tr('No indicado')], [tr('Descargas'), a.descargas ? num(a.descargas) : tr('Sin datos')], [tr('Repositorio'), (o ? o.repoNombre : a.repo) || '—']].map(([n, v]) => h('div', {}, h('em', {}, n), h('b', {}, v))), nivel(o ? o.nivel : a.nivel), root === true && h('b', { c: 'etiqueta-root' }, ico('candado'), 'Root')))) },
+    { k: 'acciones', f: JSON.stringify([!!d, t ? [t.n, t.estado] : 0, a.instalada, a.actualiza, version, motivo, f.origen, d && d.elegido, d && d.masNueva, fallo, !!f.pidiendo, S.estado && S.estado.conRoot]), crear: () => h('div', { c: 'acciones', 'data-zona': true, 'data-grupo': 'acciones' }, ...acciones(a, o, t, motivo, fallo, d)), tras: (e) => { const b = $('.barra-pct i', e); if (b && t) { const s = t.estado === 'descargando'; b.style.transform = 'scaleX(' + (s ? pct(t) / 100 : 1) + ')'; $('.cifra', e).textContent = s ? pct(t) + ' %' : ''; } } }
   ];
+  const eti = etiquetasFicha(a); if (eti) izq.splice(1, 0, eti);
   if (d) izq.push(opcionesFicha(a, d), avisoRoot(root, origenes, o));
+  const hijos = (a.forks || []).filter((x) => S.mapa.has(x)).slice(0, 12);
   const nc = d && d.noCabe && d.noCabe.clave === f.origen ? d.noCabe : null;
   if (nc) izq.push({ k: 'sitio', f: JSON.stringify(nc), crear: () => h('p', { c: 'fallo' }, ico('aviso'), h('span', {}, textoNoCabe(nc))) });
   if (capturas.length) izq.push({ k: 'capturas', f: capturas.join('|'), crear: () => h('div', { c: 'capturas', 'data-sx': true, 'data-zona': true }, ...capturas.map((u, i) => { const m = h('div', { c: 'captura', k: 'cap:' + i, ok: () => visor(capturas, i), 'aria-label': tr('Ampliar captura ') + (i + 1) }); m.append(imagen(u, () => m.classList.add('con'), () => m.replaceChildren(h('span', {}, tr('Imagen no disponible'))))); return m; })) });
@@ -342,21 +355,35 @@ function piezasFicha() {
     luz(o && o.verificable ? 'bien' : 'duda', o && o.verificable ? tr('Archivo verificable') : tr('Archivo sin huella'), o && o.verificable ? tr('Se comprueba antes de instalar') : tr('No se puede comprobar que sea el original')),
     o && o.nivel === 'comunidad' && luz('duda', tr('Origen de la comunidad'), tr('Recopilación de la comunidad, sin revisar')),
     o && o.soc && luz('duda', tr('Solo para algunos procesadores'), o.soc)])) }];
-  if (d) der.push({ k: 'origenes', f: JSON.stringify([origenes, f.origen, d.elegido]), crear: () => h('div', { c: 'panel crece' }, h('h3', {}, origenes.length > 1 ? tr('Elige de dónde instalarla') : tr('Origen')), h('div', { c: 'lista-origenes', 'data-sy': true }, ...origenes.map((x) => {
-    const c = [h('i', { c: 'radio' }), h('div', {}, h('strong', {}, x.repoNombre || tr('Repositorio')), h('em', {}, [conV(x.version), tam(x.tam), x.clave === d.elegido && origenes.length > 1 ? tr('recomendado') : '', x.root === true ? 'root' : '', x.compatible === false ? tr('no compatible') : ''].filter(Boolean).join(' · '))), h('i', { c: 'aire' }), nivel(x.nivel)];
+  if (d) der.push({ k: 'origenes', f: JSON.stringify([origenes, f.origen, d.elegido, !!f.masVersiones, hijos]), crear: () => h('div', { c: 'panel crece' }, origenes.length === 1 && !hijos.length ? h('p', { c: 'unico-origen' }, tr('Se instala desde ') + (origenes[0].repoNombre || tr('Repositorio')), ' · ', nivel(origenes[0].nivel)) : h('h3', {}, tr('Versión')), (origenes.length > 1 || hijos.length > 0) && h('div', { c: 'lista-origenes', 'data-sy': true }, ...(f.masVersiones ? agrupaOrigenes(origenes) : [o || origenes[0]].filter(Boolean)).map((x) => {
+    const c = [h('i', { c: 'radio' }), h('div', {}, h('strong', {}, x.repoNombre || tr('Repositorio')), h('em', {}, [conV(x.version), tam(x.tam), x.deFork ? 'fork' : '', x.clave === d.elegido && origenes.length > 1 ? tr('recomendado') : '', x.root === true ? 'root' : '', x.compatible === false ? tr('no compatible') : '', x.grupo && origenes.filter((y) => y.grupo === x.grupo).length > 1 ? tr('mismo archivo') : ''].filter(Boolean).join(' · '))), h('i', { c: 'aire' }), nivel(x.nivel)];
     return origenes.length > 1 ? h('div', { c: 'origen' + (x.clave === f.origen ? ' puesto' : ''), k: 'or:' + x.clave, ok: () => { f.origen = x.clave; if (f.ver === 'nov') pideNovedades(a, f.origen); else pinta(); }, role: 'radio', 'aria-checked': String(x.clave === f.origen) }, ...c) : h('div', { c: 'origen unico puesto' }, ...c);
-  })), o && o.fuente && h('p', { c: 'fuente' }, tr('Código o web: '), h('span', {}, o.fuente.replace(/^https?:\/\//, ''))), h('p', { c: 'fuente' }, tr('Identificador: '), h('span', {}, a.id))) });
+  }), ...(f.masVersiones ? hijos : []).map((x) => { const y = S.mapa.get(x); return h('div', { c: 'origen', k: 'fk:' + x, ok: () => abreFicha(x, true), role: 'button' }, h('div', {}, h('strong', {}, titulo(y)), h('em', {}, [y.autor, conV(y.version)].filter(Boolean).join(' · '))), h('i', { c: 'aire' }), h('span', { c: 'nivel' }, 'Fork')); }),
+  origenes.length + hijos.length > 1 && h('div', { c: 'origen mas-versiones', k: 'or:mas', ok: () => { f.masVersiones = !f.masVersiones; pinta(); }, role: 'button', 'aria-expanded': String(!!f.masVersiones) }, h('strong', {}, f.masVersiones ? tr('Mostrar menos versiones') : tr('Mostrar más versiones') + ' (' + (origenes.length - 1 + hijos.length) + ')'))), o && o.fuente && h('p', { c: 'fuente' }, tr('Código o web: '), h('span', {}, o.fuente.replace(/^https?:\/\//, ''))), h('p', { c: 'fuente' }, tr('Identificador: '), h('span', {}, a.id))) });
   return [{ k: 'fondo:' + a.id, f: a.captura || '', crear: () => { const e = h('div', { c: 'fondo-ficha' }, fondoDe(a), h('div', { c: 'velo' })); $('.capa-fondo', e).classList.add('dentro'); return e; } },
     { k: 'cols:' + a.id, f: 'c', crear: () => h('div', { c: 'cols' }, h('div', { c: 'izq', 'data-col': true, 'data-zona': true }), h('div', { c: 'der', 'data-col': true, 'data-zona': true })), tras: (e) => { reconcilia(e.children[0], izq); reconcilia(e.children[1], der); } }];
 }
 const textoNoCabe = (n) => tr(n.ocupa ? 'No cabe en la tele: instalada ocupa {x} y quedan {y}.' : 'No cabe en la tele: la descarga pesa {x} y quedan {y}.').replace('{x}', tam(n.ocupa || n.descarga)).replace('{y}', tam(n.libre) || '0 kB');
 const luz = (tipo, t, sub) => h('div', { c: 'luz ' + tipo }, h('i', {}, ico(tipo)), h('div', {}, h('strong', {}, t), h('em', {}, sub)));
+// Los orígenes con la misma huella (el mismo archivo) van juntos
+const agrupaOrigenes = (l) => { const g = []; for (const x of l) { const k = x.grupo || x.clave; if (!g.includes(k)) g.push(k); } return l.map((x, i) => [g.indexOf(x.grupo || x.clave), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((t) => t[2]); };
 // Aviso propio de root, junto a los botones. Cambia con el origen elegido.
+function etiquetasFicha(a) {
+  const ori = a.matriz && S.mapa.get(a.matriz), fork = esFork(a), sm = sinMant(a);
+  if (!fork && !sm) return null;
+  const año = a.actividad > 0 ? new Date(a.actividad).getFullYear() : 0;
+  return { k: 'etiquetas', f: JSON.stringify([fork, ori && ori.id, ori && ori.titulo, a.matrizUrl, sm, año]), crear: () => h('div', { c: 'etiquetas' },
+    fork && h('div', { c: 'es-fork', 'data-zona': true }, ico('rejilla'), h('span', {}, tr('Es un fork de ') + (ori ? titulo(ori) : (a.matrizUrl || '').replace(/^https?:\/\//, ''))),
+      boton(tr('Ver la original'), 'ver-original', () => (ori ? abreFicha(ori.id, true) : aviso(tr('Este repositorio está en: ') + a.matrizUrl, 'info', 12000)), { i: 'flecha' })),
+    sm && h('div', { c: 'sin-mant', role: 'note' }, ico('aviso'), h('span', {}, h('b', {}, tr('Sin mantenimiento') + '. '), año && !a.archivada ? tr('Sin cambios desde ' + año + '. Puede que no funcione.') : tr('Archivada por su autor. Puede que no funcione.')))) };
+}
 function avisoRoot(root, origenes, o) {
   const libre = root === false ? null : origenes.find((x) => x !== o && x.root === false && x.compatible !== false);
   const otro = libre ? tr(' El origen «') + (libre.repoNombre || 'alternativo') + tr('» no pide root: puedes elegirlo en la lista.') : '';
-  return { k: 'root', f: root + otro, crear: () => (root === true
-    ? h('div', { c: 'aviso-root si', role: 'note' }, h('i', {}, ico('candado')), h('div', {}, h('strong', {}, tr('Requiere root')), h('p', {}, tr('Esta app necesita una tele con acceso root. Tu tele está en modo desarrollador, sin root, así que no se puede instalar.') + otro)))
+  return { k: 'root', f: root + otro + (S.estado && S.estado.conRoot), crear: () => (root === true
+    ? (S.estado && S.estado.conRoot
+      ? h('div', { c: 'aviso-root duda', role: 'note' }, ico('candado'), h('span', {}, tr('Usa el root de tu tele.') + ' ' + tr('Con root, una app puede controlar toda la tele.')))
+      : h('div', { c: 'aviso-root si', role: 'note' }, h('i', {}, ico('candado')), h('div', {}, h('strong', {}, tr('Requiere root')), h('p', {}, tr('Pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.') + ' ' + tr('Con root, una app puede controlar toda la tele.') + otro))))
     : root === false ? h('div', { c: 'aviso-root no' }, ico('bien'), h('span', {}, tr('No necesita root')))
       : h('div', { c: 'aviso-root duda', role: 'note' }, ico('duda'), h('span', {}, tr('El repositorio no indica si necesita root. Puede que no funcione del todo.') + otro))) };
 }
@@ -368,11 +395,11 @@ function acciones(a, o, t, motivo, fallo, d) {
     const cambia = a.actualiza || otro;
     if (cambia) l.push(boton(otro ? tr('Instalar la ') + conV(o.version) : tr('Actualizar a la ') + conV(a.version), 'instalar', () => instala(a.id, o && o.clave), { i: 'subir', c: 'fuerte', primero: !motivo, motivo }));
     if (a.id !== YO) l.push(boton(tr('Abrir'), 'abrir', () => abreApp(a.id), { i: 'abrir', c: cambia ? '' : 'fuerte', primero: !cambia || !!motivo }), boton(tr('Desinstalar'), 'quitar', () => quitaApp(a), { i: 'papelera', c: 'rojo' }));
-    l.push(h('div', { c: 'nota' }, h('b', {}, tr('Tienes la ') + conV(a.instalada)), h('em', {}, motivo && cambia ? motivo : a.actualiza ? tr('Hay una versión nueva') : tr('Está al día'))));
+    l.push(h('div', { c: 'nota' }, h('b', {}, tr('Tienes la ') + conV(a.instalada)), h('em', {}, motivo && cambia ? motivo : a.actualiza ? tr('Hay una versión nueva') : d && d.masNueva ? tr('Hay una más nueva en otro origen') : tr('Está al día'))));
   } else {
-    l.push(boton(tr('Instalar'), 'instalar', () => instala(a.id, o && o.clave), { i: 'bajar', c: 'fuerte', primero: true, motivo }));
-    if (o && o.root === true) l.push(h('div', { c: 'nota mal' }, h('b', {}, tr('No se puede instalar en esta tele'))));
-    else l.push(motivo ? h('div', { c: 'nota mal' }, h('b', {}, tr('No se puede instalar')), h('em', {}, motivo)) : h('div', { c: 'nota' }, h('b', {}, tr('App de terceros')), h('em', {}, o && !o.verificable ? tr('Sin huella: te pediremos confirmación') : tr('Se instala con el modo desarrollador'))));
+    const sinRoot = !motivo && (o ? o.root : a.root) === true && S.estado && !S.estado.conRoot;
+    l.push(boton(sinRoot ? tr('Instalar de todos modos') : tr('Instalar'), 'instalar', () => instala(a.id, o && o.clave), { i: 'bajar', c: sinRoot ? 'ambar' : 'fuerte', primero: true, motivo }));
+    l.push(motivo ? h('div', { c: 'nota mal' }, h('b', {}, tr('No se puede instalar')), h('em', {}, motivo)) : h('div', { c: 'nota' }, h('b', {}, tr('App de terceros')), h('em', {}, o && !o.verificable ? tr('Sin huella: te pediremos confirmación') : tr('Se instala con el modo desarrollador'))));
   }
   if (fallo) ini.push(h('p', { c: 'fallo' }, ico('aviso'), h('span', {}, tr('La última vez falló: ') + fallo)));
   return [...l, ...ini];
@@ -436,7 +463,7 @@ function ajRepos() {
     { k: 'lista', f: 'l', crear: () => h('div', { c: 'lista-repos', 'data-sy': true }), tras: (x) => reconcilia(x, !S.repos ? [{ k: 'espera', f: S.errorRepos || '', crear: () => (S.errorRepos ? h('div', { c: 'fallo-ficha' }, h('p', {}, S.errorRepos), boton(tr('Reintentar'), 'otra', cargaRepos, { i: 'girar' })) : h('p', { c: 'cargando' }, h('i', { c: 'girando' }), tr('Cargando repositorios…'))) }]
       : vistos.map((q) => { const s = q.estado || {}, ok = !q.activo ? 'gris' : s.ok === false ? 'rojo' : s.ok ? 'verde' : 'gris';
         return { k: q.url, f: JSON.stringify(q), crear: () => h('div', { c: 'repo' + (q.activo ? '' : ' apagado') }, h('i', { c: 'punto ' + ok }), h('div', { c: 'que' }, h('strong', {}, q.nombre || q.url, nivel(q.nivel)), h('em', {}, String(q.url).replace(/^https:\/\//, ''))),
-          h('div', { c: 'cuanto' + (q.activo && s.ok === false ? ' ojo' : '') }, !q.activo ? tr('Apagado') : s.ok === false ? tr('Error: ') + tr(s.error || 'desconocido') : s.ok ? cuantas(s.n, tr('app'), tr('apps')) : s.n ? cuantas(s.n, tr('app'), tr('apps')) + tr(' guardadas') : tr('Sin leer aún')),
+          h('div', { c: 'cuanto' + (q.activo && s.ok === false ? ' ojo' : '') }, !q.activo ? tr('Apagado') : s.ok === false ? tr('Error: ') + tr(s.error || 'desconocido') : s.ok ? cuantas(s.n, tr('app'), tr('apps')) : s.n ? cuantas(s.n, tr('app guardada'), tr('apps guardadas')) : tr('Sin leer aún')),
           !q.serie && boton('', 'quita:' + q.url, () => quitaRepo(q), { i: 'papelera', c: 'solo rojo', etiqueta: tr('Quitar ') + q.nombre }),
           h('div', { c: 'interruptor' + (q.activo ? ' si' : ''), k: 'int:' + q.url, ok: () => cambiaRepo(q), role: 'switch', 'aria-checked': String(!!q.activo), 'aria-label': (q.activo ? tr('Apagar ') : tr('Activar ')) + q.nombre }, h('i'))) }; })) }
   ];
@@ -467,9 +494,13 @@ function lineaApp(a, k, texto, etiqueta, ok) {
   return h('div', { c: 'en-linea linea-app' }, h('div', { c: 'quien', k: k + ':' + a.id, ok: () => abreFicha(a.id) }, icono(a, 'chico'), h('div', {}, h('strong', {}, titulo(a)), h('em', {}, texto))), boton(etiqueta, k + '-x:' + a.id, ok));
 }
 function ajApps() {
-  const e = S.estado, ocultas = S.apps.filter((a) => a.oculta).sort(porNombre), fijadas = S.apps.filter((a) => a.fijada).sort(porNombre);
+  const e = S.estado; if (S.apuntesSello !== e.sello) pideHistorial(e.sello);
+  const ocultas = S.apps.filter((a) => a.oculta).sort(porNombre), fijadas = S.apps.filter((a) => a.fijada).sort(porNombre);
   const lista = (k, t, l, vacio, sub, etiqueta, cambio) => panel(k, l.map((a) => a.id + a.titulo + a.instalada).join(), t, () => (l.length ? l.map((a) => lineaApp(a, k, sub(a), etiqueta, () => marcaApp(a.id, cambio))) : [h('p', { c: 'suave' }, vacio)]));
   return dosColumnas([
+    panel('historial', JSON.stringify([S.apuntes, S.apuntesSello]), tr('Historial'), () => [
+      S.apuntes && S.apuntes.length ? h('div', { c: 'historial' }, ...S.apuntes.slice(0, 12).map((x) => h('p', {}, h('b', {}, (x.quita ? tr('Desinstalada') : tr('Instalada')) + ': ' + (x.titulo || x.id)), h('em', { c: 'suave' }, [conV(x.version), x.repo, x.quien, new Date(x.cuando).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })].filter(Boolean).join(' · '))))) : h('p', { c: 'suave' }, tr('Aún no hay nada. Aquí verás lo que se instala o se quita, y desde qué móvil.')),
+      S.apuntes && S.apuntes.length ? h('div', { c: 'botones' }, boton(tr('Borrar historial'), 'borra-historial', borraHistorial, { i: 'papelera' })) : null]),
     panel('copia', JSON.stringify([e.copiadas, e.faltan]), tr('Copia de tus apps'), () => [
       h('p', {}, e.copiadas ? h('b', {}, cuantas(e.copiadas, tr('app guardada'), tr('apps guardadas'))) : tr('Se hará sola al instalar apps'), e.faltan ? ', ' + e.faltan + tr(' sin instalar') : ''),
       e.faltan ? h('div', { c: 'botones' }, boton(tr('Restaurar'), 'restaurar', restaura, { i: 'bajar', c: 'fuerte' }), boton(tr('Olvidar'), 'olvidar', olvidaCopia, { i: 'papelera', etiqueta: tr('Olvidar las apps que faltan') })) : null,
@@ -533,19 +564,27 @@ const ocupado = new Set();
 async function unaVez(k, f) { if (ocupado.has(k)) return; ocupado.add(k); try { return await f(); } catch (e) { aviso(e.message, 'mal'); } finally { ocupado.delete(k); } }
 const instala = (id, origen) => unaVez('i' + id, async () => {
   const a = S.mapa.get(id) || { id }, datos = { id }; if (origen) datos.origen = origen;
-  try { await api('POST', 'instalar', datos); }
-  catch (e) {
-    if (e.codigo !== 409) throw e;
-    const si = await dialogo('escudo', tr('¿Instalar sin comprobar el archivo?'), tr('El repositorio de «') + titulo(a) + tr('» no publica la huella del archivo, así que Bazar TV no puede comprobar que sea el original. Instálala solo si te fías de su autor.'), tr('Instalar igualmente'));
-    if (!si) return;
-    await api('POST', 'instalar', Object.assign(datos, { sinHuella: true })); S.sinHuella.delete(id);
+  for (;;) { // los avisos se encadenan: primero root y luego huella; cada uno se confirma una vez
+    try { await api('POST', 'instalar', datos); S.sinHuella.delete(id); break; }
+    catch (e) {
+      if (e.codigo !== 409 || !['root', 'huella', 'origen'].includes(e.motivo)) throw e;
+      if (e.motivo === 'origen') { if (!await dialogo('escudo', tr('¿Instalar desde otro origen?'), (e.desde ? tr('Instalaste esta app desde ') + e.desde + '.' : tr('No sabemos de dónde se instaló esta app.')) + tr(' Esta versión viene de ') + (e.hacia || tr('otro repositorio')) + tr(', que puede ser otra persona.'), tr('Instalar igualmente'))) return; datos.otroOrigen = true; }
+      else if (e.motivo === 'root') { if (!await dialogo('candado', tr('¿Instalar sin root?'), tr('«') + titulo(a) + tr('» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.'), tr('Instalar igualmente'))) return; datos.conRoot = true; }
+      else { if (!await dialogo('escudo', tr('¿Instalar sin comprobar el archivo?'), tr('El repositorio de «') + titulo(a) + tr('» no publica la huella del archivo, así que Bazar TV no puede comprobar que sea el original. Instálala solo si te fías de su autor.'), tr('Instalar igualmente'))) return; datos.sinHuella = true; }
+    }
   }
   await sondea();
 });
 const quitaApp = (a) => unaVez('q' + a.id, async () => { if (await dialogo('papelera', tr('¿Desinstalar «') + titulo(a) + '»?', tr('Se borrarán la app y sus datos de la tele.') + (S.mapa.has(a.id) ? tr(' Podrás volver a instalarla desde el catálogo.') : tr(' No está en el catálogo, así que no podrás recuperarla desde aquí.')), tr('Desinstalar'), true)) { await api('POST', 'desinstalar', { id: a.id }); await sondea(); } });
 const abreApp = (id) => unaVez('a' + id, async () => { await api('POST', 'abrir', { id }); });
 const cancela = (t) => unaVez('c' + t.n, async () => { const r = await api('POST', 'cancelar', { n: t.n }); if (!r.ok) aviso(tr('Ya no se puede cancelar'), 'info'); await sondea(); });
-const refresca = () => unaVez('r', async () => { await api('POST', 'refrescar', {}); S.avisarFin = true; await sondea(); });
+// Mientras lee, el botón queda ocupado; al acabar, el aviso dice qué ha pasado. Se mira «refresco» del servicio, no las visitas.
+const refresca = () => S.refrescando ? aviso(tr('Ya se está actualizando'), 'info') : unaVez('r', async () => {
+  S.refN = (S.estado && S.estado.refresco && S.estado.refresco.n) || 0; S.refrescando = true; ocupaRefresco();
+  try { await api('POST', 'refrescar', {}); } catch (e) { S.refrescando = false; ocupaRefresco(); throw e; }
+  await sondea();
+});
+const ocupaRefresco = () => { for (const b of document.querySelectorAll('[data-k=refrescar-cat]')) { b.setAttribute('aria-busy', String(S.refrescando)); const i = b.querySelector('.ico'); if (i) i.classList.toggle('gira', S.refrescando); } };
 const actualizaTodo = () => unaVez('todo', async () => {
   const l = porActualizar().filter((a) => !tareaDe(a.id)).sort((a, b) => (a.id === YO) - (b.id === YO)); if (!l.length) return aviso(tr('Ya están todas en cola'), 'info');
   let bien = 0, sin = 0; const mal = []; S.subiendo = true; pinta();
@@ -553,16 +592,19 @@ const actualizaTodo = () => unaVez('todo', async () => {
   finally { S.subiendo = false; await sondea(); }
   aviso([bien ? cuantas(bien, tr('actualización en cola'), tr('actualizaciones en cola')) : tr('No se ha puesto nada en cola'), sin ? cuantas(sin, tr('omitida'), tr('omitidas')) + tr(' por no tener huella: ') + (sin === 1 ? tr('actualízala con su botón') : tr('actualízalas una a una')) : '', mal.length ? mal[0] + (mal.length > 1 ? ' ' + tr('(y {x} más)').replace('{x}', mal.length - 1) : '') : ''].filter(Boolean).join('. '), mal.length || !bien ? 'mal' : sin ? 'info' : 'bien', 8000);
 });
-const RAZONES = { sinhuella: tr('sin huella: instálala desde su ficha'), sincatalogo: tr('ya no está en ningún repositorio'), root: tr('necesita root'), incompatible: tr('no es compatible con esta tele') };
+const RAZONES = { sinhuella: tr('sin huella: instálala desde su ficha'), sincatalogo: tr('ya no está en ningún repositorio'), origen: tr('ahora viene de otro repositorio: instálala desde su ficha'), incompatible: tr('no es compatible con esta tele') };
 const nombres = (l) => l.slice(0, 6).map((x) => '«' + x.titulo + '»').join(', ') + (l.length > 6 ? ' ' + tr('(y {x} más)').replace('{x}', l.length - 6) : '');
 const restaura = () => unaVez('copia', async () => {
-  const l = (await api('GET', 'copia')).faltan, van = l.filter((x) => x.estado === 'lista'), no = l.filter((x) => x.estado !== 'lista');
+  const l = (await api('GET', 'copia')).faltan, van = l.filter((x) => x.estado === 'lista'), no = l.filter((x) => x.estado !== 'lista'), raices = van.filter((x) => x.root);
   const porque = no.slice(0, 4).map((x) => '«' + x.titulo + '» (' + RAZONES[x.estado] + ')').join(', ') + (no.length > 4 ? ' ' + tr('(y {x} más)').replace('{x}', no.length - 4) : '');
   if (!van.length) return aviso(no.length ? tr('No se puede restaurar sola: ') + porque : tr('No falta ninguna app'), 'info', 8000);
-  if (!await dialogo('bajar', tr('¿Restaurar ') + cuantas(van.length, tr('app'), tr('apps')) + '?', tr('Se instalarán ') + nombres(van) + '.' + (no.length ? tr(' Se quedan fuera: ') + porque + '.' : ''), tr('Restaurar'))) return;
+  if (!await dialogo('bajar', tr('¿Restaurar ') + cuantas(van.length, tr('app'), tr('apps')) + '?', tr('Se instalarán ') + nombres(van) + '.' + (raices.length ? ' ' + nombres(raices) + ' (' + tr('pide root: podría no funcionar') + ').' : '') + (no.length ? tr(' Se quedan fuera: ') + porque + '.' : ''), tr('Restaurar'))) return;
   const r = await api('POST', 'restaurar', {});
   aviso(cuantas(r.puestas, tr('app en cola'), tr('apps en cola')), 'bien'); await sondea();
 });
+let pidiendoHistorial = false;
+function pideHistorial(sello) { if (pidiendoHistorial) return; pidiendoHistorial = true; api('GET', 'historial').then((r) => { S.apuntes = r.apuntes || []; }, () => {}).finally(() => { S.apuntesSello = sello; pidiendoHistorial = false; pinta(); }); }
+const borraHistorial = () => unaVez('hist', async () => { if (await dialogo('papelera', tr('¿Borrar el historial?'), tr('Se olvidará lo que se ha instalado o quitado hasta ahora. Las apps no se tocan.'), tr('Borrar historial'), true)) { await api('POST', 'historial/borrar', {}); S.apuntes = []; S.apuntesSello = null; await sondea(); } });
 const olvidaCopia = () => unaVez('copia', async () => {
   const l = (await api('GET', 'copia')).faltan;
   if (l.length && await dialogo('papelera', tr('¿Olvidar ') + cuantas(l.length, tr('app'), tr('apps')) + '?', tr('Saldrán de la copia: ') + nombres(l) + '.', tr('Olvidar'), true)) { await api('POST', 'olvidar', {}); await sondea(); }
@@ -608,7 +650,7 @@ function aviso(texto, tipo, ms) {
 // ---------- Pintado y sondeo
 function pinta() {
   pintaBarra();
-  const id = visible(); reconcilia(pantallas[id], piezas[id]());
+  const id = visible(); reconcilia(pantallas[id], conViejo(id, piezas[id]()));
   Foco.asegura(); pintaPie();
 }
 const vistas = new Map(); let turno = null, sondeando = null, otraVez = false, fallos = 0, primera = true;
@@ -648,7 +690,10 @@ async function consulta() {
     if (!S.visitado) { S.visitado = true; api('POST', 'visita', {}).then(sondea, () => { S.visitado = false; }); }
     // Tras un borrado de la tele faltan todas: se avisa una vez
     if (!S.avisadoCopia && e.faltan && e.faltan === e.copiadas && !e.cargando) { S.avisadoCopia = true; aviso(tr('Tienes ') + cuantas(e.faltan, tr('app guardada'), tr('apps guardadas')) + tr(' sin instalar. Restáuralas en Ajustes, en «Tus apps».'), 'info', 10000); }
-    if (S.avisarFin && !e.cargando) { S.avisarFin = false; aviso(S.apps.length ? tr('Catálogo actualizado: ') + cuantas(S.apps.length, tr('app'), tr('apps')) : tr('No se pudo leer ningún repositorio'), S.apps.length ? 'bien' : 'mal'); }
+    if (S.refrescando && !e.cargando && e.refresco && e.refresco.n > S.refN) {
+      S.refrescando = false; ocupaRefresco(); const r = e.refresco;
+      aviso(!r.ok ? tr('No se pudo leer ningún repositorio: se conserva el catálogo anterior') : tr('Catálogo actualizado: ') + (r.nuevas ? cuantas(r.nuevas, tr('app nueva'), tr('apps nuevas')) : tr('sin novedades')), r.ok ? 'bien' : 'mal', r.ok ? undefined : 8000);
+    }
     if ((nuevo || acaba) && S.seccion === 'ajustes') cargaRepos();
     if (nuevo && S.ficha) cargaFicha();
   } catch (e) { fallos++; if (S.listo) S.cortada = fallos > 1; else if (fallos > 3) S.error = e.message; }

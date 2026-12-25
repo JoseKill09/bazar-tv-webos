@@ -143,3 +143,11 @@ h1, h2, h3, strong, b { font-weight: 650; } em, i { font-style: normal; } small 
 .letra-grande .pestana { padding: 0 13px; gap: 8px; } .letra-grande #barra { gap: 6px; } .letra-grande .cuentas { display: none; } .letra-grande .hueco-tarea { padding: 0 6px; }
 .letra-grande .marca { white-space: nowrap; max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; }
 .letra-grande .repo { height: auto; min-height: 88px; }
+.boton.ambar { background: var(--ambar); border-color: var(--ambar); color: #221700; }
+.etiquetas { display: flex; flex-direction: column; gap: 10px; flex: none; } .es-fork, .sin-mant { display: flex; align-items: center; gap: 14px; font-size: calc(22px * var(--letra, 1)); } .es-fork .boton { height: 52px; padding: 0 22px; } .es-fork .ico, .sin-mant .ico { width: 26px; height: 26px; flex: none; }
+.sin-mant { color: #f3dca0; padding: 10px 18px; border-radius: 16px; background: #2a220ee0; border: 2px solid #5b4715; } .sin-mant .ico { color: var(--ambar); }
+.sinmant { color: var(--ambar); } .etiqueta-root { display: inline-flex; align-items: center; gap: 6px; align-self: end; color: var(--ambar); font-size: calc(20px * var(--letra, 1)); } .etiqueta-root .ico { width: 22px; height: 22px; }
+.forks small { align-self: center; } .unico-origen { font-size: calc(22px * var(--letra, 1)); } .unico-origen .nivel { margin-left: 6px; }
+.viejo { display: flex; align-items: center; gap: 14px; flex: none; padding: 10px 20px; border-radius: 16px; background: #2a220ee0; border: 2px solid #5b4715; color: #f3dca0; font-size: calc(22px * var(--letra, 1)); } .viejo .ico { width: 26px; height: 26px; color: var(--ambar); flex: none; } .viejo span { flex: 1; } .viejo .boton { height: 52px; padding: 0 22px; }
+
+.lista-origenes .origen em { white-space: normal; overflow: visible; }

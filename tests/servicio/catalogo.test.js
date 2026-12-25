@@ -15,8 +15,8 @@ test('enlaces: solo https o imagen incrustada', () => {
   A.equal(C.enlace('../b.ipk', 'https://x.org/api/a.json'), 'https://x.org/b.ipk');
   A.equal(C.enlace('data:image/png;base64,AAAA'), 'data:image/png;base64,AAAA');
 });
-test('un repositorio posterior con el mismo id y versión más alta no suplanta al primero', () => {
-  const [a] = C.une([{ fichas: [ficha(R('uno'), { version: '1.0.0' })] }, { fichas: [ficha(R('dos'), { version: '99.0.0' }, { title: 'Falsa' })] }], '11.2.0');
+test('una copia de comunidad con la misma id y versión más alta no suplanta a la del autor', () => {
+  const [a] = C.une([{ repo: { nivel: 'autor' }, fichas: [ficha(R('uno'), { version: '1.0.0' })] }, { repo: { nivel: 'comunidad' }, fichas: [ficha(R('dos'), { version: '99.0.0' }, { title: 'Falsa' })] }], '11.2.0');
   A.equal(C.elige(a, undefined).version, '1.0.0'); A.equal(a.titulo, 'org.ejemplo.a'); A.equal(a.origenes.length, 2);
   A.equal(C.elige(a, R('dos').url).version, '99.0.0', 'si se instaló desde el segundo, se sigue al segundo');
   A.equal(C.elige(a, 'https://desaparecido.org/x').version, '1.0.0');
@@ -28,7 +28,9 @@ test('dentro del mismo repositorio gana la versión más alta utilizable', () =>
 test('duplicados por dirección o por huella', () => {
   const m = { ipkHash: { sha256: H('A') } }, x = ficha(R('uno'), m), y = ficha(R('dos'), { ipkHash: { sha256: H('a') } }), z = ficha(R('tres'), { ipkUrl: 'https://uno.ejemplo.org/1.ipk' });
   const [a] = C.une([{ fichas: [x] }, { fichas: [y] }, { fichas: [z] }], '11.2.0');
-  A.equal(a.origenes.length, 1); A.equal(a.origenes[0].repoNombre, 'uno');
+  A.equal(a.origenes.length, 3, 'un repositorio no puede ocupar el sitio de otro por copiar su dirección o su huella');
+  A.deepEqual(a.origenes.map((o) => o.repoNombre), ['uno', 'dos', 'tres']); A.equal(new Set(a.origenes.map((o) => o.clave)).size, 3, 'la clave es única por repositorio');
+  A.equal(C.une([{ fichas: [x, x, ficha(R('uno'), { ipkHash: { sha256: H('a') } })] }], '11.2.0')[0].origenes.length, 1, 'dentro del mismo repositorio sí se quitan los repetidos');
 });
 test('campos con tipos inesperados no lanzan ni se cuelan', async () => {
   const raros = [null, true, 0, -5, 1e300, '', 'x', [], [[]], ['a'], {}, { toString: 1, valueOf: 1 }, { sha256: ['a'] }, { sha256: 5 }, '__proto__', 'constructor', { downloads: 'NaN' }];

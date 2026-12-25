@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la conexión y la gestión. Lo que va entre ** se destaca -->
+<resources>
+    <string name="g_titulo">Connecter votre TV</string>
+    <string name="g_pasos">Sur la TV, ouvrez **Bazar TV → Réglages → Téléphone**, activez **Connexion du téléphone** et appuyez sur **Afficher le code**.</string>
+    <string name="g_escanear">Scanner le QR</string>
+    <string name="g_pin">Utiliser le PIN</string>
+    <string name="g_sin_instalar">Je ne l’ai pas encore installée</string>
+    <string name="g_volver_tele">Retour à ma TV</string>
+    <string name="g_sin_permiso">Sans l’appareil photo, je ne peux pas lire le QR. Utilisez le PIN, ou autorisez l’appareil photo dans les réglages du téléphone.</string>
+    <string name="g_sin_camara">L’appareil photo n’est pas disponible. Utilisez le PIN : il fait la même chose.</string>
+    <string name="g_ajustes">Ouvrir les réglages du téléphone</string>
+    <string name="g_cerrar">Fermer</string>
+    <string name="g_apunta">Visez le code sur la TV</string>
+    <string name="g_qr_ajeno">Ce code n’est pas celui de Bazar TV. Cherchez celui de Réglages → Téléphone.</string>
+    <string name="g_qr_fuera">Ce code mène en dehors de votre réseau domestique, je ne l’ouvre donc pas.</string>
+    <string name="g_buscando">Recherche de votre TV…</string>
+    <string name="g_buscando_sub">Cela prend quelques secondes. Gardez la TV allumée.</string>
+    <string name="g_cancelar">Annuler</string>
+    <string name="g_elegir">Quelle TV est-ce ?</string>
+    <string name="g_elegir_sub">J’en ai trouvé plusieurs. La TV affiche son adresse à côté du PIN.</string>
+    <string name="g_cambiada">Votre TV a peut-être changé</string>
+    <string name="g_cambiada_sub">Elle ne répond plus à son adresse habituelle, mais j’ai trouvé celle-ci. Si c’est la vôtre, associez-la de nouveau avec le PIN.</string>
+    <string name="g_tele">TV %1$s</string>
+    <string name="g_buscar_otra_vez">Chercher de nouveau</string>
+    <string name="g_a_mano">Saisir l’adresse</string>
+    <string name="g_ninguna">Je ne trouve aucune TV</string>
+    <string name="g_rev_encendida">La TV est **allumée**</string>
+    <string name="g_rev_abierta">**Bazar TV** a été ouverte au moins une fois depuis l’allumage de la TV</string>
+    <string name="g_rev_conexion">La **connexion du téléphone** est activée, dans Réglages → Téléphone</string>
+    <string name="g_rev_wifi">Le téléphone et la TV sont sur le **même Wi-Fi**</string>
+    <string name="g_rev_permiso">**Appareils à proximité** est autorisé pour cette application dans les réglages du téléphone</string>
+    <string name="g_volver">Retour</string>
+    <string name="g_mano_titulo">Saisir l’adresse de la TV</string>
+    <string name="g_mano_sub">Elle se trouve à côté du code, dans **Réglages → Téléphone**.</string>
+    <string name="g_mano_campo">Adresse de la TV</string>
+    <string name="g_mano_ejemplo">Par exemple, 192.168.1.50</string>
+    <string name="g_mano_mal">Ce doit être une adresse de réseau domestique, comme 192.168.1.50</string>
+    <string name="g_conectar">Connecter</string>
+    <string name="g_conectando">Connexion à la TV…</string>
+    <string name="g_no_esta">Je ne trouve pas la TV</string>
+    <string name="g_no_esta_sub">Allumez-la et ouvrez **Bazar TV** une fois. Le téléphone doit être sur le même Wi-Fi.</string>
+    <string name="g_reintentar">Réessayer</string>
+    <string name="g_buscar_cambio">Chercher au cas où son adresse aurait changé</string>
+    <string name="g_actualizar_bazar">Mettre à jour Bazar TV</string>
+    <string name="g_otra">Connecter une autre TV</string>
+</resources>

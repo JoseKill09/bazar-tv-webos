@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del núcleo de la tienda: errores al leer repositorios y avisos de las novedades -->
+<resources>
+    <string name="nuc_sin_conexion">No se pudo conectar</string>
+    <string name="nuc_http">El servidor ha respondido con el error %1$s</string>
+    <string name="nuc_redireccion_insegura">Redirige a una conexión no segura</string>
+    <string name="nuc_redirecciones">Demasiadas redirecciones</string>
+    <string name="nuc_demasiado_grande">La respuesta es demasiado grande</string>
+    <string name="nuc_tiempo">Ha tardado demasiado en responder</string>
+    <string name="nuc_sin_formato">No tiene formato de repositorio</string>
+    <string name="nuc_json_roto">El archivo está dañado</string>
+    <string name="nuc_ninguna_app">No se ha podido leer ninguna app</string>
+    <string name="nuc_enlace_no_seguro">La dirección tiene que empezar por https://</string>
+    <string name="nuc_sin_ipk">Ahí no hay ningún archivo .ipk</string>
+    <string name="nuc_no_leido">No se ha podido leer: %1$s</string>
+    <string name="nuc_descarga_cortada">La descarga se cortó</string>
+    <string name="nuc_sin_espacio">No queda espacio en el móvil</string>
+    <plurals name="nuc_rescate">
+        <item quantity="one">El archivo está mal formado: se ha recuperado %1$d entrada</item>
+        <item quantity="other">El archivo está mal formado: se han recuperado %1$d entradas</item>
+    </plurals>
+    <string name="nuc_preliminar">Versión preliminar.</string>
+    <string name="nuc_con_copia">%1$s Se muestra la copia de %2$s.</string>
+    <string name="nuc_hace_menos_hora">hace menos de una hora</string>
+    <string name="nuc_hace_horas">hace %1$d h</string>
+    <plurals name="nuc_hace_dias">
+        <item quantity="one">hace %1$d día</item>
+        <item quantity="other">hace %1$d días</item>
+    </plurals>
+    <string name="nuc_limite_github">GitHub ha limitado las consultas durante un rato.</string>
+    <string name="nuc_no_consulta">No se han podido consultar las novedades.</string>
+    <string name="nuc_sin_notas">El autor no ha escrito notas para estas versiones.</string>
+    <string name="nuc_sin_novedades">El autor no ha publicado las novedades de esta app.</string>
+</resources>

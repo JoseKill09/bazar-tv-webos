@@ -2,7 +2,8 @@
 
 [← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
 
-The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the same steps in English and Spanish.
+The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the same steps in English and Spanish, and
+[this page](https://josekill09.github.io/bazar-tv-webos/install.html) has every way to install, from the easiest to the most technical.
 
 ## 1. Enable Developer Mode
 
@@ -29,6 +30,18 @@ The computer or phone must be on the same network as the TV.
 If the TV already has Homebrew Channel, add this repository in its settings and install Bazar TV from its list:
 `https://josekill09.github.io/bazar-tv-webos/r.json`
 
+### One command
+
+It finds the TV, asks for the passphrase, checks the download and installs the latest version. Read it first if you like:
+[install.ps1](install.ps1), [install.sh](install.sh).
+
+```sh
+# Windows (PowerShell)
+irm https://josekill09.github.io/bazar-tv-webos/install.ps1 | iex
+# macOS, Linux and Termux on Android (needs curl and openssh)
+curl -fsSL https://josekill09.github.io/bazar-tv-webos/install.sh | sh
+```
+
 ### LG command line tools
 
 With LG's [webOS TV CLI](https://webostv.developer.lge.com/develop/tools/cli-installation) installed, name the TV `tv` when asked:
@@ -43,20 +56,25 @@ ares-launch -d tv tv.bazar.app
 ### Ask an AI assistant
 
 If you use Claude Code, or another AI assistant that can run commands on a computer in the same network as the TV, it can do
-this step for you. Turn on Developer Mode and **Key Server** first (step 1), then paste:
+this step for you. Turn on Developer Mode and **Key Server** first (step 1), then paste the text below. Afterwards, turn Key Server off (step 3):
 
 ```text
 Install Bazar TV on my LG TV following https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/INSTALL.md
 Developer Mode and Key Server are already on. Ask me for the TV's IP address and passphrase.
+When it is done, remind me to turn Key Server off.
 ```
 
 Review the commands it asks to run before accepting them. A chat in the browser or on the phone cannot reach your TV.
 
-## 3. Keep Developer Mode alive
+## 3. Turn Key Server off
 
-The Developer Mode session expires after a while, and the TV then removes sideloaded apps. In Bazar TV open
-**Settings → Your TV** and turn on **Keep it active**, or press **Renew now**. The same
-screen shows the time left; check it now and then.
+Once Bazar TV is on the TV, you can turn **Key Server** off in the Developer Mode app. While it is on, the TV offers its
+(encrypted) SSH key to everyone on your network, protected only by the 6-character passphrase. You do not need it again to use Bazar TV.
+
+## 4. The Developer Mode session
+
+The session expires after a while, and the TV then removes sideloaded apps. Bazar TV has an option to renew it:
+**Settings → Your TV** has **Keep it active** and **Renew now**, and shows the time left. It is optional.
 
 ## Updating
 

@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const hash = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
 const igual = (a, b) => crypto.timingSafeEqual(Buffer.from(hash(a)), Buffer.from(hash(b)));
-const VIDA = 5 * 60000;
+const VIDA = 5 * 60000, MAX = 10, CADUCA = 90 * 864e5;
 module.exports = class Emparejador {
   constructor(telefonos, guarda, ahora = Date.now) { this.lista = telefonos; this.guarda = guarda; this.ahora = ahora; this.abierto = null; }
   abre() {
@@ -19,18 +19,27 @@ module.exports = class Emparejador {
       if (--a.intentos <= 0) { this.abierto = null; return { error: 'Demasiados intentos. Genera otro código en la tele.' }; }
       return { error: 'Código incorrecto. Intentos restantes: ' + a.intentos + '.' };
     }
+    if (this.lista.length >= MAX) return { error: 'Ya hay ' + MAX + ' teléfonos conectados. Quita uno en Ajustes → Teléfono y vuelve a intentarlo.' }; // el código sigue vigente
     this.abierto = null;
     const token = crypto.randomBytes(32).toString('base64url');
     this.lista.push({ id: crypto.randomBytes(6).toString('hex'), nombre: String(nombre || '').replace(/[^\p{L}\p{N} ._()-]/gu, '').trim().slice(0, 40) || 'Teléfono', hash: hash(token), alta: this.ahora(), visto: this.ahora() });
-    while (this.lista.length > 10) this.lista.shift();
     this.guarda();
     return { token };
   }
   busca(token) {
     if (!token) return null;
     const h = hash(token), t = this.lista.find((x) => x.hash === h);
+    if (t && this.ahora() - t.visto > CADUCA) { this.quita(t.id); return null; } // 90 días sin usarse: hay que volver a emparejar
     if (t && this.ahora() - t.visto > 3600e3) { t.visto = this.ahora(); this.guarda(); }
     return t || null;
+  }
+  // Prueba de que esta tele conoce el token de un teléfono, sin pedírselo ni enviarlo: la app comprueba el resultado antes de mandar el token.
+  // t = primeros 16 de sha256('id:' + sha256(token)); la prueba es HMAC-SHA256 con clave sha256(token) (como texto) sobre 'bazar-tv\n' + r. No cuenta como uso.
+  quien(r, t) {
+    if (!/^[0-9a-f]{32}$/.test(r || '') || !/^[0-9a-f]{16}$/.test(t || '')) return null;
+    let hallado = null;
+    for (const x of this.lista) { const e = hash('id:' + x.hash).slice(0, 16); if (e.length === t.length && crypto.timingSafeEqual(Buffer.from(e), Buffer.from(t))) hallado = x; }
+    return hallado ? crypto.createHmac('sha256', hallado.hash).update('bazar-tv\n' + r).digest('hex') : null;
   }
   quita(id) { const i = this.lista.findIndex((x) => x.id === id); if (i >= 0) { this.lista.splice(i, 1); this.guarda(); } return i >= 0; }
   publica() { return this.lista.map(({ id, nombre, alta, visto }) => ({ id, nombre, alta, visto })); }

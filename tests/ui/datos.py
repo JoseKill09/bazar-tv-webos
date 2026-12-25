@@ -46,6 +46,10 @@ def crea_apps(n=61):
     pon(3, titulo="Ábaco " + "extraordinariamente larguísimo " * 5, resumen="Una descripción corta que de corta no tiene nada. " * 8)
     pon(4, titulo="Supercalifragilístico" * 4, icono="https://img.prueba/roto.svg")
     pon(5, dict(verificable=False))
+    if n >= 60:  # forks, sin mantenimiento (ids altos: no alteran el orden de las pruebas de antes)
+        i = lambda k: f"org.ejemplo.app{k:03d}"
+        pon(40, matriz=i(41)); pon(41, forks=[i(40), i(42)]); pon(42, matriz=i(41), matrizUrl="https://github.com/autor/original"); pon(43, matrizUrl="https://github.com/autor/fuera-del-catalogo")
+        pon(55, archivada=True, actividad=1.6e12); pon(56, actividad=1.6e12)
     pon(6, root=True); pon(7, compatible=False, det=dict(webos=">=25"))
     pon(8, compatible=None, det=dict(root=None, webos="", fuente=""), descargas=0, tam=0); apps[8]["_"]["origenes"][0]["tam"] = 0
     pon(9, icono="", captura=""); apps[9]["_"]["capturas"] = []
@@ -57,12 +61,13 @@ def crea_apps(n=61):
 
 class Falso:
     def __init__(self, n=61):
-        self.apps = crea_apps(n); self.sello = 1; self.tareas = []; self.n = 0; self.cargando = False; self.avanza = True; self.falla = {}; self.caido = False; self.token = "t1"; self.posts = []; self.cuenta = {}
+        self.apps = crea_apps(n); self.sello = 1; self.tareas = []; self.n = 0; self.cargando = False; self.avanza = True; self.falla = {}; self.conRoot = False; self.refresco = dict(n=0, nuevas=0, ok=True); self.caido = False; self.viejo = False; self.token = "t1"; self.posts = []; self.cuenta = {}
         self.sueltas = [dict(id="com.otra.sidecar", version="3.1", titulo="Cargada a mano"), dict(id="tv.bazar.app", version="1.0.0", titulo="Bazar TV")]
         self.repos = [dict(nombre=r, url=f"https://{i}.repo.prueba/apps.json", serie=True, nivel="oficial" if not i else "autor", activo=i != 3, estado=dict(ok=True, n=15 + i)) for i, r in enumerate(REPOS)] + [dict(nombre=f"Colección {i}", url=f"https://coleccion{i}.prueba/una/ruta/bastante/larga/para/ver/como/se/recorta/repo.json", serie=True, nivel="comunidad" if i % 3 else "autor", activo=True, estado=dict(ok=i % 4 != 1, n=i * 3, error="HTTP 404" if i % 8 == 1 else "respuesta demasiado grande y con un texto de error muy largo que ocupa varias líneas")) for i in range(54)]
         self.espacio = dict(libre=1.24e9, total=4.1e9)
         self.copiadas = 0; self.faltan = []
         self.sesion = dict(quedan="118h:42m", horas=118.7, error="", auto=False, renovada=0); self.movil = dict(activo=False, url="", error="", telefonos=[], emparejando=None)
+    def fin_refresco(self, nuevas=0, ok=True): self.cargando = False; self.sello += 1; self.refresco = dict(n=self.refresco["n"] + 1, nuevas=nuevas, ok=ok)
     def app(self, i): return next((a for a in self.apps if a["id"] == i), None)
     def paso(self):
         t = next((x for x in self.tareas if not x["fin"]), None)
@@ -86,13 +91,14 @@ class Falso:
         if token != "Bearer " + self.token: return 401, dict(error="Sesión no válida")
         if metodo == "POST": self.posts.append((r, b))
         if r == "estado":
-            self.paso(); return 200, dict(sello=self.sello, cargando=self.cargando, version="1.0.0", info=dict(modelName="OLED55-PRUEBA", sdkVersion="11.2.0", firmwareVersion="43.20.10"), espacio=self.espacio, copiadas=self.copiadas, faltan=len(self.faltan), sesion=self.sesion, ultima=int(time.time() * 1000) - 7.3e6, tareas=self.tareas[-8:])
+            self.paso(); return 200, dict(sello=self.sello, cargando=self.cargando, conRoot=self.conRoot, refresco=self.refresco, version="1.0.0", info=dict(modelName="OLED55-PRUEBA", sdkVersion="11.2.0", firmwareVersion="43.20.10"), espacio=self.espacio, copiadas=self.copiadas, faltan=len(self.faltan), sesion=self.sesion, ultima=int(time.time() * 1000) - 7.3e6, catalogoViejo=self.viejo, catalogoDe=int(time.time() * 1000) - 9e8, tareas=self.tareas[-8:])
         if r == "catalogo": return 200, dict(sello=self.sello, apps=[{k: v for k, v in a.items() if k != "_"} for a in self.apps], sueltas=self.sueltas)
         if r == "app":
             a = self.app(q["id"]); return (200, {**{k: v for k, v in a.items() if k != "_"}, **a["_"]}) if a else (404, dict(error="App no encontrada"))
         if r == "instalar":
             a = self.app(b["id"]); o = next(x for x in a["_"]["origenes"] if x["clave"] == b.get("origen", a["_"]["elegido"]))
-            if not o["verificable"] and not b.get("sinHuella"): return 409, dict(error="Falta confirmar: esta app no trae huella de verificación")
+            if o.get("root") is True and not self.conRoot and not a["instalada"] and b.get("conRoot") is not True: return 409, dict(error="Esta app pide root y tu tele no lo tiene: podría no funcionar", codigo="root")
+            if not o["verificable"] and not b.get("sinHuella"): return 409, dict(error="Falta confirmar: esta app no trae huella de verificación", codigo="huella")
             return self.encola("instalar", a["id"], a["titulo"])
         if r == "desinstalar": a = self.app(b["id"]) or next(s for s in self.sueltas if s["id"] == b["id"]); return self.encola("quitar", a["id"], a["titulo"])
         if r == "cancelar": t = next(x for x in self.tareas if x["n"] == b["n"]); t["cancelada"] = t["estado"] in ("espera", "descargando"); return 200, dict(ok=t["cancelada"])

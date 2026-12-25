@@ -149,7 +149,7 @@ async function api(metodo, ruta, datos, ms) {
     }
     if (r.status === 401 && !intento) { base.token = ''; continue; }
     let d = null; try { d = await r.json(); } catch (e) {}
-    if (!r.ok) throw Object.assign(new Error((d && typeof d.error === 'string' && tr(d.error)) || 'Error ' + r.status), { codigo: r.status });
+    if (!r.ok) throw Object.assign(new Error((d && typeof d.error === 'string' && tr(d.error)) || 'Error ' + r.status), { codigo: r.status, motivo: d && typeof d.codigo === 'string' ? d.codigo : '', desde: d && d.desde, hacia: d && d.hacia });
     return d || {};
   }
 }

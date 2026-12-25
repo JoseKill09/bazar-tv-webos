@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos y sesión de desarrollador -->
+<resources>
+    <string name="fon_titulo">Avvisi e sessione</string>
+    <string name="fon_sub">Facoltativi e disattivati all’inizio. Funzionano in background e non installano mai nulla.</string>
+    <string name="fon_sesion_t">Rinnova la sessione sviluppatore</string>
+    <string name="fon_sesion_d">Ogni 3 giorni chiede a LG di riavviare il conto alla rovescia di 1000 ore, così la TV non cancella le tue app.</string>
+    <string name="fon_nov_t">Avviso di aggiornamenti</string>
+    <string name="fon_nov_d">Una volta al giorno, una sola notifica se le tue app installate hanno una nuova versione. La TV non deve essere accesa.</string>
+    <string name="fon_bor_t">Avviso di app cancellate</string>
+    <string name="fon_bor_d">Ti avvisa se la TV risponde ma ha perso la modalità sviluppatore o tutte le tue app, così puoi ripristinarle. Controlla solo sulla tua rete Wi-Fi di casa.</string>
+    <plurals name="fon_quedan"><item quantity="one">Manca %d giorno</item><item quantity="other">Mancano %d giorni</item></plurals>
+    <string name="fon_quedan_hoy">Manca meno di un giorno</string>
+    <string name="fon_quedan_nada">Non ancora controllato</string>
+    <string name="fon_ultima">Ultima volta: %1$s</string>
+    <string name="fon_siguiente">Prossima, circa: %1$s</string>
+    <string name="fon_nunca">mai</string>
+    <string name="fon_pronto">a breve</string>
+    <string name="fon_proximas">nelle prossime ore</string>
+    <string name="fon_renovar">Rinnova ora</string>
+    <string name="fon_renovando">Rinnovo in corso…</string>
+    <string name="fon_leer">Leggi il codice dalla TV</string>
+    <string name="fon_leyendo">Lettura in corso…</string>
+    <string name="fon_res_bien">Sessione rinnovata.</string>
+    <string name="fon_res_temporal">Non sono riuscito a rinnovarla adesso (nessuna connessione, o LG non ha risposto). Riproverò.</string>
+    <string name="fon_res_rechazada">LG non riconosce più questa sessione. Sulla TV apri l’app Developer Mode e controlla che la sessione sia attiva e abbia ancora tempo. Poi leggi di nuovo il codice qui.</string>
+    <string name="fon_res_sin_codigo">Il codice non è ancora stato letto. Leggilo dalla TV una volta; per farlo mi serve la tua passphrase SSH.</string>
+    <string name="fon_acc_sin_respuesta">La TV non ha risposto. Accendila, collegati alla tua rete Wi-Fi di casa e riprova.</string>
+    <string name="fon_acc_sin_codigo">Non ho trovato un codice valido sulla TV. La modalità sviluppatore è attiva?</string>
+    <string name="fon_acc_clave_incorrecta">Questa passphrase non apre la TV.</string>
+    <string name="fon_clave_t">Passphrase SSH</string>
+    <string name="fon_clave_d">Mi serve una volta per leggere il codice dalla TV. Non viene salvata.</string>
+    <string name="fon_clave_campo">Passphrase</string>
+    <string name="fon_seguir">Continua</string>
+    <string name="fon_cancelar">Annulla</string>
+    <string name="fon_limites_t">Da sapere</string>
+    <string name="fon_limites">Rinnovare non impedisce a LG di disattivare la modalità sviluppatore se accedi su un’altra TV con lo stesso account, o se la TV si riavvia molte volte senza internet. Usa un servizio di LG non ufficiale che potrebbe smettere di funzionare.</string>
+    <string name="fon_uno">Solo un’app dovrebbe rinnovare la sessione. Non serve usare altre app che la rinnovano nello stesso momento.</string>
+    <string name="fon_perm_t">Le notifiche sono bloccate</string>
+    <string name="fon_perm">Senza quel permesso non posso mostrare gli avvisi. Consentili nelle impostazioni di sistema e riattiva l’interruttore.</string>
+    <string name="fon_perm_ajustes">Apri le impostazioni delle notifiche</string>
+    <string name="fon_bat_t">Attività in background</string>
+    <string name="fon_bat">Alcuni telefoni limitano le attività in background per risparmiare batteria, quindi gli avvisi possono arrivare in ritardo. Se succede, cerca Bazar TV nelle impostazioni della batteria.</string>
+    <string name="fon_bat_ajustes">Apri le impostazioni della batteria</string>
+    <string name="fon_inv_t">Vuoi gli avvisi?</string>
+    <string name="fon_inv">Bazar TV può rinnovare la tua sessione sviluppatore perché la TV mantenga le tue app e avvisarti di aggiornamenti o app cancellate. Sono disattivati finché non li attivi.</string>
+    <string name="fon_inv_ver">Vedi gli avvisi</string>
+    <string name="fon_inv_no">Non ora</string>
+    <string name="fon_canal_sesion">Sessione sviluppatore</string>
+    <string name="fon_canal_novedades">Aggiornamenti</string>
+    <string name="fon_canal_borradas">App cancellate</string>
+    <string name="fon_publico">Hai un avviso</string>
+    <string name="fon_y_mas"> e altro</string>
+    <string name="fon_av_falla_t">Non sono riuscito a rinnovare la sessione</string>
+    <string name="fon_av_falla">Non funziona da diversi giorni. Controlla che il telefono abbia internet e apri Bazar TV.</string>
+    <string name="fon_av_rechazada_t">LG non riconosce la sessione</string>
+    <string name="fon_av_rechazada">Apri Bazar TV, Avvisi e sessione, e leggi di nuovo il codice dalla TV.</string>
+    <string name="fon_av_poca_t">La sessione sviluppatore sta per scadere</string>
+    <plurals name="fon_av_poca"><item quantity="one">Manca %d giorno. Apri Bazar TV e rinnovala.</item><item quantity="other">Mancano %d giorni. Apri Bazar TV e rinnovala.</item></plurals>
+    <plurals name="fon_av_act_t"><item quantity="one">%d aggiornamento disponibile</item><item quantity="other">%d aggiornamenti disponibili</item></plurals>
+    <string name="fon_av_modo_t">La TV ha perso la modalità sviluppatore</string>
+    <string name="fon_av_modo">La TV risponde ma la modalità sviluppatore è disattivata, quindi le tue app potrebbero non esserci più. Apri Le mie app per ripristinarle.</string>
+    <string name="fon_av_apps_t">Le tue app sembrano sparite</string>
+    <string name="fon_av_apps">La TV risponde ma nessuna delle tue app è installata. Apri Le mie app per ripristinarle.</string>
+</resources>

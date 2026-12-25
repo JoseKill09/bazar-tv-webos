@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Testi del nucleo del negozio: errori di lettura dei repository e avvisi sulle novità -->
+<resources>
+    <string name="nuc_sin_conexion">Impossibile connettersi</string>
+    <string name="nuc_http">Il server ha risposto con l’errore %1$s</string>
+    <string name="nuc_redireccion_insegura">Reindirizza a una connessione non sicura</string>
+    <string name="nuc_redirecciones">Troppi reindirizzamenti</string>
+    <string name="nuc_demasiado_grande">La risposta è troppo grande</string>
+    <string name="nuc_tiempo">Ci ha messo troppo tempo a rispondere</string>
+    <string name="nuc_sin_formato">Non sembra un repository</string>
+    <string name="nuc_json_roto">Il file è danneggiato</string>
+    <string name="nuc_ninguna_app">Non è stato possibile leggere nessuna app</string>
+    <string name="nuc_enlace_no_seguro">L’indirizzo deve iniziare con https://</string>
+    <string name="nuc_sin_ipk">Lì non c’è nessun file .ipk</string>
+    <string name="nuc_no_leido">Impossibile leggerlo: %1$s</string>
+    <string name="nuc_descarga_cortada">Il download è stato interrotto</string>
+    <string name="nuc_sin_espacio">Spazio insufficiente sul telefono</string>
+    <plurals name="nuc_rescate">
+        <item quantity="one">Il file è malformato: recuperata %1$d voce</item>
+        <item quantity="many">Il file è malformato: recuperate %1$d voci</item>
+        <item quantity="other">Il file è malformato: recuperate %1$d voci</item>
+    </plurals>
+    <string name="nuc_preliminar">Versione preliminare.</string>
+    <string name="nuc_con_copia">%1$s Viene mostrata la copia del %2$s.</string>
+    <string name="nuc_hace_menos_hora">meno di un’ora fa</string>
+    <string name="nuc_hace_horas">%1$d h fa</string>
+    <plurals name="nuc_hace_dias">
+        <item quantity="one">%1$d giorno fa</item>
+        <item quantity="many">%1$d giorni fa</item>
+        <item quantity="other">%1$d giorni fa</item>
+    </plurals>
+    <string name="nuc_limite_github">GitHub ha limitato le richieste per un po’.</string>
+    <string name="nuc_no_consulta">Impossibile controllare le novità.</string>
+    <string name="nuc_sin_notas">L’autore non ha scritto note per queste versioni.</string>
+    <string name="nuc_sin_novedades">L’autore non ha pubblicato le novità di questa app.</string>
+</resources>

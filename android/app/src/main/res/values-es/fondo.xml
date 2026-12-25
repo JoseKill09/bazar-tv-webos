@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos y sesión de desarrollador -->
+<resources>
+    <string name="fon_titulo">Avisos y sesión</string>
+    <string name="fon_sub">Opcionales y apagados al principio. Trabajan en segundo plano y nunca instalan nada.</string>
+    <string name="fon_sesion_t">Renovar la sesión de desarrollador</string>
+    <string name="fon_sesion_d">Cada 3 días pide a LG que reinicie la cuenta de 1000 horas, para que la tele no borre tus apps.</string>
+    <string name="fon_nov_t">Aviso de actualizaciones</string>
+    <string name="fon_nov_d">Una vez al día, una notificación si tus apps instaladas tienen versión nueva. La tele no tiene que estar encendida.</string>
+    <string name="fon_bor_t">Aviso de apps borradas</string>
+    <string name="fon_bor_d">Te avisa si la tele responde pero ha perdido el modo desarrollador o todas tus apps, para que las restaures. Solo comprueba en tu wifi de casa.</string>
+    <plurals name="fon_quedan"><item quantity="one">Queda %d día</item><item quantity="other">Quedan %d días</item></plurals>
+    <string name="fon_quedan_hoy">Queda menos de un día</string>
+    <string name="fon_quedan_nada">Aún sin comprobar</string>
+    <string name="fon_ultima">Última vez: %1$s</string>
+    <string name="fon_siguiente">Siguiente, aproximadamente: %1$s</string>
+    <string name="fon_nunca">nunca</string>
+    <string name="fon_pronto">pronto</string>
+    <string name="fon_proximas">en las próximas horas</string>
+    <string name="fon_renovar">Renovar ahora</string>
+    <string name="fon_renovando">Renovando…</string>
+    <string name="fon_leer">Leer el código de la tele</string>
+    <string name="fon_leyendo">Leyendo…</string>
+    <string name="fon_res_bien">Sesión renovada.</string>
+    <string name="fon_res_temporal">Ahora no he podido renovarla (sin conexión, o LG no ha contestado). Lo intentaré otra vez.</string>
+    <string name="fon_res_rechazada">LG ya no reconoce esta sesión. En la tele, abre la app Developer Mode y comprueba que la sesión está activa y con tiempo. Después, lee aquí el código otra vez.</string>
+    <string name="fon_res_sin_codigo">Aún no se ha leído el código. Léelo de la tele una vez; para eso necesito tu passphrase SSH.</string>
+    <string name="fon_acc_sin_respuesta">La tele no ha contestado. Enciéndela, conéctate a la wifi de casa y prueba otra vez.</string>
+    <string name="fon_acc_sin_codigo">No he encontrado un código válido en la tele. ¿Está activado el modo desarrollador?</string>
+    <string name="fon_acc_clave_incorrecta">Esa passphrase no abre la tele.</string>
+    <string name="fon_clave_t">Passphrase SSH</string>
+    <string name="fon_clave_d">La necesito una vez para leer el código de la tele. No se guarda.</string>
+    <string name="fon_clave_campo">Passphrase</string>
+    <string name="fon_seguir">Continuar</string>
+    <string name="fon_cancelar">Cancelar</string>
+    <string name="fon_limites_t">Conviene saber</string>
+    <string name="fon_limites">Renovar no evita que LG desactive el modo desarrollador si inicias sesión en otra tele con la misma cuenta, ni si la tele se reinicia muchas veces sin internet. Usa un servicio de LG que no es oficial y podría dejar de funcionar.</string>
+    <string name="fon_uno">Solo una app debería renovar la sesión. No hace falta usar a la vez otras apps que también la renueven.</string>
+    <string name="fon_perm_t">Las notificaciones están bloqueadas</string>
+    <string name="fon_perm">Sin ese permiso no puedo mostrar avisos. Permítelos en los ajustes del sistema y vuelve a encender el interruptor.</string>
+    <string name="fon_perm_ajustes">Abrir ajustes de notificaciones</string>
+    <string name="fon_bat_t">Tareas en segundo plano</string>
+    <string name="fon_bat">Algunos móviles limitan las tareas en segundo plano para ahorrar batería, y los avisos pueden llegar tarde. Si te pasa, busca Bazar TV en los ajustes de batería.</string>
+    <string name="fon_bat_ajustes">Abrir ajustes de batería</string>
+    <string name="fon_inv_t">¿Quieres avisos?</string>
+    <string name="fon_inv">Bazar TV puede renovar tu sesión de desarrollador para que la tele conserve tus apps, y avisarte de actualizaciones o de apps borradas. Están apagados hasta que los enciendas.</string>
+    <string name="fon_inv_ver">Ver los avisos</string>
+    <string name="fon_inv_no">Ahora no</string>
+    <string name="fon_canal_sesion">Sesión de desarrollador</string>
+    <string name="fon_canal_novedades">Actualizaciones</string>
+    <string name="fon_canal_borradas">Apps borradas</string>
+    <string name="fon_publico">Tienes un aviso</string>
+    <string name="fon_y_mas"> y más</string>
+    <string name="fon_av_falla_t">No he podido renovar la sesión</string>
+    <string name="fon_av_falla">Lleva fallando varios días. Comprueba que el móvil tiene internet y abre Bazar TV.</string>
+    <string name="fon_av_rechazada_t">LG no reconoce la sesión</string>
+    <string name="fon_av_rechazada">Abre Bazar TV, Avisos y sesión, y lee otra vez el código de la tele.</string>
+    <string name="fon_av_poca_t">La sesión de desarrollador está a punto de acabar</string>
+    <plurals name="fon_av_poca"><item quantity="one">Queda %d día. Abre Bazar TV y renuévala.</item><item quantity="other">Quedan %d días. Abre Bazar TV y renuévala.</item></plurals>
+    <plurals name="fon_av_act_t"><item quantity="one">%d actualización disponible</item><item quantity="other">%d actualizaciones disponibles</item></plurals>
+    <string name="fon_av_modo_t">La tele ha perdido el modo desarrollador</string>
+    <string name="fon_av_modo">La tele responde pero el modo desarrollador está apagado, así que tus apps pueden haberse borrado. Abre Mis apps para restaurarlas.</string>
+    <string name="fon_av_apps_t">Parece que tus apps se han borrado</string>
+    <string name="fon_av_apps">La tele responde pero no tiene ninguna de tus apps. Abre Mis apps para restaurarlas.</string>
+</resources>

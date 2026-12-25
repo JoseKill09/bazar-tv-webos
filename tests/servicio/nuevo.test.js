@@ -3,6 +3,11 @@ const { caso, entrada, espera, hasta, PIEZAS, crypto } = require('./ayuda'), A =
 const test = require('node:test'), RAIZ = process.env.SIM_FUENTE || path.join(__dirname, '../../fuente');
 const { clasifica } = require(path.join(RAIZ, 'servicio/categorias'));
 const B = entrada('buena-1.0.0').id;
+// Llaves de usar y tirar (nunca las reales): una principal, una de reserva y una ajena
+const par = () => { const k = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); return { priv: k.privateKey, pub: k.publicKey.export({ type: 'spki', format: 'der' }).toString('base64') }; };
+const K1 = par(), K2 = par(), AJENA = par();
+process.env.BAZAR_LLAVES = JSON.stringify([K1.pub, K2.pub]);
+const firmar = (version, sha, k = K1, id = 'tv.bazar.app') => crypto.sign('sha256', Buffer.from(id + '\n' + version + '\n' + sha), { key: k.priv, dsaEncoding: 'der' }).toString('base64');
 
 test('categorías: tu corrección manda, luego la lista, el repositorio y las reglas; con empate, «otras»', () => {
   const f = (o) => Object.assign({ id: 'org.ejemplo.x', titulo: 'X', resumen: '', larga2: '', cat: 'otras' }, o);
@@ -18,7 +23,7 @@ test('categorías: tu corrección manda, luego la lista, el repositorio y las re
 
 caso('fijar evita la actualización, ocultar se recuerda, y la categoría se corrige a mano', async (w, inicia) => {
   w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0')] };
-  const S = await inicia(['/r.json'], { tele: { instaladas: [{ id: B, version: '0.5.0', titulo: 'Vieja' }] } });
+  const S = await inicia(['/r.json'], { tele: { instaladas: [{ id: B, version: '0.5.0', titulo: 'Vieja' }] }, archivos: { 'ajustes.json': JSON.stringify({ seguidos: { [B]: w.url + '/r.json' } }) } });
   const app = async () => (await S.get('catalogo')).apps.find((a) => a.id === B);
   A.equal((await app()).actualiza, true);
   A.equal((await S.post('marca', { id: B, fijada: true, oculta: true })).codigo, 200);
@@ -121,7 +126,7 @@ caso('móvil: cerrado de serie; emparejar, usar, límites y retirar', async (w, 
   A.equal((await S.get('movil')).telefonos[0].nombre, 'Mi móvil');
   A.equal((await movil(url, '/api/catalogo', { token })).d.apps.length, 1);
   for (const r of ['movil', 'sesiontele']) A.equal((await movil(url, '/api/' + r, { token })).codigo, 404, r + ' es solo de la tele');
-  A.equal((await movil(url, '/api/olvidar', { token, cuerpo: {} })).codigo, 404);
+  A.equal((await movil(url, '/api/visita', { token, cuerpo: {} })).codigo, 404);
   const i = await movil(url, '/api/instalar', { token, cuerpo: { id: B } }); A.equal(i.codigo, 200);
   await S.fin(i.d.tarea); A.equal((await S.tarea(i.d.tarea)).quien, 'Mi móvil');
   await S.post('movil/quitar', { id: (await S.get('movil')).telefonos[0].id });
@@ -181,7 +186,7 @@ function ipkTienda() {
 }
 caso('la tienda solo se actualiza desde su repositorio, con huella y hacia delante', async (w, inicia) => {
   const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
-  const yo = (version, extra) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: Object.assign({ id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha } }, extra) }] });
+  const yo = (version, extra) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: Object.assign({ id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha }, firma: firmar(version, sha) }, extra) }] });
   w.rutas['/yo.ipk'] = ipk; w.rutas['/ajeno.json'] = yo('99.0.0'); w.rutas['/mio.json'] = yo('99.0.0', { ipkHash: undefined });
   const env = { BAZAR_PROPIO: w.url + '/mio.json' };
   // Otro repositorio no puede ofrecer una versión de la tienda
@@ -196,7 +201,7 @@ caso('la tienda solo se actualiza desde su repositorio, con huella y hacia delan
 });
 caso('al abrir se avisa de la versión nueva de la tienda y se instala', async (w, inicia) => {
   const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
-  const yo = (version) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: { id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha } } }] });
+  const yo = (version) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: { id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha }, firma: firmar(version, sha) } }] });
   w.rutas['/yo.ipk'] = ipk; w.rutas['/mio.json'] = yo('0.0.1');
   const env = { BAZAR_PROPIO: w.url + '/mio.json' }, S = await inicia(['/mio.json'], { env });
   A.equal((await S.post('propia')).d.hay, false);
@@ -208,6 +213,37 @@ caso('al abrir se avisa de la versión nueva de la tienda y se instala', async (
   A.equal((await S.get('estado')).actualizables, 1);
   r = await S.post('instalar', { id: 'tv.bazar.app' }); A.equal(r.codigo, 200, JSON.stringify(r.d));
   const t = await S.fin(r.d.tarea); A.equal(t.estado, 'hecho', t.error);
+});
+caso('la actualización de la propia tienda no se anula por root (sin root en la tele)', async (w, inicia) => {
+  const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
+  const yo = (version) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: { id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: true, ipkHash: { sha256: sha }, firma: firmar(version, sha) } }] });
+  w.rutas['/yo.ipk'] = ipk; w.rutas['/mio.json'] = yo('99.0.0');
+  const S = await inicia(['/mio.json'], { env: { BAZAR_PROPIO: w.url + '/mio.json' } });
+  A.equal((await S.get('estado')).conRoot, false);
+  const n = (await S.post('propia')).d; A.equal(n.hay, true); A.equal((await S.get('estado')).actualizables, 1);
+  const r = await S.post('instalar', { id: 'tv.bazar.app' }); A.equal(r.codigo, 200, JSON.stringify(r.d));
+  A.equal((await S.fin(r.d.tarea)).estado, 'hecho');
+});
+caso('firma: la tienda solo se ofrece y se instala con firma válida de alguna llave, y con versión mayor', async (w, inicia) => {
+  const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
+  const yo = (version, firma) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: { id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha }, firma } }] });
+  w.rutas['/yo.ipk'] = ipk; const env = { BAZAR_PROPIO: w.url + '/mio.json' };
+  const prueba = async (version, firma, hay, que, extra) => {
+    w.rutas['/mio.json'] = yo(version, firma); const S = await inicia(['/mio.json'], { env: Object.assign({}, env, extra) });
+    A.equal((await S.post('propia')).d.hay, hay, 'ofrece: ' + que); A.equal((await S.get('estado')).actualizables, hay ? 1 : 0, 'actualizables: ' + que);
+    const r = await S.post('instalar', { id: 'tv.bazar.app' }); A.equal(r.codigo === 200, hay, 'instala: ' + que + ' ' + JSON.stringify(r.d));
+    const f = JSON.stringify(await S.get('app?id=tv.bazar.app').catch(() => ({}))); A.ok(!f.includes('"firma"'), 'la firma no sale por la API'); return S;
+  };
+  await prueba('99.0.0', firmar('99.0.0', sha, K1), true, 'llave principal');
+  await prueba('99.0.0', firmar('99.0.0', sha, K2), true, 'llave de reserva');
+  await prueba('99.0.0', firmar('99.0.0', sha, AJENA), false, 'firma de una llave ajena');
+  await prueba('99.0.0', firmar('98.0.0', sha, K1), false, 'firma de otra versión');
+  await prueba('99.0.0', firmar('99.0.0', 'a'.repeat(64), K1), false, 'firma de otra huella');
+  await prueba('99.0.0', undefined, false, 'sin firma');
+  await prueba('99.0.0', 'no es base64 ' + 'x'.repeat(300), false, 'firma ilegible o demasiado larga');
+  await prueba('99.0.0', firmar('99.0.0', sha, K1), false, 'sin llaves incluidas', { BAZAR_LLAVES: '[]' });
+  await prueba('1.0.0', firmar('1.0.0', sha, K1), false, 'versión igual');
+  await prueba('0.9.0', firmar('0.9.0', sha, K1), false, 'versión menor');
 });
 caso('cuenta las descargas de la tienda sumando sus .ipk publicados', async (w, inicia) => {
   w.rutas['/gh/repos/JoseKill09/bazar-tv-webos/releases?per_page=100'] = [{ assets: [{ name: 'a.ipk', download_count: 7 }, { name: 'repo.json', download_count: 900 }] }, { assets: [{ name: 'b.ipk', download_count: 5 }] }];

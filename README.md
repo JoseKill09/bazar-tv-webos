@@ -28,6 +28,8 @@ the pointer: install, update and remove IPK apps directly on the TV.
 - **Survives Developer Mode resets**: your app list is backed up and can be restored; optionally renews the session for you.
 - **Phone companion** (a web page served by the TV, no app to install): browse, install, manage your
   repositories, and send any IPK by link, GitHub repository or file.
+- **Android app** (optional): it walks you through Developer Mode, finds the TV, installs Bazar TV on it, and then lets you
+  browse, install and update apps from the phone.
 - Categories, search, hide apps, sort by size.
 - Three text sizes for reading from a distance.
 - English, Español, Italiano, Français.
@@ -46,6 +48,17 @@ the pointer: install, update and remove IPK apps directly on the TV.
 | --- | --- | --- | --- |
 | ![Phone catalogue](docs/img/phone-catalogue.png) | ![Phone app page](docs/img/phone-app-page.png) | ![Phone repositories](docs/img/phone-repositories.png) | ![Phone IPK install](docs/img/phone-ipk.png) |
 
+## The apps come from their authors
+
+Bazar TV does not modify the apps it installs. They are downloaded directly from their authors' repositories, or from
+community ones, and installed as they are.
+
+## For developers: get your app seen
+
+Bazar TV also helps webOS projects get noticed, especially new ones. If you publish an IPK on GitHub, add the topic
+`bazar-tv-app` to your project. Once it is approved and the catalogue updates, it appears on the home screen of every user
+who already has Bazar TV, under **New since your last visit**, the next time they open it. [How to list your app](docs/DEVELOPERS.md).
+
 ## Requirements
 
 - An LG TV running webOS with **Developer Mode** enabled. Root is not needed.
@@ -56,10 +69,16 @@ the pointer: install, update and remove IPK apps directly on the TV.
 
 Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). You need a computer or an Android phone.
 
+**Easiest, with an Android phone (8.0 or newer):** install
+[`bazar-tv.apk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk) and follow its steps. It is not on Google
+Play, so Android will ask you to allow installing it. Phone and TV must be on the same network.
+
+**From a computer:**
+
 1. Enable Developer Mode on the TV.
 2. Download [`bazar-tv.ipk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk).
 3. Install it with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) (Android, Windows, macOS, Linux)
-   or LG's `ares-install`.
+   or [any of the other ways](https://josekill09.github.io/bazar-tv-webos/install.html): Homebrew Channel, one command in a terminal, LG's tools.
 
 Using Claude Code or another AI assistant that can run commands on your computer? [Ask it to install Bazar TV for you](docs/INSTALL.md#ask-an-ai-assistant).
 
@@ -71,7 +90,7 @@ From then on Bazar TV offers its own updates.
 
 - Apps come from third parties. Bazar TV checks that the file matches the published checksum,
   **not** what the app does. Community repositories are not reviewed; you can switch any of them off in Settings.
-- Some apps need root and are marked as such; they are not installed.
+- Some apps need root and are marked as such. Without root on your TV you can still install them after a warning, but they might not work.
 - Removing Developer Mode, or letting it expire, removes sideloaded apps. That is how webOS works.
 - The phone page uses plain HTTP inside your home network and is off by default.
 - No accounts and no telemetry. Bazar TV only contacts the repositories, the sites that host the apps,
@@ -98,13 +117,19 @@ python3 tests/sim/lanzar.py --fondo        # simulated TV, needed by the phone t
 RED="--network container:bazar-tv-sim" tests/ui/lanzar.sh prueba_movil.py
 ```
 
+The Android app (Kotlin, Jetpack Compose) is in `android/`. It needs JDK 17, Gradle 8.11 and the Android SDK 35:
+
+```sh
+cd android && gradle assembleRelease      # unsigned APK in app/build/outputs/apk/release/
+```
+
 Source file names and code comments are in Spanish (`fuente/tele` is the TV app, `fuente/servicio` the service).
 Issues and pull requests in English or Spanish are fine.
 
 ## How it was made
 
-All of Bazar TV's code was written by [Claude](https://claude.com/claude-code), Anthropic's AI. The idea, the product decisions
-and the testing on a real TV are by [JoseKill09](https://github.com/JoseKill09).
+All of Bazar TV's code and logic was written by [Claude](https://claude.com/claude-code), Anthropic's AI. The ideas and the
+testing are by [JoseKill09](https://github.com/JoseKill09). [Credits](CREDITS.md).
 
 ## Disclaimer
 

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="act_nueva">Hay una versión nueva: Bazar TV %1$s</string>
+    <string name="act_novedades">Novedades</string>
+    <string name="act_actualizar">Actualizar</string>
+    <string name="act_descargando">Descargando… %1$d %%</string>
+    <string name="act_verificando">Comprobando la descarga…</string>
+    <string name="act_espera_tele">Esperando a que termine la instalación en la tele…</string>
+    <string name="act_instalando">Instalando…</string>
+    <string name="act_confirmar">Confirma la actualización en la ventana de Android</string>
+    <string name="act_cancelar">Cancelar</string>
+    <string name="act_progreso">Avance de la actualización</string>
+    <string name="act_permiso_titulo">Un último paso</string>
+    <string name="act_permiso_texto">Android necesita tu permiso para que Bazar TV instale sus propias actualizaciones. Abre el ajuste, activa «Permitir desde esta fuente» y vuelve: la actualización seguirá sola.</string>
+    <string name="act_permiso_boton">Abrir el ajuste</string>
+    <string name="act_buscar">Buscar actualizaciones</string>
+    <string name="act_buscando">Buscando…</string>
+    <string name="act_al_dia">Bazar TV está al día</string>
+    <string name="act_hay">Hay una versión nueva: %1$s</string>
+    <string name="act_version">Versión %1$s</string>
+    <string name="act_actualizada">Bazar TV está actualizada</string>
+    <string name="act_actualizada_a">Ya tienes la versión %1$s.</string>
+    <string name="act_entendido">Entendido</string>
+    <string name="act_f_internet">No hay conexión a internet. Revísala e inténtalo de nuevo.</string>
+    <string name="act_f_servidor">La información de la actualización no es válida. Inténtalo más tarde.</string>
+    <string name="act_f_firma_info">La información de la actualización no es de confianza, así que no se ofrece ninguna.</string>
+    <string name="act_f_firma">Esta descarga no es de confianza y se ha borrado.</string>
+    <string name="act_f_cert">Este archivo está firmado por otra persona, así que no puede sustituir a la app instalada. Se ha borrado.</string>
+    <string name="act_f_paquete">Este archivo no es la versión anunciada. Se ha borrado.</string>
+    <string name="act_f_espacio">No hay espacio suficiente. Libera algo e inténtalo de nuevo.</string>
+    <string name="act_f_cancelado">Se ha cancelado la actualización.</string>
+    <string name="act_f_bloqueado">Android o Play Protect han bloqueado la instalación. No se ha cambiado nada.</string>
+    <string name="act_f_incompatible">Android dice que esta versión no encaja con tu móvil.</string>
+    <string name="act_f_otro">No se pudo instalar la actualización. Inténtalo de nuevo.</string>
+</resources>

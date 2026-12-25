@@ -25,9 +25,9 @@ caso('niveles: el propio va al final y no suplanta; sinHuella y actualizables', 
   w.rutas['/o.json'] = { packages: [entrada('buena-1.0.0', {}, { ipkHash: undefined })] }; w.rutas['/p.json'] = { packages: [entrada('buena-9.0.0'), entrada('segunda-1.0.0')] };
   const S = await inicia([], { archivos: {} }); A.equal((await S.get('repos')).repos.length, 0); await S.para(); S.parado = true;
   const T = await inicia([{ nombre: 'Of', url: w.url + '/o.json', nivel: 'oficial' }], { tele: { instaladas: [{ id: B, version: '0.5.0', titulo: 'B' }, { id: 'org.ejemplo.segunda', version: '1.0.0', titulo: 'S' }] } });
-  await T.post('repo', { accion: 'anadir', url: w.url + '/p.json' }); const a = await mejor(T); A.deepEqual([a.version, a.nivel, a.sinHuella, a.actualiza], ['1.0.0', 'oficial', true, true]);
-  const s = await mejor(T, 'org.ejemplo.segunda'); A.deepEqual([s.nivel, s.sinHuella, s.actualiza], ['propio', false, false]); A.equal((await T.get('estado')).actualizables, 1);
-  A.deepEqual((await T.get('app?id=' + B)).origenes.map((o) => [o.nivel, 'cambios' in o]), [['oficial', false], ['propio', false]]); A.deepEqual((await T.get('repos')).repos.map((r) => r.nivel), ['oficial', 'propio']);
+  await T.post('repo', { accion: 'anadir', url: w.url + '/p.json' }); const a = await mejor(T); A.deepEqual([a.version, a.nivel, a.sinHuella, a.actualiza, a.cambiaOrigen], ['1.0.0', 'oficial', true, false, true], 'instalada a mano: la versión de un repositorio pide confirmar el origen, no se ofrece sola');
+  const s = await mejor(T, 'org.ejemplo.segunda'); A.deepEqual([s.nivel, s.sinHuella, s.actualiza], ['propio', false, false]); A.equal((await T.get('estado')).actualizables, 0);
+  A.deepEqual((await T.get('app?id=' + B)).origenes.map((o) => [o.nivel, 'cambios' in o]), [['propio', false], ['oficial', false]]); A.deepEqual((await T.get('repos')).repos.map((r) => r.nivel), ['oficial', 'propio']);
 });
 caso('repositorio dañado: rescata con aviso, y no cambia una buena copia por unos restos', async (w, inicia) => {
   const p = ['buena-1.0.0', 'segunda-1.0.0', 'tercera-1.0.0', 'grande-1.0.0'].map((x) => JSON.stringify(Object.assign({ id: 'x' }, entrada(x))));

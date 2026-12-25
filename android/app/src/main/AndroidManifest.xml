@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Cola de instalación con la pantalla apagada: servicio en primer plano (dataSync), con aviso, y CPU y Wi-Fi despiertos mientras dure -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Actualizar la propia app: ajuste «instalar apps desconocidas» y, desde Android 12, sin confirmar cuando el sistema lo permita -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- La tele habla HTTP dentro de casa: por eso se permite el tráfico sin cifrar. GitHub va siempre por HTTPS -->
+    <application android:name=".Bazar" android:label="@string/app" android:icon="@mipmap/icono" android:allowBackup="false" android:supportsRtl="true"
+        android:usesCleartextTraffic="true" android:localeConfig="@xml/locales_config" android:theme="@style/Tema" tools:targetApi="35">
+        <!-- configChanges: girar el teléfono no debe recargar la web de la tele ni cortar el envío de un archivo -->
+        <activity android:name=".Principal" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+            <!-- Abrir o compartir un .ipk desde otra app. Los tipos no son de fiar, así que luego se comprueba el nombre; la ruta cubre los que llegan sin tipo -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-debian-package" />
+                <data android:mimeType="application/vnd.debian.binary-package" />
+                <data android:mimeType="application/x-ipk" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.ipk" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-debian-package" />
+                <data android:mimeType="application/vnd.debian.binary-package" />
+                <data android:mimeType="application/x-ipk" />
+            </intent-filter>
+        </activity>
+        <service android:name=".movil.ServicioInstalacion" android:exported="false" android:foregroundServiceType="dataSync" />
+        <receiver android:name=".actualiza.ResultadoInstalacion" android:exported="false" />
+    </application>
+</manifest>

@@ -122,7 +122,6 @@ Tus apps, en su última versión|Your apps, on their latest version|Le tue app, 
 Cuando instales apps desde Bazar TV, sus versiones nuevas saldrán aquí.|When you install apps from Bazar TV, new versions will show here.|Quando installi app da Bazar TV, le nuove versioni appariranno qui.|Quand vous installez des applis depuis Bazar TV, les nouvelles versions apparaîtront ici.
 Puede que su repositorio la haya retirado o que lo hayas apagado.|Its repository may have removed it, or you turned it off.|Il repository potrebbe averla rimossa, o l'hai disattivato.|Son dépôt l'a peut-être retirée, ou vous l'avez désactivé.
 No se pudo completar|Could not finish|Impossibile completare|Impossible de terminer
-Requiere root, y tu tele no lo tiene.|Needs root, and your TV doesn't have it.|Richiede il root, che la tua TV non ha.|Nécessite le root, que votre télé n'a pas.
 No es compatible con la versión de webOS de tu tele.|Not compatible with your TV's webOS version.|Non compatibile con la versione webOS della tua TV.|Incompatible avec la version webOS de votre télé.
 Versión|Version|Versione|Version
 Tamaño|Size|Dimensione|Taille
@@ -158,7 +157,12 @@ Identificador:|Identifier:|Identificativo:|Identifiant :
 El origen «|The source “|La fonte «|La source «
 » no pide root: puedes elegirlo en la lista.|” needs no root: you can pick it in the list.|» non richiede il root: puoi sceglierla nell'elenco.|» ne demande pas le root : choisissez-la dans la liste.
 Requiere root|Requires root|Richiede il root|Nécessite le root
-Esta app necesita una tele con acceso root. Tu tele está en modo desarrollador, sin root, así que no se puede instalar.|This app needs a rooted TV. Yours is in developer mode without root, so it can't be installed.|Serve una TV con root. La tua è in modalità sviluppatore senza root, quindi non si può installare.|Il faut une télé rootée. La vôtre est en mode développeur sans root : installation impossible.
+Pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.|It needs root and your TV doesn't have it. You can install it, but it might not work.|Richiede il root e la tua TV non ce l'ha. Puoi installarla, ma potrebbe non funzionare.|Elle exige le root et votre télé n'en a pas. Vous pouvez l'installer, mais elle risque de ne pas fonctionner.
+Usa el root de tu tele.|It uses your TV's root.|Usa il root della tua TV.|Elle utilise le root de votre télé.
+¿Instalar sin root?|Install without root?|Installare senza root?|Installer sans root ?
+» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.|» needs root and your TV doesn't have it. You can install it, but it might not work.|» richiede il root e la tua TV non ce l'ha. Puoi installarla, ma potrebbe non funzionare.|» exige le root et votre télé n'en a pas. Vous pouvez l'installer, mais elle risque de ne pas fonctionner.
+pide root: podría no funcionar|needs root: it might not work|richiede il root: potrebbe non funzionare|exige le root : elle risque de ne pas fonctionner
+Esta app pide root y tu tele no lo tiene: podría no funcionar|This app needs root and your TV doesn't have it: it might not work|Questa app richiede il root e la tua TV non ce l'ha: potrebbe non funzionare|Cette appli exige le root et votre télé n'en a pas : elle risque de ne pas fonctionner
 No necesita root|No root needed|Non richiede il root|Sans root
 El repositorio no indica si necesita root. Puede que no funcione del todo.|The repository doesn't say if it needs root. It may not fully work.|Il repository non indica se serve il root. Potrebbe non funzionare del tutto.|Le dépôt n'indique pas si le root est requis. Elle peut mal fonctionner.
 : empezará cuando acabe la anterior|: will start after the previous one|: inizierà dopo la precedente|: commencera après la précédente
@@ -168,8 +172,8 @@ Actualizar a la|Update to|Aggiorna alla|Passer à la
 Tienes la|You have|Hai la|Vous avez la
 Hay una versión nueva|A new version is available|C'è una nuova versione|Une nouvelle version existe
 Está al día|Up to date|È aggiornata|À jour
+Hay una más nueva en otro origen|There’s a newer one from another source|Ce n’è una più nuova in un’altra fonte|Il y en a une plus récente dans une autre source
 Instalar|Install|Installa|Installer
-No se puede instalar en esta tele|Can't be installed on this TV|Non installabile su questa TV|Impossible à installer sur cette télé
 No se puede instalar|Can't be installed|Non installabile|Installation impossible
 App de terceros|Third-party app|App di terze parti|Appli tierce
 Sin huella: te pediremos confirmación|No checksum: we'll ask you to confirm|Senza impronta: chiederemo conferma|Sans empreinte : nous demanderons confirmation
@@ -283,7 +287,6 @@ omitidas|skipped|saltate|ignorées
 por no tener huella:|for lacking a checksum:|perché senza impronta:|faute d'empreinte :
 actualízala con su botón|update it with its own button|aggiornala col suo pulsante|mettez-la à jour avec son bouton
 actualízalas una a una|update them one by one|aggiornale una alla volta|mettez-les à jour une par une
-necesita root|needs root|richiede il root|nécessite le root
 no es compatible con esta tele|not compatible with this TV|non compatibile con questa TV|incompatible avec cette télé
 sin huella: instálala desde su ficha|no checksum: install it from its page|senza impronta: installala dalla sua scheda|sans empreinte : installez-la depuis sa fiche
 ya no está en ningún repositorio|no longer in any repository|non è più in nessun repository|n'est plus dans aucun dépôt
@@ -295,6 +298,10 @@ Se quedan fuera:|Left out:|Restano fuori:|Laissées de côté :
 app en cola|app queued|app in coda|appli en attente
 apps en cola|apps queued|app in coda|applis en attente
 ¿Olvidar|Forget|Dimenticare|Oublier
+Ignorar|Ignore|Ignora|Ignorer
+Ignorar todas|Ignore all|Ignora tutte|Tout ignorer
+¿Ignorar|Ignore|Ignorare|Ignorer
+No se restaurarán y saldrán de la copia. Podrás instalarlas desde el catálogo si están en él.|They won’t be restored and will leave the backup. You can still install them from the catalogue if they’re in it.|Non saranno ripristinate e usciranno dalla copia. Potrai installarle dal catalogo, se ci sono.|Elles ne seront pas restaurées et quitteront la sauvegarde. Vous pourrez les installer depuis le catalogue si elles y sont.
 Saldrán de la copia:|These leave the backup:|Usciranno dalla copia:|Retirées de la sauvegarde :
 ¿Quitar «|Remove “|Rimuovere «|Retirer «
 Sus apps dejarán de salir en el catálogo. Las que ya tengas instaladas seguirán en la tele.|Its apps will leave the catalogue. Installed ones stay on the TV.|Le sue app usciranno dal catalogo. Quelle installate restano sulla TV.|Ses applis quitteront le catalogue. Celles installées restent sur la télé.
@@ -314,6 +321,31 @@ No se pudo instalar|Could not install|Impossibile installare|Impossible d'instal
 Tienes|You have|Hai|Vous avez
 sin instalar. Restáuralas en Ajustes, en «Tus apps».|not installed. Restore them in Settings, under “Your apps”.|non installate. Ripristinale in Impostazioni, in «Le tue app».|non installées. Restaurez-les dans Réglages, « Vos applis ».
 Catálogo actualizado:|Catalogue updated:|Catalogo aggiornato:|Catalogue mis à jour :
+¿Instalar desde otro origen?|Install from another source?|Installare da un'altra fonte?|Installer depuis une autre source ?
+Instalaste esta app desde|You installed this app from|Hai installato questa app da|Vous avez installé cette appli depuis
+No sabemos de dónde se instaló esta app.|We don't know where this app was installed from.|Non sappiamo da dove sia stata installata questa app.|Nous ne savons pas d'où cette appli a été installée.
+Esta versión viene de|This version comes from|Questa versione arriva da|Cette version vient de
+otro repositorio|another repository|un altro repository|un autre dépôt
+, que puede ser otra persona.|, which may be someone else.|, che potrebbe essere un'altra persona.|, qui peut être quelqu'un d'autre.
+ahora viene de otro repositorio: instálala desde su ficha|now comes from another repository: install it from its page|ora arriva da un altro repository: installala dalla sua scheda|vient maintenant d'un autre dépôt : installez-la depuis sa fiche
+mismo archivo|same file|stesso file|même fichier
+Con root, una app puede controlar toda la tele.|With root, an app can control the whole TV.|Con il root, un'app può controllare tutta la TV.|Avec le root, une appli peut contrôler toute la télé.
+Historial|History|Cronologia|Historique
+Instalada|Installed|Installata|Installée
+Desinstalada|Uninstalled|Disinstallata|Désinstallée
+Aún no hay nada. Aquí verás lo que se instala o se quita, y desde qué móvil.|Nothing yet. You'll see what gets installed or removed here, and from which phone.|Ancora niente. Qui vedrai cosa si installa o si rimuove, e da quale telefono.|Rien pour l'instant. Vous verrez ici ce qui est installé ou retiré, et depuis quel téléphone.
+Borrar historial|Clear history|Cancella cronologia|Effacer l'historique
+¿Borrar el historial?|Clear the history?|Cancellare la cronologia?|Effacer l'historique ?
+Se olvidará lo que se ha instalado o quitado hasta ahora. Las apps no se tocan.|What was installed or removed so far will be forgotten. The apps are not touched.|Si dimenticherà ciò che è stato installato o rimosso finora. Le app non vengono toccate.|Ce qui a été installé ou retiré sera oublié. Les applis ne sont pas touchées.
+Esta versión viene de otro origen distinto al de tu app instalada|This version comes from a different source than your installed app|Questa versione arriva da una fonte diversa da quella dell'app installata|Cette version vient d'une autre source que votre appli installée
+Esta versión de Bazar TV no trae una firma válida: no se instala|This Bazar TV version has no valid signature: it won't be installed|Questa versione di Bazar TV non ha una firma valida: non verrà installata|Cette version de Bazar TV n'a pas de signature valide : elle ne sera pas installée
+Ya hay 10 teléfonos conectados. Quita uno en Ajustes → Teléfono y vuelve a intentarlo.|There are already 10 phones connected. Remove one in Settings → Phone and try again.|Ci sono già 10 telefoni collegati. Rimuovine uno in Impostazioni → Telefono e riprova.|10 téléphones sont déjà connectés. Retirez-en un dans Réglages → Téléphone et réessayez.
+El repositorio es demasiado grande (más de 8 MB)|The repository is too large (over 8 MB)|Il repository è troppo grande (oltre 8 MB)|Le dépôt est trop volumineux (plus de 8 Mo)
+sin novedades|no news|nessuna novità|rien de nouveau
+app nueva|new app|nuova app|nouvelle appli
+apps nuevas|new apps|nuove app|nouvelles applis
+Ya se está actualizando|Already updating|Aggiornamento già in corso|Mise à jour déjà en cours
+No se pudo leer ningún repositorio: se conserva el catálogo anterior|No repository could be read: the previous catalogue is kept|Nessun repository leggibile: resta il catalogo precedente|Aucun dépôt lisible : l'ancien catalogue est conservé
 No se pudo leer ningún repositorio|No repository could be read|Impossibile leggere i repository|Aucun dépôt lisible
 Herramientas|Tools|Strumenti|Outils
 Multimedia|Media|Multimedia|Multimédia
@@ -453,7 +485,6 @@ Demasiadas redirecciones|Too many redirects|Troppi reindirizzamenti|Trop de redi
 Demasiados repositorios|Too many repositories|Troppi repository|Trop de dépôts
 Esa app no está instalada|That app is not installed|Quell'app non è installata|Cette appli n'est pas installée
 Esa versión ya no está en el catálogo|That version is no longer in the catalogue|Quella versione non è più nel catalogo|Cette version n'est plus au catalogue
-Esta app necesita root|This app needs root|Questa app richiede il root|Cette appli nécessite le root
 Falta confirmar: esta app no trae huella de verificación|Confirmation needed: this app has no checksum|Serve conferma: questa app non ha impronta di verifica|Confirmation requise : cette appli n'a pas d'empreinte
 La tele cortó la operación|The TV stopped the operation|La TV ha interrotto l'operazione|La télé a interrompu l'opération
 La tele no confirmó el final a tiempo|The TV didn't confirm completion in time|La TV non ha confermato in tempo|La télé n'a pas confirmé à temps
@@ -485,10 +516,24 @@ La tele rechazó la orden|The TV rejected the command|La TV ha rifiutato il coma
 Orden rechazada|Command rejected|Comando rifiutato|Commande refusée
 Se seguirá intentando sola cada pocos segundos.|It will keep retrying by itself every few seconds.|Riproverà da solo ogni pochi secondi.|Nouvelle tentative automatique toutes les quelques secondes.
 Solo se pueden quitar los repositorios que has añadido tú|You can only remove repositories you added|Puoi rimuovere solo i repository aggiunti da te|Seuls les dépôts ajoutés par vous peuvent être retirés
+Es un fork de |It is a fork of |È un fork di |C'est un fork de 
+Ver la original|View the original|Vedi l'originale|Voir l'originale
+Forks|Forks|Fork|Forks
+Mostrar más versiones|Show more versions|Mostra altre versioni|Afficher plus de versions
+Mostrar menos versiones|Show fewer versions|Mostra meno versioni|Afficher moins de versions
+Fork|Fork|Fork|Fork
+Sin mantenimiento|Unmaintained|Senza manutenzione|Non maintenue
+Archivada por su autor. Puede que no funcione.|Archived by its author. It may not work.|Archiviata dall'autore. Potrebbe non funzionare.|Archivée par son auteur. Elle peut ne pas fonctionner.
+Instalar de todos modos|Install anyway|Installa comunque|Installer quand même
+Se instala desde |Installs from |Si installa da |S'installe depuis 
+Este repositorio está en: |This repository is at: |Questo repository è su: |Ce dépôt est sur : 
 `.split('\n')) {
   const f = l.split('|'); if (f.length === 4) TEXTOS.set(f[0], f[{ en: 1, it: 2, fr: 3 }[IDIOMA]]);
 }
 const PATRONES = [
+  [/^Sin cambios desde (\d+)\. Puede que no funcione\.$/, 'No changes since $1. It may not work.', 'Nessuna modifica dal $1. Potrebbe non funzionare.', 'Aucun changement depuis $1. Elle peut ne pas fonctionner.'],
+  [/^Catálogo guardado el (.+)\. Puede no estar al día\.$/, 'Catalogue saved on $1. It may be out of date.', 'Catalogo salvato il $1. Potrebbe non essere aggiornato.', 'Catalogue enregistré le $1. Il peut ne plus être à jour.'],
+  [/^Forks \((\d+)\)$/, 'Forks ($1)', 'Fork ($1)', 'Forks ($1)'],
   [/^Versión preliminar\./, 'Pre-release.', 'Versione preliminare.', 'Version préliminaire.'],
   [/^No hay espacio en la tele: instalada ocupa (.+) y quedan (.+)\. No se ha instalado\.$/, 'Not enough space on the TV: installed it takes $1 and $2 are free. Not installed.', 'Spazio insufficiente sulla TV: installata occupa $1 e restano $2. Non installata.', 'Espace insuffisant sur la télé : installée elle occupe $1 et il reste $2. Non installée.'],
   [/^No hay espacio en la tele: instalada ocupa (.+) y quedan (.+)\. No se ha descargado\.$/, 'Not enough space on the TV: installed it takes $1 and $2 are free. Not downloaded.', 'Spazio insufficiente sulla TV: installata occupa $1 e restano $2. Non scaricata.', 'Espace insuffisant sur la télé : installée elle occupe $1 et il reste $2. Non téléchargée.'],

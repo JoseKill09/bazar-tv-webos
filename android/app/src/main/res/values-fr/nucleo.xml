@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes du noyau de la boutique : erreurs de lecture des dépôts et avis sur les nouveautés -->
+<resources>
+    <string name="nuc_sin_conexion">Connexion impossible</string>
+    <string name="nuc_http">Le serveur a répondu avec l’erreur %1$s</string>
+    <string name="nuc_redireccion_insegura">Redirection vers une connexion non sécurisée</string>
+    <string name="nuc_redirecciones">Trop de redirections</string>
+    <string name="nuc_demasiado_grande">La réponse est trop volumineuse</string>
+    <string name="nuc_tiempo">La réponse a pris trop de temps</string>
+    <string name="nuc_sin_formato">Le format ne correspond pas à un dépôt</string>
+    <string name="nuc_json_roto">Le fichier est endommagé</string>
+    <string name="nuc_ninguna_app">Aucune app n’a pu être lue</string>
+    <string name="nuc_enlace_no_seguro">L’adresse doit commencer par https://</string>
+    <string name="nuc_sin_ipk">Il n’y a aucun fichier .ipk ici</string>
+    <string name="nuc_no_leido">Lecture impossible : %1$s</string>
+    <string name="nuc_descarga_cortada">Le téléchargement a été interrompu</string>
+    <string name="nuc_sin_espacio">Pas assez de place sur le téléphone</string>
+    <plurals name="nuc_rescate">
+        <item quantity="one">Le fichier est mal formé : %1$d entrée récupérée</item>
+        <item quantity="many">Le fichier est mal formé : %1$d entrées récupérées</item>
+        <item quantity="other">Le fichier est mal formé : %1$d entrées récupérées</item>
+    </plurals>
+    <string name="nuc_preliminar">Version préliminaire.</string>
+    <string name="nuc_con_copia">%1$s Affichage de la copie du %2$s.</string>
+    <string name="nuc_hace_menos_hora">il y a moins d’une heure</string>
+    <string name="nuc_hace_horas">il y a %1$d h</string>
+    <plurals name="nuc_hace_dias">
+        <item quantity="one">il y a %1$d jour</item>
+        <item quantity="many">il y a %1$d jours</item>
+        <item quantity="other">il y a %1$d jours</item>
+    </plurals>
+    <string name="nuc_limite_github">GitHub a limité les requêtes pendant un moment.</string>
+    <string name="nuc_no_consulta">Impossible de consulter les nouveautés.</string>
+    <string name="nuc_sin_notas">L’auteur n’a pas rédigé de notes pour ces versions.</string>
+    <string name="nuc_sin_novedades">L’auteur n’a pas publié les nouveautés de cette app.</string>
+</resources>

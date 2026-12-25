@@ -50,5 +50,7 @@ module.exports = {
   abre: (id) => una(AM + 'launch', { id }),
   instala: (id, ruta) => sigue(AI + 'install', { id, ipkUrl: ruta, subscribe: true }, 'installed', 240000),
   quita: (id) => sigue(AI + 'remove', { id, subscribe: true }, 'removed', 60000),
+  // Root de la tele: lo dice Homebrew Channel (root: true). Sin su servicio, sin permiso o con error, no hay root.
+  raiz: async () => { try { return (await una('luna://org.webosbrew.hbchannel.service/getConfiguration', {})).root === true; } catch (e) { return false; } },
   info: () => una('luna://com.webos.service.tv.systemproperty/getSystemInfo', { keys: ['modelName', 'firmwareVersion', 'sdkVersion'] })
 };

@@ -1,0 +1,5 @@
+<resources>
+    <!-- El fondo real lo pone Principal antes de pintar (según el Aspecto elegido); este solo cubre el instante previo -->
+    <style name="Tema" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/tema_fondo</item></style>
+    <color name="tema_fondo">#EBEFF5</color>
+</resources>

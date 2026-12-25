@@ -2,7 +2,7 @@
 // Solo sirve la web del móvil y una parte de la API, siempre con un teléfono emparejado.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const WEB = { '/': ['index.html', 'text/html; charset=utf-8'], '/movil.js': ['movil.js', 'text/javascript; charset=utf-8'], '/idiomas.js': ['idiomas.js', 'text/javascript; charset=utf-8'], '/movil.css': ['movil.css', 'text/css; charset=utf-8'], '/icono.png': ['icono.png', 'image/png'], '/manifest.json': ['manifest.json', 'application/manifest+json'] };
-const DEL_TELEFONO = new Set(['GET estado', 'GET catalogo', 'GET app', 'GET novedades', 'GET repos', 'GET copia', 'POST instalar', 'POST desinstalar', 'POST abrir', 'POST cancelar', 'POST refrescar', 'POST repo', 'POST restaurar', 'POST marca', 'POST volver', 'POST categoria', 'POST ipk/enlace']);
+const DEL_TELEFONO = new Set(['GET estado', 'GET catalogo', 'GET app', 'GET novedades', 'GET repos', 'GET copia', 'GET historial', 'POST instalar', 'POST desinstalar', 'POST abrir', 'POST cancelar', 'POST refrescar', 'POST repo', 'POST restaurar', 'POST olvidar', 'POST marca', 'POST volver', 'POST categoria', 'POST ipk/enlace']);
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 const propias = () => Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal);
 // La dirección de casa (no la de puentes internos)
@@ -30,6 +30,7 @@ module.exports = function crea({ api, cuerpo, recibeIpk, pareja, carpeta, puerto
       const archivo = clave === 'POST ipk/archivo';
       if (!archivo) { const plazo = setTimeout(() => q.destroy(), 20000); plazo.unref(); q.on('end', () => clearTimeout(plazo)); r.on('close', () => clearTimeout(plazo)); }
       if (q.method === 'POST' && !archivo && !/^application\/json\b/.test(q.headers['content-type'] || '')) return manda(415, { error: 'Petición ilegible' });
+      if (clave === 'GET quien') { const p = pareja.quien(u.searchParams.get('r'), u.searchParams.get('t')); return p ? manda(200, { prueba: p }) : manda(404, { error: 'No existe' }); }
       if (clave === 'POST vincular') { const v = pareja.vincula(await cuerpo(q)); return manda(v.token ? 200 : 403, v); }
       const quien = pareja.busca((q.headers.authorization || '').replace(/^Bearer /, ''));
       if (!quien) return manda(401, { error: 'Este teléfono no está conectado' });
@@ -39,7 +40,7 @@ module.exports = function crea({ api, cuerpo, recibeIpk, pareja, carpeta, puerto
       }
       if (!DEL_TELEFONO.has(clave)) return manda(404, { error: 'No existe' });
       manda(200, await api[clave](q.method === 'POST' ? await cuerpo(q) : Object.fromEntries(u.searchParams), { nombre: quien.nombre }));
-    } catch (e) { if (!e.publico) console.error(q.url, e); if (!q.complete) r.setHeader('Connection', 'close'); manda(e.publico && e.codigo ? e.codigo : 500, { error: e.publico ? e.message : 'Error interno' }); }
+    } catch (e) { if (!e.publico) console.error(q.url, e); if (!q.complete) r.setHeader('Connection', 'close'); manda(e.publico && e.codigo ? e.codigo : 500, e.publico ? Object.assign({ error: e.message }, e.motivo ? { codigo: e.motivo } : {}) : { error: 'Error interno' }); }
   }
   return {
     abre: () => (servidor ? Promise.resolve(puerto) : new Promise((si, no) => {

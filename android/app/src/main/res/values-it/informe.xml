@@ -1,0 +1,6 @@
+<resources>
+    <string name="inf_titulo">Bazar TV si è chiusa da sola</string>
+    <string name="inf_texto">Copia il rapporto e invialo per poterlo correggere. Contiene solo dati tecnici dell’errore.</string>
+    <string name="inf_copiar">Copia rapporto</string>
+    <string name="inf_cerrar">Chiudi</string>
+</resources>

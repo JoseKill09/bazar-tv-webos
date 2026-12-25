@@ -1,8 +1,9 @@
 :root { --fondo: #05070d; --panel: #101725; --panel2: #1a2334; --borde: #2a3650; --texto: #eef2f8; --suave: #9aa7bb; --verde: #4ade80; --verde-osc: #0f3322; --rojo: #ff8a8a; --ambar: #fbbf24; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-body { background: var(--fondo); color: var(--texto); font: 16px/1.4 system-ui, sans-serif; padding-bottom: calc(150px + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
+body { overflow-x: hidden; background: var(--fondo); color: var(--texto); font: 16px/1.4 system-ui, sans-serif; padding-bottom: calc(150px + env(safe-area-inset-bottom)); overflow-wrap: anywhere; }
 button, input { font: inherit; color: inherit; }
+button, #menu, .fila, #cab, #tarea, h2 { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } * { -webkit-tap-highlight-color: transparent; } button:active { filter: brightness(1.25); }
 button { cursor: pointer; border: 1px solid var(--borde); background: var(--panel2); border-radius: 12px; min-height: 44px; padding: 0 16px; font-weight: 600; }
 button.fuerte { background: var(--verde); border-color: var(--verde); color: #04210f; } button.rojo { color: var(--rojo); } button:disabled { opacity: .45; }
 input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--panel); }
@@ -17,10 +18,21 @@ h2 { font-size: 17px; margin: 18px 0 8px; } h2:first-child { margin-top: 0; }
 .fila > button:not(.que) { flex: none; }
 .icono { width: 52px; height: 52px; flex: none; border-radius: 12px; display: grid; place-items: center; overflow: hidden; background: var(--panel2); font-weight: 700; position: relative; } .icono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .botones button { flex: 1 1 auto; }
+.caja > .botones:last-child { margin-bottom: 0; }
+.copia .renglon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--borde); } .copia > p { margin-bottom: 8px; } .chico { font-size: 13px; }
+.cab-lista { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 12px; } .cab-lista h2 { margin: 0; } .cab-lista > div { min-width: 0; } .cab-lista button { flex: none; max-width: 50%; font-size: 14px; }
+.saliente { position: fixed; z-index: 1; padding: 12px 16px; pointer-events: none; }
 .caja { background: var(--panel); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
 .marca { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 9px; background: var(--verde-osc); color: var(--verde); margin-left: 6px; white-space: nowrap; }
-#menu { position: fixed; bottom: 0; left: 0; right: 0; z-index: 4; display: flex; background: var(--panel); border-top: 1px solid var(--borde); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); } #menu button { flex: 1; min-width: 0; border: 0; background: none; padding: 0 2px; font-size: 13px; color: var(--suave); min-height: 48px; } #menu button.puesto { color: var(--verde); background: var(--verde-osc); }
-#tarea { position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; background: var(--panel2); border: 1px solid var(--borde); border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; font-size: 14px; } #tarea > div { flex: 1; min-width: 0; } progress { width: 100%; height: 8px; accent-color: var(--verde); }
+#menu { position: fixed; bottom: 0; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; gap: 4px; background: var(--panel); border-top: 1px solid var(--borde); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+#menu button { flex: 1 1 0; min-width: 0; max-width: 170px; border: 0; background: none; padding: 0 4px; font-size: 14px; color: var(--suave); min-height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transition: flex-grow .26s cubic-bezier(.2,.8,.2,1), background-color .2s, color .2s; }
+#menu button.puesto { flex-grow: 2.6; color: var(--verde); background: var(--verde-osc); }
+#menu .dibujo { position: relative; display: flex; flex: none; } .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#menu .nombre { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns .26s cubic-bezier(.2,.8,.2,1), opacity .2s; } #menu .nombre > span { overflow: hidden; min-width: 0; } #menu .puesto .nombre { grid-template-columns: 1fr; opacity: 1; } #menu .puesto .nombre > span { padding-left: 8px; }
+#menu .globo { position: absolute; top: -7px; left: 13px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--verde); color: #04210f; font-size: 11px; line-height: 18px; text-align: center; }
+#tarea { position: fixed; left: 10px; right: 10px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; background: var(--panel2); border: 1px solid var(--borde); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; max-width: 700px; margin: 0 auto; } #tarea > div:first-child { flex: 1; min-width: 0; } #tarea .boton-tarea:empty { display: none; }
+#tarea .dice { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .barra { height: 6px; margin-top: 8px; border-radius: 3px; background: #33405a; overflow: hidden; } .barra i { display: block; height: 100%; border-radius: 3px; background: var(--verde); transform: scaleX(0); transform-origin: left; }
+progress { width: 100%; height: 8px; accent-color: var(--verde); }
 #hoja { position: fixed; inset: 0; z-index: 6; background: var(--fondo); overflow: auto; padding: 12px 16px 40px; } #hoja > * { max-width: 720px; margin-left: auto; margin-right: auto; }
 .cab-app { display: flex; gap: 14px; align-items: center; margin-top: 12px; } .cab-app .icono { width: 84px; height: 84px; border-radius: 18px; font-size: 24px; } .cab-app h2 { margin: 0; font-size: 20px; }
 .capturas { display: flex; gap: 10px; overflow-x: auto; margin: 10px auto; } .capturas img { height: 150px; border-radius: 12px; flex: none; }
@@ -38,3 +50,11 @@ input[type=file] { padding: 10px; height: auto; }
 .marca.comunidad { background: #3a2c0c; color: var(--ambar); } .marca.propio, .marca.autor { background: var(--panel2); color: var(--texto); }
 button.interruptor { width: 56px; min-height: 44px; padding: 0; border: 0; background: none; position: relative; } button.interruptor::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 30px; border-radius: 15px; background: #46536b; } button.interruptor.si::before { background: #16803c; } button.interruptor i { position: absolute; top: 10px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; } button.interruptor.si i { transform: translateX(26px); }
 .repo .que .rojo { color: var(--rojo); }
+
+@media (prefers-reduced-motion: reduce) { #menu button, #menu .nombre { transition: none; } }
+
+#cab h1 .actualiza { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border-radius: 22px; } #cab h1 .actualiza .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } #cab h1 small + .actualiza { margin-left: 0; }
+@keyframes gira { to { transform: rotate(360deg); } } #cab .actualiza.gira .ico { animation: gira 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #cab .actualiza.gira .ico { animation: none; } #cab .actualiza.gira { opacity: .6; } }
+button.ambar-b { background: var(--ambar); border-color: var(--ambar); color: #221700; }
+.sinmant { color: var(--ambar); } .viejo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; background: #2a220e; border: 1px solid #5b4715; color: #f3dca0; font-size: 14px; } .viejo span { flex: 1; } .es-fork { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .es-fork p { flex: 1 1 160px; margin: 0; } button.enlace { display: block; width: 100%; text-align: left; margin-top: 6px; }

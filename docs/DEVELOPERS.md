@@ -2,6 +2,10 @@
 
 [← README](../README.md)
 
+Bazar TV helps webOS projects get noticed, especially new ones. When your app is approved and the catalogue updates, people who
+already use Bazar TV see it on the home screen, under **New since your last visit**, the next time they open the store.
+Your IPK is not modified or re-uploaded: every user downloads it from your own GitHub release.
+
 **Already have a webOS Homebrew repository** (an `apps.json` or `repo.json`)? Open an issue with its address.
 
 **Only publish an IPK on GitHub?** You do not need a repository:

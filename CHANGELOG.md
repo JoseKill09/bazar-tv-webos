@@ -1,12 +1,12 @@
 # Changelog
 
 ## 1.0
-- First public release.
-- Bazar TV checks for its own new releases every time it opens and lists them with their notes.
-- Download counter in Settings.
-- Catalogue from the webOS Homebrew, author and community repositories, plus your own.
-- Install, update, pin, roll back and remove apps; SHA-256, space, root and compatibility checks.
-- Backup and restore of your app list; Developer Mode session renewal.
-- Three text sizes.
-- Phone companion: apps, repositories, and IPK install by link, GitHub repository or file.
+- First public release: browse, install, update and remove webOS homebrew apps from the TV or from your phone, with no root.
+- Apps that ask for root are marked. If the TV has no root you can still install them after a warning ("might not work"); with root, Bazar TV says so and does not ask.
+- Checks before installing: free space, webOS compatibility and the SHA-256 of the file. Apps without a checksum, apps that ask for root and apps whose version comes from a different repository than the one you installed from each need their own confirmation.
+- Bazar TV only updates itself from its own repository, with a valid signature and a higher version.
+- Update-catalog button in the Catalogue (TV and phone), with a result message.
+- History of installs and removals (who asked, from which repository) in Settings and on the phone.
+- Backup of your apps; apps that need root or that now come from another repository are explained when restoring.
+- Phone safeguards: pairing codes, 10 phones at most, 90 days without use expires a phone, and the TV can prove itself to the phone app.
 - English, Spanish, Italian and French.

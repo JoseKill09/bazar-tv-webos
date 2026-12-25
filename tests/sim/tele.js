@@ -1,6 +1,6 @@
 // Tele simulada: misma interfaz que fuente/servicio/tele.js, sin tocar ninguna tele.
 // Con BAZAR_SIM_ESTADO=<archivo.json> el estado vive en disco y los tests pueden leerlo y cambiarlo:
-// { instaladas:[{id,version,titulo}], retraso:ms, falla:{instala|quita|lista|abre|info: "texto"}, info:{…}, diario:[…] }
+// { instaladas:[{id,version,titulo}], raiz:true|false (por defecto false), retraso:ms, falla:{instala|quita|lista|abre|info: "texto"}, info:{…}, diario:[…] }
 const fs = require('fs'), zlib = require('zlib');
 const RUTA = process.env.BAZAR_SIM_ESTADO;
 const INICIAL = {
@@ -36,5 +36,7 @@ module.exports = {
   abre: (id) => orden('abre', id, () => ({ returnValue: true })),
   instala: (id, ruta) => orden('instala', id, (e) => { const v = version(ruta), titulo = (e.instaladas.find((x) => x.id === id) || {}).titulo || id; e.instaladas = e.instaladas.filter((x) => x.id !== id).concat({ id, version: v, titulo }); }),
   quita: (id) => orden('quita', id, (e) => { e.instaladas = e.instaladas.filter((x) => x.id !== id); }),
+  // Sin diario: se consulta a menudo y no debe ensuciar lo que miran los tests. falla.raiz simula que Homebrew Channel no contesta.
+  raiz: async () => { const e = lee(); if (e.falla.raiz) throw new Error(e.falla.raiz); return e.raiz === true; },
   info: () => orden('info', '', (e) => e.info)
 };

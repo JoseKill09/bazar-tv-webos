@@ -1,0 +1,1011 @@
+{
+ "propio": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/r.json",
+ "tienda": "JoseKill09/bazar-tv-webos",
+ "repos": [
+  {
+   "nombre": "webOS Homebrew",
+   "url": "https://repo.webosbrew.org/api/apps.json",
+   "nivel": "oficial"
+  },
+  {
+   "nombre": "webOS Homebrew non-free",
+   "url": "https://repo.webosbrew.org/api/non-free/apps.json",
+   "nivel": "oficial"
+  },
+  {
+   "nombre": "Bazar TV",
+   "url": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/r.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Nuvio",
+   "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVWebOS/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "YouTube Foxtended",
+   "url": "https://raw.githubusercontent.com/foxi69/youtube-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "YouTube AdFree Cobalt",
+   "url": "https://raw.githubusercontent.com/danzig666/youtube-webos-cobalt-adfree/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "YTNative",
+   "url": "https://danzig666.github.io/ytnative/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "NicholasBly",
+   "url": "https://raw.githubusercontent.com/NicholasBly/youtube-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "RF1705",
+   "url": "https://raw.githubusercontent.com/RF1705/youtube-webos-cobalt-adfree/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Free My TV",
+   "url": "https://freemytv.io/webos/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Bolli",
+   "url": "https://aktiwers.github.io/bolli-homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "FabielSantos",
+   "url": "https://fabielsantos.github.io/webos-apps/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Native webOS",
+   "url": "https://native-webos.github.io/webos-apps-repo/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Haywire (voz local y Tailscale)",
+   "url": "https://haywirephoenix.github.io/webos-homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Pustal",
+   "url": "https://pustal.github.io/webos-repo/sfw/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Luma",
+   "url": "https://github.com/ecklf/lg-luma/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "CleanYourTV",
+   "url": "https://github.com/lasharor/cleanyourtv-WebOS/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Slopium",
+   "url": "https://raw.githubusercontent.com/batmanrises/slopium/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "CouchClip",
+   "url": "https://raw.githubusercontent.com/jubilant-slips/couchclip/homebrew/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Raiz",
+   "url": "https://raw.githubusercontent.com/Klyntara-Studio/raiz/main/repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "LifesGoodWithoutSpying",
+   "url": "https://raw.githubusercontent.com/lewisdoesstuff/lifesgoodwithoutspying/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "webOS NXE",
+   "url": "https://raw.githubusercontent.com/lewisdoesstuff/webos-nxe/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HyperDRM",
+   "url": "https://raw.githubusercontent.com/matze19999/HyperDRM/refs/heads/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Spelunkr",
+   "url": "https://raw.githubusercontent.com/Nikolay1243/spelunkr-webos/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Custom Launcher",
+   "url": "https://raw.githubusercontent.com/rudra-avatar/webos-custom-launcher/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Lumen",
+   "url": "https://raw.githubusercontent.com/samrenfrew/lumen-webos/hbc-repo/stable/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "WebOS ATL",
+   "url": "https://raw.githubusercontent.com/sarahahzub/WebOS-ATL/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "WebOS Chromium",
+   "url": "https://raw.githubusercontent.com/sarahahzub/WebOS-Chromium/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sarahahzub (betas)",
+   "url": "https://raw.githubusercontent.com/sarahahzub/Beta-Apps/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "TV Home",
+   "url": "https://raw.githubusercontent.com/sono14/tv-home-hb-repo/refs/heads/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "AniPlayer",
+   "url": "https://raw.githubusercontent.com/whatsamenega/my-webos-apps/refs/heads/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Tonalo",
+   "url": "https://raw.githubusercontent.com/Wzkiie/tonalo/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HyperHDR (satgit62)",
+   "url": "https://satgit62.github.io/webos-hyperhdr/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HyperHDR (syspoke)",
+   "url": "https://syspoke.github.io/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Woscap",
+   "url": "https://woscap.github.io/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Mango (SiriosDev)",
+   "url": "https://raw.githubusercontent.com/SiriosDev/webos-mango/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Webocu",
+   "url": "https://raw.githubusercontent.com/webocu/webocu.github.io/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "vibribbonee",
+   "url": "https://raw.githubusercontent.com/vibribbonee/webos-homebrew-catalog/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Alaaaya",
+   "url": "https://raw.githubusercontent.com/Alaaaya/alaa-webos-repo/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Ture919",
+   "url": "https://raw.githubusercontent.com/Ture919/webos-repo/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "fivefold3",
+   "url": "https://raw.githubusercontent.com/fivefold3/webos-homebrew-repo/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "page437",
+   "url": "https://raw.githubusercontent.com/page437/webos-apps/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "sh00bx",
+   "url": "https://raw.githubusercontent.com/sh00bx/webos-apps/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Region Changer (Acur4cy)",
+   "url": "https://raw.githubusercontent.com/Acur4cy/regionchanger-repo/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "YummierGravy",
+   "url": "https://raw.githubusercontent.com/YummierGravy/webos-repo/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Abhilash Abhinav",
+   "url": "https://raw.githubusercontent.com/abhilashabhinavk43-netizen/WebOS_apps/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "darkpal",
+   "url": "https://raw.githubusercontent.com/darkpal/webos-homebrew-repo/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Stremio Enhanced",
+   "url": "https://raw.githubusercontent.com/jonathanmercutio2013/stremio-enhanced-webos/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "2048 (kostasntamas)",
+   "url": "https://raw.githubusercontent.com/kostasntamas/2048-webos-releases/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "CleanTV",
+   "url": "https://raw.githubusercontent.com/leonardpitzu/cleantv/main/docs/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Titan (oxmaka)",
+   "url": "https://raw.githubusercontent.com/oxmaka/titan-lg/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "SubPlayer",
+   "url": "https://raw.githubusercontent.com/rviral18/subplayer-lg/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "StremioBrew",
+   "url": "https://raw.githubusercontent.com/simussu9-wq/stremiobrew/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "TM Player",
+   "url": "https://raw.githubusercontent.com/tahamohamed1911/tm-player/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Splendid",
+   "url": "https://github.com/Scoty/Splendid/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Outplay",
+   "url": "https://github.com/dasunNimantha/outplay/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "OMP",
+   "url": "https://spacesarmat.github.io/omp/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "torrential",
+   "url": "https://github.com/grikomsn/torrential-webos/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "StremCompat Native",
+   "url": "https://stremcompat.github.io/webos/native/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Nuvio Noir",
+   "url": "https://rrishi0309.github.io/nuvio-noir/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Cuelight",
+   "url": "https://github.com/smalik29871/cuelight-releases/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Stremio Native",
+   "url": "https://jochemdu.github.io/egn-test/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Stremio (kieranbrown)",
+   "url": "https://raw.githubusercontent.com/kieranbrown/stremio-webos/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "MyStremio",
+   "url": "https://raw.githubusercontent.com/xAlphiiJr/MyStremio/main/webos/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Splay",
+   "url": "https://raw.githubusercontent.com/ravichahal84/splay-webos/main/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Stremio SubEm",
+   "url": "https://raw.githubusercontent.com/BarrFarr/Stremio-WebOS-SubEm/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Quallenkino",
+   "url": "https://drdothouse2106.github.io/Quallenkino-webOS/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Jellyfin Origin",
+   "url": "https://raw.githubusercontent.com/ZiadSenior/JellyfinOrigin/main/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "MedioPlayer",
+   "url": "https://raw.githubusercontent.com/medioman-ita/MedioPlayer/main/repository/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Kodi Enhanced",
+   "url": "https://github.com/tojala1998/Kodi-WebOS-Enhanced/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "PutPlay",
+   "url": "https://raw.githubusercontent.com/Krule/PutPlay/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "imclanker",
+   "url": "https://raw.githubusercontent.com/imclanker/webos-apps/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Kastio",
+   "url": "https://snoozyman.github.io/kastio/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "IPTVnator",
+   "url": "https://4gray.github.io/iptvnator/webos/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "IPTV player (sharktie)",
+   "url": "https://raw.githubusercontent.com/sharktie/lg-iptv/main/webosbrew/index.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "OTT-play FOSS",
+   "url": "https://github.com/open-ott-play/ottplay-foss/releases/latest/download/ottplay-foss-webos-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "BoschTV",
+   "url": "https://boschtv.github.io/boschtv/lg.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Pleione",
+   "url": "https://raw.githubusercontent.com/ahmedsaed/pleione/pleione/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Solstice TV",
+   "url": "https://raw.githubusercontent.com/stxyzth/solstice-tv/main/webosbrew/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "XSol Player",
+   "url": "https://raw.githubusercontent.com/jgcrazy/xsol-player-lg/main/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Lite IPTV",
+   "url": "https://raw.githubusercontent.com/Zyanoo/liteiptv/main/repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sofatuner",
+   "url": "https://raw.githubusercontent.com/sofatuner/homebrew/main/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "PkPlayer",
+   "url": "https://raw.githubusercontent.com/PksAreas/WebOS-PkPlayer/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Bora IPTV",
+   "url": "https://raw.githubusercontent.com/cemalerden-design/bora-iptv/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Master IPTV",
+   "url": "https://github.com/oxtrindade/master-iptv/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "LEZOQ IPTV",
+   "url": "https://improsina-oss.github.io/Lezoq/lg/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "BGPlayer",
+   "url": "https://raw.githubusercontent.com/2fbg/BGplayer/main/docs/lg/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "GOATPlayer",
+   "url": "https://raw.githubusercontent.com/crequeeh98/goat-player/main/webos-repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "TV for Init7",
+   "url": "https://ardadamarda.github.io/init7-tv-webos/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Cavea Star",
+   "url": "https://dimosaur.github.io/cavea-star-webos/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Filimo",
+   "url": "https://hamedafra.github.io/filimo-webos/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Kanal",
+   "url": "https://github.com/jufa2401/kanal/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Laatste Journaal",
+   "url": "https://github.com/kapoko/webos-latest-news/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "F1 TV (Meius)",
+   "url": "https://github.com/Meius/F1-for-LG-webOS/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "F1 TV (nvoostrom)",
+   "url": "https://raw.githubusercontent.com/nvoostrom/unofficial-f1-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Twitch Neo",
+   "url": "https://raw.githubusercontent.com/Bernathhh/twitch-neo/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "twitchnative",
+   "url": "https://github.com/cchrkk/twitchnative/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "ShrugTV",
+   "url": "https://github.com/ShrugTV/ShrugTV/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "TwitchUnblock",
+   "url": "https://raw.githubusercontent.com/TwitchUnblock/TwitchUnblock-Web/webos-repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "No Ads Purple",
+   "url": "https://github.com/rsm23/violet-no-ads-webos/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Nicominecith TV",
+   "url": "https://raw.githubusercontent.com/Nicominecith/Nicominecithtv/main/repo/nicotv.repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Tamulus47",
+   "url": "https://raw.githubusercontent.com/Tamulus47/apps-repo/main/manifest.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Octane for Kick",
+   "url": "https://raw.githubusercontent.com/andreswhr/octane-kick/main/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "YouTube LG",
+   "url": "https://raw.githubusercontent.com/ahmad-ksa/youtube-LG/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Shorts Stopper",
+   "url": "https://github.com/suprememoocow/shorts-stopper/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "hnnative",
+   "url": "https://github.com/danzig666/hnnative/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "rdtnative",
+   "url": "https://github.com/danzig666/rdtnative/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Mareea",
+   "url": "https://raw.githubusercontent.com/LucaBarbaLata/mareea/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Amplitude",
+   "url": "https://kamia033.github.io/Amplitude/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Takt",
+   "url": "https://raw.githubusercontent.com/acuntex/takt/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Snapclient",
+   "url": "https://malkstar.github.io/webos-snapclient/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Yamtrack",
+   "url": "https://github.com/SShah7433/webOS_yamtrack/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Rewind",
+   "url": "https://github.com/robhannan/rewind-webos/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "OpenXCloud",
+   "url": "https://github.com/batjeciftci/openxcloud/releases/download/preview/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Xbox Streamer",
+   "url": "https://raw.githubusercontent.com/samstevenson3265-design/xbox-streamer/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HA Home",
+   "url": "https://raw.githubusercontent.com/samstevenson3265-design/HA-WebOS/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Soundbar SN11RG",
+   "url": "https://raw.githubusercontent.com/samstevenson3265-design/sn11rg-soundbar/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "SysDVR",
+   "url": "https://raw.githubusercontent.com/laurorual/sysdvr-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Arcade (PlayHub)",
+   "url": "https://gvancrue.github.io/playhub-tv/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Bounce Original",
+   "url": "https://raw.githubusercontent.com/kostasntamas/Bounce-Original-WebOS/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "xPads",
+   "url": "https://raw.githubusercontent.com/notpixxl/xpads-webos/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Leonida Link",
+   "url": "https://yuke-hd.github.io/Leonida-Link/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Retro TV Decades",
+   "url": "https://raw.githubusercontent.com/Nikolay1243/retro-tv-webos/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "eARC Volume Overlay",
+   "url": "https://raw.githubusercontent.com/Nikolay1243/Webos-EARC-Volume-Overlay/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "eArcNG",
+   "url": "https://raw.githubusercontent.com/emoorpheus/eArcNG/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sonos Volume Overlay",
+   "url": "https://raw.githubusercontent.com/deten/webos-sonos-overlay/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sonos OSD",
+   "url": "https://raw.githubusercontent.com/jrocharodrigues/webos-sonos-osd/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "webOS TV Cast",
+   "url": "https://raw.githubusercontent.com/jrocharodrigues/webos-tv-audio-cast/gh-pages/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Orchestra",
+   "url": "https://raw.githubusercontent.com/andreisava92-boop/webos-orchestra/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "USB Audio Output",
+   "url": "https://hiskyzen.github.io/webOS4-Audio-Bridge/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "ARC Sound Override Blocker",
+   "url": "https://raw.githubusercontent.com/Tigger2014/lgArcAutoBlock/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "AmbiSun",
+   "url": "https://serjio193.github.io/r.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Ambilight (Dimi3h)",
+   "url": "https://github.com/Dimi3h/ambilight/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "WLED Fix",
+   "url": "https://github.com/poiedk/wled-fix-webos/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Home Assistant (bruvv)",
+   "url": "https://raw.githubusercontent.com/bruvv/Home-Assistant-for-LG-webOS-TV/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Home Assistant TV",
+   "url": "https://raw.githubusercontent.com/alekspere/home-assistant-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HA Voice",
+   "url": "https://raw.githubusercontent.com/lorek123/lg-ha-voice/main/docs/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HA Drawer",
+   "url": "https://raw.githubusercontent.com/vypxl/webos-ha-drawer/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Magichal Quick Menu",
+   "url": "https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Now Playing (jpcoenen)",
+   "url": "https://raw.githubusercontent.com/jpcoenen/homeassistant-webos-now-playing/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "NPO Start Fix",
+   "url": "https://raw.githubusercontent.com/jpcoenen/webos-npo-fix/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Camera Popup",
+   "url": "https://raw.githubusercontent.com/jijzietdezenaam/Modbus-camera-popup/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Webcam Viewer",
+   "url": "https://raw.githubusercontent.com/petekaik/webos-webcam-viewer/main/webosbrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "DVR Cameras",
+   "url": "https://raw.githubusercontent.com/artor410/webos-dvr-cameras/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "USB Ethernet",
+   "url": "https://raw.githubusercontent.com/artor410/webOS6-usbrealtek-driver/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Quick Menu",
+   "url": "https://luciano-gert.github.io/webos-quick-menu/tv.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Outpick",
+   "url": "https://git.thoxy.xyz/thoxy/outpick/raw/branch/hbc/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Lightkeeper",
+   "url": "https://github.com/chiotas/lightkeeper/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "CleanFrame",
+   "url": "https://github.com/TheLord83/CleanFrame-webos/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HomeBack",
+   "url": "https://raw.githubusercontent.com/angelcode1/webos-HomeBack/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "LG-XMB",
+   "url": "https://raw.githubusercontent.com/Ripthulhu/LG-XMB/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Lumen (webOS 4)",
+   "url": "https://codefarm-eu.github.io/lumen-webos/dev/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Luma (PranjalPandey)",
+   "url": "https://github.com/PranjalPandey/luma-webos-launcher/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "LumiOS",
+   "url": "https://github.com/sebastianov92/LumiOS/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "NovaOS",
+   "url": "https://github.com/d3nizkeller/novaos/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Still Home",
+   "url": "https://github.com/daftscience/still-home/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sei",
+   "url": "https://github.com/glexe/sei/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "NeonDeck",
+   "url": "https://github.com/helldragonpz/neondeck-webos/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "tvlauncher Manager",
+   "url": "https://github.com/mcphailmonator-star/tvlauncher-webos/releases/latest/download/tvlauncher.repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "TVLauncher Lite",
+   "url": "https://github.com/vlad-sumkin/tvlauncher-lite/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "ApOS",
+   "url": "https://raw.githubusercontent.com/B4b4j1/apos/main/repo/index.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Welly",
+   "url": "https://raw.githubusercontent.com/MahitP/wellyTV/main/docs/webos/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "HearthNG",
+   "url": "https://raw.githubusercontent.com/emoorpheus/HearthNG/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Lumen (Thebigbear)",
+   "url": "https://raw.githubusercontent.com/Thebigbear-bit/Lumen/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Skyline",
+   "url": "https://raw.githubusercontent.com/Nyuszo/skyline/main/homebrew/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "G5 Launcher",
+   "url": "https://raw.githubusercontent.com/Schrotty74/LG-G5-Apps/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "zipDash",
+   "url": "https://raw.githubusercontent.com/ZIPender/zipDash/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "dalienthealien88",
+   "url": "https://raw.githubusercontent.com/dalienthealien88/LGTVHOMESCREEn/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Debloat-TV",
+   "url": "https://raw.githubusercontent.com/Edocsil90/Debloat-TV-Channel/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Settings Patch",
+   "url": "https://blackspell01.github.io/webos-settings-patch/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "AdBlocker",
+   "url": "https://mxruyama.github.io/webos-adblock/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Dusk",
+   "url": "https://raw.githubusercontent.com/bniels48/webos-dusk/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Clock & WX",
+   "url": "https://jasonarends.github.io/webos-clock-wx/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Zachtlicht",
+   "url": "https://raw.githubusercontent.com/hiddevanbrussel/zachtlicht/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Photo Browser",
+   "url": "https://raw.githubusercontent.com/HeckerHeckt/webos-photobrowser/main/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Fotograma",
+   "url": "https://raw.githubusercontent.com/Klyntara-Studio/Fotograma/main/repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Pixel Rescue",
+   "url": "https://raw.githubusercontent.com/muscaglar/webos-pixel-rescue/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Sports Autopilot",
+   "url": "https://michaellunzer.github.io/webos-sports-autopilot/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Mahta",
+   "url": "https://raw.githubusercontent.com/KevinLWorthington/Mahta/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Magic Remote Unlock",
+   "url": "https://raw.githubusercontent.com/dinohusejnovic/magic-remote-unlock/main/repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Magic Remote Bridge",
+   "url": "https://github.com/Shexovtsoff/magic-remote-bridge/releases/latest/download/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "BPR1S Key Mapper",
+   "url": "https://neoscaler.github.io/webos-bpr1s-keymapper/api/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Home Key Router",
+   "url": "https://github.com/RamonValk/webos-home-key-router/releases/latest/download/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Remote Remapper",
+   "url": "https://arcataroger.github.io/webos-remote-remapper/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Wheel Forwarder",
+   "url": "https://arcataroger.github.io/webos-usb-forwarder/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Voice Search",
+   "url": "https://arcataroger.github.io/webos-voice-search/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Tailscale Manager",
+   "url": "https://raw.githubusercontent.com/GarmirFandel/webos-tailscale-manager/hbchannel-repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Norrsken",
+   "url": "https://raw.githubusercontent.com/Zucchiniii/norrsken/main/homebrew-repository.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "OpenVPN",
+   "url": "https://raw.githubusercontent.com/aningako/openvpn-webos/main/repo/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Alcyone",
+   "url": "https://ichikanya.github.io/Alcyone/r.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "Xray VPN",
+   "url": "https://raw.githubusercontent.com/teocreate/xray-vpn-webos/main/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "sobolevcode",
+   "url": "https://sobolevcode.github.io/repo.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "ByeByeDPI",
+   "url": "https://atlet99.github.io/webos-byebyedpi-pub/apps.json",
+   "nivel": "autor"
+  },
+  {
+   "nombre": "miigb",
+   "url": "https://miigb.github.io/webos-repo/api/apps.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "TBSniller",
+   "url": "https://tbsniller.github.io/apps-repo/api/apps.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "Awesome webOS",
+   "url": "https://tolgakurtuluss.github.io/awesome-webos/apps.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "Phranklins",
+   "url": "https://phranklins.github.io/awesome-webos-repo/repo.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "itsrealm12c",
+   "url": "https://itsrealm12c.github.io/repo.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "mondychan",
+   "url": "https://raw.githubusercontent.com/mondychan/webos-tv-app-catalog/main/repo.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "Bazar TV index",
+   "url": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/index/apps.json",
+   "nivel": "comunidad"
+  },
+  {
+   "nombre": "StorePlus",
+   "url": "https://raw.githubusercontent.com/dasilva333/webos-storeplus/main/app/data/community_apps.json",
+   "nivel": "comunidad"
+  }
+ ]
+}

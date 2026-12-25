@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la conexión y la gestión. Lo que va entre ** se destaca -->
+<resources>
+    <string name="g_titulo">Collega la tua TV</string>
+    <string name="g_pasos">Sulla TV apri **Bazar TV → Impostazioni → Telefono**, attiva **Connessione del telefono** e premi **Mostra codice**.</string>
+    <string name="g_escanear">Scansiona il QR</string>
+    <string name="g_pin">Usa il PIN</string>
+    <string name="g_sin_instalar">Non l’ho ancora installata</string>
+    <string name="g_volver_tele">Torna alla mia TV</string>
+    <string name="g_sin_permiso">Senza la fotocamera non posso leggere il QR. Usa il PIN, oppure consenti la fotocamera nelle impostazioni del telefono.</string>
+    <string name="g_sin_camara">La fotocamera non è disponibile. Usa il PIN: fa la stessa cosa.</string>
+    <string name="g_ajustes">Apri le impostazioni del telefono</string>
+    <string name="g_cerrar">Chiudi</string>
+    <string name="g_apunta">Inquadra il codice sulla TV</string>
+    <string name="g_qr_ajeno">Quel codice non è di Bazar TV. Cerca quello in Impostazioni → Telefono.</string>
+    <string name="g_qr_fuera">Quel codice porta fuori dalla tua rete di casa, quindi non lo apro.</string>
+    <string name="g_buscando">Cerco la tua TV…</string>
+    <string name="g_buscando_sub">Ci vogliono pochi secondi. Tieni la TV accesa.</string>
+    <string name="g_cancelar">Annulla</string>
+    <string name="g_elegir">Quale TV è?</string>
+    <string name="g_elegir_sub">Ne ho trovata più di una. La TV mostra il suo indirizzo accanto al PIN.</string>
+    <string name="g_cambiada">La tua TV potrebbe essere cambiata</string>
+    <string name="g_cambiada_sub">Non risponde più al solito indirizzo, ma ho trovato questa. Se è tua, associala di nuovo con il PIN.</string>
+    <string name="g_tele">TV %1$s</string>
+    <string name="g_buscar_otra_vez">Cerca di nuovo</string>
+    <string name="g_a_mano">Scrivi l’indirizzo</string>
+    <string name="g_ninguna">Non trovo nessuna TV</string>
+    <string name="g_rev_encendida">La TV è **accesa**</string>
+    <string name="g_rev_abierta">**Bazar TV** è stata aperta almeno una volta da quando la TV è accesa</string>
+    <string name="g_rev_conexion">La **connessione del telefono** è attiva, in Impostazioni → Telefono</string>
+    <string name="g_rev_wifi">Il telefono e la TV sono sulla **stessa rete Wi-Fi**</string>
+    <string name="g_rev_permiso">**Dispositivi nelle vicinanze** è consentito per questa app nelle impostazioni del telefono</string>
+    <string name="g_volver">Indietro</string>
+    <string name="g_mano_titulo">Scrivi l’indirizzo della TV</string>
+    <string name="g_mano_sub">È accanto al codice, in **Impostazioni → Telefono**.</string>
+    <string name="g_mano_campo">Indirizzo della TV</string>
+    <string name="g_mano_ejemplo">Per esempio, 192.168.1.50</string>
+    <string name="g_mano_mal">Deve essere un indirizzo di rete domestica, come 192.168.1.50</string>
+    <string name="g_conectar">Collega</string>
+    <string name="g_conectando">Collegamento alla TV…</string>
+    <string name="g_no_esta">Non trovo la TV</string>
+    <string name="g_no_esta_sub">Accendila e apri **Bazar TV** una volta. Il telefono deve essere sulla stessa rete Wi-Fi.</string>
+    <string name="g_reintentar">Riprova</string>
+    <string name="g_buscar_cambio">Cerca nel caso l’indirizzo sia cambiato</string>
+    <string name="g_actualizar_bazar">Aggiorna Bazar TV</string>
+    <string name="g_otra">Collega un’altra TV</string>
+</resources>

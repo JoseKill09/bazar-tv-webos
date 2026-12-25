@@ -47,13 +47,23 @@ with sync_playwright() as pw:
     n = p.locator(".fila").count(); ok(n > 10, f"catálogo con apps: {n}")
     p.fill("input[type=search]", "reloj"); ok(1 <= p.locator(".fila").count() < 5, "busca"); p.fill("input[type=search]", "")
     p.click(".chips button:has-text('Juegos')"); ok(0 < p.locator(".fila").count() < n, "filtra por categoría"); p.click(".chips button:has-text('Todas')")
-    p.fill("input[type=search]", "damas"); p.click(".fila .que"); p.wait_for_selector("#hoja .botones"); revisa(p, "ficha"); p.screenshot(path=CAP + "m3-ficha.png")
-    p.click("#hoja button.fuerte:has-text('Instalar')"); p.wait_for_selector("#hoja button:has-text('Desinstalar')", timeout=30000); ok(True, "instala desde el móvil")
+    p.fill("input[type=search]", "damas"); p.click(".fila .que"); p.wait_for_selector("#hoja .botones"); p.wait_for_timeout(350); revisa(p, "ficha"); p.screenshot(path=CAP + "m3-ficha.png")
+    # La barra de la tarea solo avanza, y nunca se cuela un «false»
+    p.evaluate("""() => { window.__b = []; const f = () => { const z = document.querySelector('#tarea'), i = z.querySelector('.barra i'); if (!z.hidden && i) __b.push([i.getBoundingClientRect().width / i.parentNode.clientWidth, z.innerText]); window.__r = requestAnimationFrame(f); }; f(); }""")
+    p.click("#hoja button.fuerte:has-text('Instalar')"); p.wait_for_selector("#hoja button:has-text('Desinstalar')", timeout=30000); ok(True, "instala desde el móvil"); p.wait_for_selector("#tarea", state="hidden")
+    b = p.evaluate("() => { cancelAnimationFrame(__r); return __b; }"); an = [x[0] for x in b]
+    ok(len(an) > 20 and all(y >= x - 0.005 for x, y in zip(an, an[1:])), f"la barra nunca retrocede ({len(an)} cuadros)"); ok(bool(an) and an[0] < 0.2 and an[-1] > 0.97, f"la barra va de principio a fin: {an[:1]} {an[-1:]}")
+    ok(not any("false" in x[1] or "undefined" in x[1] for x in b), "sin textos sueltos en la tarea")
     p.click("#hoja button:has-text('Ocultar')"); p.wait_for_selector("#hoja button:has-text('Mostrar en el catálogo')"); p.click("#hoja button:has-text('Mostrar en el catálogo')"); p.wait_for_selector("#hoja button:has-text('Ocultar')"); ok(True, "ocultar y mostrar")
     p.select_option("#hoja select", "sistema"); p.wait_for_timeout(1500); ok([a for a in tele("catalogo")["apps"] if a["id"] == "org.ejemplo.damas"][0]["cat"] == "sistema", "cambia la categoría")
     p.click("#hoja button:has-text('Ver novedades')"); p.wait_for_selector("#hoja .largo >> nth=1"); ok(True, "novedades")
     p.click("#hoja button:has-text('Desinstalar')"); p.wait_for_selector("#dialogo:not([hidden])"); p.screenshot(path=CAP + "m4-dialogo.png"); p.click("#dialogo button.rojo"); p.wait_for_selector("#hoja button.fuerte:has-text('Instalar')", timeout=30000); ok(True, "desinstala desde el móvil")
-    p.go_back(); ok(p.locator("#hoja").is_hidden(), "atrás cierra la ficha")
+    p.go_back(); p.wait_for_selector("#hoja", state="hidden", timeout=2000); ok(True, "atrás cierra la ficha")
+    NOMBRES = "() => [...document.querySelectorAll('#menu button')].filter(b => b.querySelector('.nombre > span').getBoundingClientRect().width > 12).map(b => b.dataset.v)"
+    ok(p.locator("#menu svg").count() == 5, "cinco iconos en el menú"); ok(p.evaluate(NOMBRES) == ["catalogo"], "solo se lee la pestaña abierta")
+    LADO = """(v) => { document.querySelector(`#menu [data-v=${v}]`).click(); const n = document.querySelector('#vista').getAnimations()[0], s = document.querySelector('.saliente').getAnimations()[0]; for (const a of [n, s]) { a.pause(); a.currentTime = 60; } const r = [document.querySelector('#vista'), document.querySelector('.saliente')].map(e => Math.sign(new DOMMatrix(getComputedStyle(e).transform).e)); for (const a of [n, s]) a.play(); return r; }"""
+    ok(p.evaluate(LADO, "repos") == [1, -1], "hacia la derecha: la nueva entra por la derecha"); p.wait_for_timeout(500)
+    ok(p.evaluate(LADO, "mias") == [-1, 1], "hacia la izquierda: al revés"); p.wait_for_timeout(500); ok(p.locator(".saliente").count() == 0, "la pantalla anterior desaparece"); ok(p.evaluate(NOMBRES) == ["mias"], "y solo se lee la nueva")
     for k, t in (("actualizaciones", "Actualizar"), ("mias", "Mis apps"), ("repos", "Repositorios")):
         p.click(f"#menu button:has-text('{t}')"); p.wait_for_timeout(700); revisa(p, k); p.screenshot(path=CAP + f"m5-{k}.png")
     p.fill("input[type=url]", "127.0.0.1:9000/no-esta.json"); p.click("button:has-text('Añadir')"); p.wait_for_selector("#aviso.mal:not([hidden])"); ok("https" in p.inner_text("#aviso") or "No se pudo" in p.inner_text("#aviso"), "error al añadir: " + p.inner_text("#aviso"))

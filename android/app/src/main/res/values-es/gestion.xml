@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la conexión y la gestión. Lo que va entre ** se destaca -->
+<resources>
+    <string name="g_titulo">Conecta con tu tele</string>
+    <string name="g_pasos">En la tele abre **Bazar TV →\u00A0Ajustes →\u00A0Teléfono**, enciende **Conexión con el móvil** y pulsa **Mostrar código**.</string>
+    <string name="g_escanear">Escanear QR</string>
+    <string name="g_pin">Usar el PIN</string>
+    <string name="g_sin_instalar">Aún no la tengo instalada</string>
+    <string name="g_volver_tele">Volver a mi tele</string>
+    <string name="g_sin_permiso">Sin la cámara no puedo leer el QR. Usa el PIN o permite la cámara en los ajustes del teléfono.</string>
+    <string name="g_sin_camara">La cámara no está disponible. Usa el PIN: sirve igual.</string>
+    <string name="g_ajustes">Abrir los ajustes</string>
+    <string name="g_cerrar">Cerrar</string>
+    <string name="g_apunta">Apunta al código de la tele</string>
+    <string name="g_qr_ajeno">Ese código no es de Bazar TV. Busca el de Ajustes →\u00A0Teléfono.</string>
+    <string name="g_qr_fuera">Ese código lleva fuera de la red de tu casa, así que no lo abro.</string>
+    <string name="g_buscando">Buscando tu tele…</string>
+    <string name="g_buscando_sub">Tarda unos segundos. Deja la tele encendida.</string>
+    <string name="g_cancelar">Cancelar</string>
+    <string name="g_elegir">¿Cuál es tu tele?</string>
+    <string name="g_elegir_sub">He encontrado varias. La tele muestra su dirección junto al PIN.</string>
+    <string name="g_cambiada">Puede que tu tele haya cambiado de dirección</string>
+    <string name="g_cambiada_sub">Ya no contesta en la de siempre, pero he encontrado esto. Si es la tuya, vuelve a emparejarla con el PIN.</string>
+    <string name="g_tele">Tele %1$s</string>
+    <string name="g_buscar_otra_vez">Buscar otra vez</string>
+    <string name="g_a_mano">Escribir la dirección</string>
+    <string name="g_ninguna">No encuentro ninguna tele</string>
+    <string name="g_rev_encendida">La tele está **encendida**</string>
+    <string name="g_rev_abierta">Has abierto **Bazar TV** una vez desde que la encendiste</string>
+    <string name="g_rev_conexion">**Conexión con el móvil** está activada, en Ajustes →\u00A0Teléfono</string>
+    <string name="g_rev_wifi">El móvil y la tele están en la **misma Wi-Fi**</string>
+    <string name="g_rev_permiso">El permiso **Dispositivos cercanos** está activo en los ajustes del móvil</string>
+    <string name="g_volver">Volver</string>
+    <string name="g_mano_titulo">Escribe la dirección de la tele</string>
+    <string name="g_mano_sub">Sale junto al código, en **Ajustes →\u00A0Teléfono**.</string>
+    <string name="g_mano_campo">Dirección de la tele</string>
+    <string name="g_mano_ejemplo">Por ejemplo, 192.168.1.50</string>
+    <string name="g_mano_mal">Tiene que ser una dirección de casa, como 192.168.1.50</string>
+    <string name="g_conectar">Conectar</string>
+    <string name="g_conectando">Conectando con la tele…</string>
+    <string name="g_no_esta">No encuentro la tele</string>
+    <string name="g_no_esta_sub">Enciéndela y abre **Bazar TV** una vez. El móvil tiene que estar en la misma Wi-Fi.</string>
+    <string name="g_reintentar">Reintentar</string>
+    <string name="g_buscar_cambio">Buscarla por si ha cambiado de dirección</string>
+    <string name="g_actualizar_bazar">Actualizar Bazar TV</string>
+    <string name="g_otra">Conectar otra tele</string>
+</resources>

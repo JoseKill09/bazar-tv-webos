@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las actualizaciones de la propia app -->
+<resources>
+    <string name="act_nueva">Bazar TV %1$s is available</string>
+    <string name="act_novedades">What’s new</string>
+    <string name="act_actualizar">Update</string>
+    <string name="act_descargando">Downloading… %1$d%%</string>
+    <string name="act_verificando">Checking the download…</string>
+    <string name="act_espera_tele">Waiting for the installation on the TV to finish…</string>
+    <string name="act_instalando">Installing…</string>
+    <string name="act_confirmar">Confirm the update in the Android window</string>
+    <string name="act_cancelar">Cancel</string>
+    <string name="act_progreso">Update progress</string>
+    <string name="act_permiso_titulo">One last step</string>
+    <string name="act_permiso_texto">Android needs your OK for Bazar TV to install its own updates. Open the setting, turn on “Allow from this source” and come back: the update will carry on by itself.</string>
+    <string name="act_permiso_boton">Open the setting</string>
+    <string name="act_buscar">Check for updates</string>
+    <string name="act_buscando">Checking…</string>
+    <string name="act_al_dia">Bazar TV is up to date</string>
+    <string name="act_hay">Version %1$s is available</string>
+    <string name="act_version">Version %1$s</string>
+    <string name="act_actualizada">Bazar TV is updated</string>
+    <string name="act_actualizada_a">You now have version %1$s.</string>
+    <string name="act_entendido">Got it</string>
+    <string name="act_f_internet">There is no internet connection. Check it and try again.</string>
+    <string name="act_f_servidor">The update information isn’t valid. Try again later.</string>
+    <string name="act_f_firma_info">The update information isn’t trustworthy, so no update is offered.</string>
+    <string name="act_f_firma">This download isn’t trustworthy and has been deleted.</string>
+    <string name="act_f_cert">This file was signed by someone else, so it can’t replace the installed app. It has been deleted.</string>
+    <string name="act_f_paquete">This file isn’t the version that was announced. It has been deleted.</string>
+    <string name="act_f_espacio">There isn’t enough free space. Free some up and try again.</string>
+    <string name="act_f_cancelado">The update was cancelled.</string>
+    <string name="act_f_bloqueado">Android or Play Protect blocked the installation. Nothing has changed.</string>
+    <string name="act_f_incompatible">Android says this version doesn’t fit your phone.</string>
+    <string name="act_f_otro">The update couldn’t be installed. Try again.</string>
+</resources>

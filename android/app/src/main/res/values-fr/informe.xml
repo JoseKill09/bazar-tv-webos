@@ -1,0 +1,6 @@
+<resources>
+    <string name="inf_titulo">Bazar TV s’est fermée toute seule</string>
+    <string name="inf_texto">Copie le rapport et envoie-le pour qu’on puisse corriger. Il ne contient que des données techniques.</string>
+    <string name="inf_copiar">Copier le rapport</string>
+    <string name="inf_cerrar">Fermer</string>
+</resources>

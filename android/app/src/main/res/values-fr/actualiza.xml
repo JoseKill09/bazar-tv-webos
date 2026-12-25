@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las actualizaciones de la propia app -->
+<resources>
+    <string name="act_nueva">Bazar TV %1$s est disponible</string>
+    <string name="act_novedades">Nouveautés</string>
+    <string name="act_actualizar">Mettre à jour</string>
+    <string name="act_descargando">Téléchargement… %1$d%%</string>
+    <string name="act_verificando">Vérification du téléchargement…</string>
+    <string name="act_espera_tele">En attente de la fin de l’installation sur la TV…</string>
+    <string name="act_instalando">Installation…</string>
+    <string name="act_confirmar">Confirmez la mise à jour dans la fenêtre d’Android</string>
+    <string name="act_cancelar">Annuler</string>
+    <string name="act_progreso">Progression de la mise à jour</string>
+    <string name="act_permiso_titulo">Une dernière étape</string>
+    <string name="act_permiso_texto">Android a besoin de votre accord pour que Bazar TV installe ses propres mises à jour. Ouvrez le réglage, activez « Autoriser depuis cette source » et revenez : la mise à jour continuera toute seule.</string>
+    <string name="act_permiso_boton">Ouvrir le réglage</string>
+    <string name="act_buscar">Rechercher des mises à jour</string>
+    <string name="act_buscando">Recherche…</string>
+    <string name="act_al_dia">Bazar TV est à jour</string>
+    <string name="act_hay">La version %1$s est disponible</string>
+    <string name="act_version">Version %1$s</string>
+    <string name="act_actualizada">Bazar TV est à jour</string>
+    <string name="act_actualizada_a">Vous avez maintenant la version %1$s.</string>
+    <string name="act_entendido">Compris</string>
+    <string name="act_f_internet">Il n’y a pas de connexion internet. Vérifiez-la et réessayez.</string>
+    <string name="act_f_servidor">Les informations de mise à jour ne sont pas valides. Réessayez plus tard.</string>
+    <string name="act_f_firma_info">Les informations de mise à jour ne sont pas fiables, aucune mise à jour n’est donc proposée.</string>
+    <string name="act_f_firma">Ce téléchargement n’est pas fiable et a été supprimé.</string>
+    <string name="act_f_cert">Ce fichier a été signé par quelqu’un d’autre, il ne peut donc pas remplacer l’application installée. Il a été supprimé.</string>
+    <string name="act_f_paquete">Ce fichier n’est pas la version annoncée. Il a été supprimé.</string>
+    <string name="act_f_espacio">Il n’y a pas assez d’espace libre. Libérez-en et réessayez.</string>
+    <string name="act_f_cancelado">La mise à jour a été annulée.</string>
+    <string name="act_f_bloqueado">Android ou Play Protect a bloqué l’installation. Rien n’a changé.</string>
+    <string name="act_f_incompatible">Android indique que cette version ne convient pas à votre téléphone.</string>
+    <string name="act_f_otro">La mise à jour n’a pas pu être installée. Réessayez.</string>
+</resources>

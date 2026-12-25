@@ -4,3 +4,15 @@ __pycache__/
 node_modules/
 tests/ui/capturas/
 tests/**/generado/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.enc
+.env
+.env.*
+bazar-tv-llaves/
+principal/
+reserva/
+publicar/

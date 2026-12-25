@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos y sesión de desarrollador -->
+<resources>
+    <string name="fon_titulo">Notices and session</string>
+    <string name="fon_sub">Optional, and off at first. They work in the background and never install anything.</string>
+    <string name="fon_sesion_t">Renew the developer session</string>
+    <string name="fon_sesion_d">Every 3 days it asks LG to restart the 1000-hour countdown, so the TV doesn’t delete your apps.</string>
+    <string name="fon_nov_t">Update notice</string>
+    <string name="fon_nov_d">Once a day, one notification if your installed apps have a new version. The TV doesn’t need to be on.</string>
+    <string name="fon_bor_t">Deleted apps notice</string>
+    <string name="fon_bor_d">Warns you if the TV answers but has lost developer mode or all your apps, so you can restore them. It only checks on your home wifi.</string>
+    <plurals name="fon_quedan"><item quantity="one">%d day left</item><item quantity="other">%d days left</item></plurals>
+    <string name="fon_quedan_hoy">Less than a day left</string>
+    <string name="fon_quedan_nada">Not checked yet</string>
+    <string name="fon_ultima">Last time: %1$s</string>
+    <string name="fon_siguiente">Next, about: %1$s</string>
+    <string name="fon_nunca">never</string>
+    <string name="fon_pronto">soon</string>
+    <string name="fon_proximas">in the next hours</string>
+    <string name="fon_renovar">Renew now</string>
+    <string name="fon_renovando">Renewing…</string>
+    <string name="fon_leer">Read the code from the TV</string>
+    <string name="fon_leyendo">Reading…</string>
+    <string name="fon_res_bien">Session renewed.</string>
+    <string name="fon_res_temporal">I couldn’t renew it just now (no connection, or LG didn’t answer). I’ll try again.</string>
+    <string name="fon_res_rechazada">LG no longer recognises this session. On the TV, open the Developer Mode app and check that the session is on and has time left. Then read the code again here.</string>
+    <string name="fon_res_sin_codigo">The code hasn’t been read yet. Read it from the TV once; for that I need your SSH passphrase.</string>
+    <string name="fon_acc_sin_respuesta">The TV didn’t answer. Turn it on, connect to your home wifi and try again.</string>
+    <string name="fon_acc_sin_codigo">I couldn’t find a valid code on the TV. Is developer mode on?</string>
+    <string name="fon_acc_clave_incorrecta">That passphrase doesn’t open the TV.</string>
+    <string name="fon_clave_t">SSH passphrase</string>
+    <string name="fon_clave_d">I need it once to read the code from the TV. It isn’t saved.</string>
+    <string name="fon_clave_campo">Passphrase</string>
+    <string name="fon_seguir">Continue</string>
+    <string name="fon_cancelar">Cancel</string>
+    <string name="fon_limites_t">Good to know</string>
+    <string name="fon_limites">Renewing doesn’t stop LG from turning developer mode off if you sign in on another TV with the same account, or if the TV restarts many times without internet. It uses an LG service that isn’t official and could stop working.</string>
+    <string name="fon_uno">Only one app should renew the session. You don’t need to use other apps that renew it at the same time.</string>
+    <string name="fon_perm_t">Notifications are blocked</string>
+    <string name="fon_perm">Without that permission I can’t show notices. Allow them in the system settings and turn the switch on again.</string>
+    <string name="fon_perm_ajustes">Open notification settings</string>
+    <string name="fon_bat_t">Background tasks</string>
+    <string name="fon_bat">Some phones limit background tasks to save battery, so notices may arrive late. If that happens, look for Bazar TV in the battery settings.</string>
+    <string name="fon_bat_ajustes">Open battery settings</string>
+    <string name="fon_inv_t">Want notices?</string>
+    <string name="fon_inv">Bazar TV can renew your developer session so the TV keeps your apps, and warn you about updates or deleted apps. They’re off until you turn them on.</string>
+    <string name="fon_inv_ver">See notices</string>
+    <string name="fon_inv_no">Not now</string>
+    <string name="fon_canal_sesion">Developer session</string>
+    <string name="fon_canal_novedades">Updates</string>
+    <string name="fon_canal_borradas">Deleted apps</string>
+    <string name="fon_publico">You have a notice</string>
+    <string name="fon_y_mas"> and more</string>
+    <string name="fon_av_falla_t">I couldn’t renew the session</string>
+    <string name="fon_av_falla">It has failed for several days. Check that the phone has internet, and open Bazar TV.</string>
+    <string name="fon_av_rechazada_t">LG doesn’t recognise the session</string>
+    <string name="fon_av_rechazada">Open Bazar TV, Notices and session, and read the code from the TV again.</string>
+    <string name="fon_av_poca_t">The developer session is about to run out</string>
+    <plurals name="fon_av_poca"><item quantity="one">%d day left. Open Bazar TV and renew it.</item><item quantity="other">%d days left. Open Bazar TV and renew it.</item></plurals>
+    <plurals name="fon_av_act_t"><item quantity="one">%d update available</item><item quantity="other">%d updates available</item></plurals>
+    <string name="fon_av_modo_t">The TV lost developer mode</string>
+    <string name="fon_av_modo">The TV answers but developer mode is off, so your apps may be gone. Open My apps to restore them.</string>
+    <string name="fon_av_apps_t">Your apps seem to be gone</string>
+    <string name="fon_av_apps">The TV answers but none of your apps are installed. Open My apps to restore them.</string>
+</resources>
