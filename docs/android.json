@@ -1,0 +1,12 @@
+{
+  "versionCode": 15,
+  "versionName": "1.0",
+  "url": "https://github.com/JoseKill09/bazar-tv-webos/releases/download/v1.0/bazar-tv.apk",
+  "sha256": "7ed4a51d5591c94a003b940e6bdf45d7ffe1430cfec6120c2be3261039e34044",
+  "bytes": 2679642,
+  "notas": {
+    "en": "First public release: browse, install, update and remove webOS apps on your LG TV from your phone.",
+    "es": "Primera versión pública: explora, instala, actualiza y quita apps webOS de tu tele LG desde el móvil."
+  },
+  "firma": "MEUCIAN9rN3f3v6wpy0Quwp2UArXHbNo+wgAbrwWoh0OdahMAiEAo4GEzJVgTj8sEt3mE/NodDhd85Shu9XRYxsSpjsN0y8="
+}
