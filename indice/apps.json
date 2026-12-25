@@ -78,6 +78,11 @@
     "id": "com.orbit.iptv",
     "num": 1474936149
   },
+  "Islamicdevcoder/islamic-tv-os": {
+    "cat": "utility",
+    "id": "com.islamic.tv.sanctuary",
+    "num": 1494011019
+  },
   "JWille/CanvasFrame": {
     "cat": "launcher",
     "id": "com.canvasframe.door",
@@ -98,6 +103,12 @@
     "cat": "multimedia",
     "id": "com.bigbookshelf.tv",
     "num": 1264459795
+  },
+  "Knikt/APL-TV": {
+    "archivo": "^apl-tv-lg-webos\\.ipk$",
+    "cat": "multimedia",
+    "id": "com.knikt.apltv",
+    "num": 1448377326
   },
   "Kurrokin/aurora-tv-os": {
     "cat": "launcher",
@@ -408,6 +419,12 @@
     "cat": "streaming",
     "id": "io.github.andreswhr.octane.kick",
     "num": 1497908886
+  },
+  "andreswhr/octane-twitch": {
+    "archivo": "_arm\\.ipk$",
+    "cat": "streaming",
+    "id": "io.github.andreswhr.octane.twitch",
+    "num": 1475830600
   },
   "andrewmagness/webos-dispatcharr": {
     "cat": "homemedia",
