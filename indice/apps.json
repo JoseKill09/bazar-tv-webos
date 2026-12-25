@@ -245,6 +245,11 @@
     "id": "com.starkillervv.qcradio",
     "num": 1484093800
   },
+  "StremCompat/webos": {
+    "cat": "streaming",
+    "id": "io.github.alexesmm.legacytv",
+    "num": 1429111947
+  },
   "Sundeeppazhoor/SunPlay": {
     "cat": "multimedia",
     "id": "com.sunplay.player",
