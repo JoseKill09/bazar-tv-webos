@@ -142,9 +142,12 @@ testing are by [JoseKill09](https://github.com/JoseKill09). [Credits](CREDITS.md
 
 ## Disclaimer
 
-Unofficial; not affiliated with or endorsed by LG Electronics or any of the repositories it reads. Bazar TV runs without
-root and does not modify the TV's system, but it installs third-party apps that it does not review. Provided without
-warranty: use it at your own risk.
+Bazar TV is unofficial and not affiliated with or endorsed by LG Electronics or the repositories it reads. It only acts as an intermediary between
+the repositories or authors that publish the apps and the person who installs them: it does not host or modify the app packages, and it does not provide content.
+Each app is the responsibility of its author, and the use you make of Bazar TV and of the apps is yours. It is provided without warranty, to the extent
+permitted by law.
+
+Read the full [legal notice](DISCLAIMER.md#english) · [aviso legal en español](DISCLAIMER.md#español). Rights holder? [Request a removal](https://github.com/JoseKill09/bazar-tv-webos/issues/new?template=removal_request.md).
 
 ## License
 
