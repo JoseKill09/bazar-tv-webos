@@ -906,6 +906,11 @@
     "num": 1443606702,
     "root": true
   },
+  "tolgakurtuluss/awesome-webos": {
+    "cat": "utility",
+    "id": "com.tk.awesomewebos",
+    "num": 1430191134
+  },
   "tolgakurtuluss/srb2-webos": {
     "cat": "game",
     "id": "com.tk.srb2",
