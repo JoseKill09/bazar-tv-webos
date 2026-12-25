@@ -2,8 +2,10 @@
 
 [← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
 
-The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the same steps in English and Spanish, and
-[this page](https://josekill09.github.io/bazar-tv-webos/install.html) has every way to install, from the easiest to the most technical.
+The [illustrated install guide](https://josekill09.github.io/bazar-tv-webos/install.html) covers the same steps in English and Spanish
+(add `?lang=es` for Spanish), with every way to install from the easiest to the most technical. The
+[home page](https://josekill09.github.io/bazar-tv-webos/) introduces the project. There are six ways to install, all below:
+the Android app, webOS Dev Manager, Homebrew Channel, one command, LG's command line tools and an AI assistant.
 
 ## 1. Enable Developer Mode
 
@@ -17,12 +19,16 @@ The [illustrated guide](https://josekill09.github.io/bazar-tv-webos/) covers the
 
 ### Bazar TV app for Android (easiest)
 
+The app is optional: you can use it only for this first installation and uninstall it afterwards; the TV does everything by itself.
 For Android 8.0 or newer. The app also guides you through step 1, so you can start here.
 
 1. Download [bazar-tv.apk](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk) on the phone and open it.
    It is not on Google Play, so Android asks you to allow installing it.
 2. Connect the phone to the same Wi-Fi as the TV, open the app and choose **Phone and Bazar TV**.
 3. Follow its steps. It looks for the TV by itself, asks for the passphrase, and downloads and installs Bazar TV.
+
+**Want nothing installed on the TV?** Choose **Phone only** instead: the phone browses, installs and updates apps by itself. You still
+need Developer Mode and Key Server on. If you change your mind, **More → Install Bazar TV on the TV** does it later.
 
 ### webOS Dev Manager
 
@@ -75,6 +81,12 @@ When it is done, remind me to turn Key Server off.
 
 Review the commands it asks to run before accepting them. A chat in the browser or on the phone cannot reach your TV.
 
+## After installing: phone pairing
+
+On the TV open Bazar TV, then **Settings → Phone**, turn on **Phone connection** and press **Show code**. Scan the QR code with the Android
+app (**Scan QR**), or type the address and PIN. An iPhone or iPad needs no app: open the address in Safari and use
+**Share → Add to Home Screen**. More in [Phone companion](PHONE.md).
+
 ## 3. Turn Key Server off
 
 Once Bazar TV is on the TV, you can turn **Key Server** off in the Developer Mode app. While it is on, the TV offers its
@@ -82,14 +94,20 @@ Once Bazar TV is on the TV, you can turn **Key Server** off in the Developer Mod
 
 ## 4. The Developer Mode session
 
-The session expires after a while, and the TV then removes sideloaded apps. Bazar TV has an option to renew it:
-**Settings → Your TV** has **Keep it active** and **Renew now**, and shows the time left. It is optional.
+The session expires after about 1000 hours, and the TV then removes sideloaded apps. Renewing it is optional:
+
+- On the TV: **Settings → Your TV** has **Keep it active** and **Renew now**, and shows the time left.
+- On Android: **More → Notifications and session**, turn on **Renew the developer session**. The first time, turn Key Server on and
+  type the 6 characters next to **Passphrase** (they are used once and not saved); turn it off again afterwards.
+
+Use only one app to renew it. If the apps are already gone, restore them from **Settings → Your apps** on the TV, or from the phone.
 
 ## Updating
 
-Bazar TV offers new versions when you open it, and lists them under **Updates**. It closes while installing;
-open it again afterwards.
+Bazar TV on the TV offers new versions when you open it, and lists them under **Updates**. It closes while installing;
+open it again afterwards. The Android app has **More → About → Check for updates**. You never need a new Bazar TV to see new apps in the catalogue.
 
 ## Removing
 
-Remove it like any other app from the TV's app list.
+Remove Bazar TV like any other app from the TV's app list; the apps it installed stay until you uninstall them. On Android, uninstall the app as
+usual (**More → Remove this TV** only makes the phone forget the TV). Turning off Developer Mode on the TV removes every sideloaded app.

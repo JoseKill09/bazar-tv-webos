@@ -4,7 +4,7 @@
 
 **The unofficial webOS app store for LG TVs. Browse, install and update homebrew apps from the sofa. No root.**
 
-[**Install guide**](https://josekill09.github.io/bazar-tv-webos/) · [Guía en español](https://josekill09.github.io/bazar-tv-webos/?lang=es) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
+[**Install guide**](https://josekill09.github.io/bazar-tv-webos/install.html) · [Home page](https://josekill09.github.io/bazar-tv-webos/) · [En español](https://josekill09.github.io/bazar-tv-webos/?lang=es) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 
 [![Latest release](https://img.shields.io/github/v/release/JoseKill09/bazar-tv-webos?style=for-the-badge&label=Download&color=2ea44f)](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/JoseKill09/bazar-tv-webos/total?style=for-the-badge&label=Downloads&color=2b3240)](https://github.com/JoseKill09/bazar-tv-webos/releases)
@@ -17,19 +17,25 @@
 Bazar TV gathers homebrew repositories for LG smart TVs into one catalogue you can browse with the remote or
 the pointer: install, update and remove IPK apps directly on the TV.
 
+- **One unified catalogue**: the webOS Homebrew repository plus about 200 author and community repositories, nearly 700 apps. It is the
+  largest unified catalogue of unofficial apps for LG TVs that we could find (December 2026).
+- **It keeps itself current**: new apps and versions appear without installing a new Bazar TV.
+- **No root**, no accounts, no telemetry.
+- **Three ways to use it**: on the TV with the remote (it does everything), with the Android app (optional, alone or alongside Bazar TV on the TV),
+  or from an iPhone through a web page the TV serves.
+
 ## Features
 
-- **One catalogue** with over 500 apps, built from the webOS Homebrew repository plus about 200 author and
-  community repositories. Add your own.
+- **Your own repositories**: add any HTTPS repository in the webOS Homebrew format.
 - **Updates** with release notes, "Update all", version pinning and rollback to the previous version.
 - **Keeps itself up to date**: each time it opens it looks for a new release here and offers to install it.
 - **Checks for you**: free space, root requirement and webOS compatibility before downloading, and the SHA-256
   checksum before installing. If the repository publishes no checksum, it asks you first.
 - **Survives Developer Mode resets**: your app list is backed up and can be restored; optionally renews the session for you.
-- **Phone companion** (a web page served by the TV, no app to install): browse, install, manage your
+- **Phone companion** (a web page served by the TV, no app to install, iPhone included): browse, install, manage your
   repositories, and send any IPK by link, GitHub repository or file.
-- **Android app** (optional): it walks you through Developer Mode, finds the TV, installs Bazar TV on it, and then lets you
-  browse, install and update apps from the phone.
+- **Android app** (optional): it walks you through Developer Mode, finds the TV, installs Bazar TV on it (or, with **Phone only**,
+  installs nothing on the TV), and lets you browse, install and update apps from the phone. It can also renew the Developer Mode session.
 - Categories, search, hide apps, sort by size.
 - Three text sizes for reading from a distance.
 - English, Español, Italiano, Français.
@@ -41,6 +47,8 @@ the pointer: install, update and remove IPK apps directly on the TV.
 | ![Updates](docs/img/updates.png) | ![My apps](docs/img/my-apps.png) |
 | **Settings** | **Your TV** |
 | ![App settings](docs/img/settings-app.png) | ![TV settings](docs/img/settings-tv.png) |
+| **Settings → Phone** | |
+| ![Phone settings](docs/img/settings-phone.png) | |
 
 ### On your phone
 
@@ -67,18 +75,19 @@ who already has Bazar TV, under **New since your last visit**, the next time the
 
 ## Install
 
-Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/). You need a computer or an Android phone.
+Follow the [step-by-step guide](https://josekill09.github.io/bazar-tv-webos/install.html). You need a computer or an Android phone.
 
-**Easiest, with an Android phone (8.0 or newer):** install
+**Easiest, with an Android phone (8.0 or newer), used only for the first installation if you like:** install
 [`bazar-tv.apk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.apk) and follow its steps. It is not on Google
-Play, so Android will ask you to allow installing it. Phone and TV must be on the same network.
+Play, so Android will ask you to allow installing it. Phone and TV must be on the same network. Choose **Phone only** if you do not want
+anything installed on the TV.
 
 **From a computer:**
 
 1. Enable Developer Mode on the TV.
 2. Download [`bazar-tv.ipk`](https://github.com/JoseKill09/bazar-tv-webos/releases/latest/download/bazar-tv.ipk).
 3. Install it with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) (Android, Windows, macOS, Linux)
-   or [any of the other ways](https://josekill09.github.io/bazar-tv-webos/install.html): Homebrew Channel, one command in a terminal, LG's tools.
+   or [any of the other ways](https://josekill09.github.io/bazar-tv-webos/install.html): Homebrew Channel, one command in a terminal, LG's tools, or an AI assistant.
 
 Using Claude Code or another AI assistant that can run commands on your computer? [Ask it to install Bazar TV for you](docs/INSTALL.md#ask-an-ai-assistant).
 
@@ -99,7 +108,7 @@ From then on Bazar TV offers its own updates.
 
 ## Documentation
 
-- [Installation](docs/INSTALL.md)
+- [Installation](docs/INSTALL.md) and the [illustrated install guide](https://josekill09.github.io/bazar-tv-webos/install.html)
 - [Phone companion](docs/PHONE.md)
 - [FAQ and troubleshooting](docs/FAQ.md)
 - [List your app](docs/DEVELOPERS.md) and the [public list of indexed apps](https://github.com/JoseKill09/bazar-tv-webos/tree/index)

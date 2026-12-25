@@ -2,10 +2,14 @@
 
 [← README](../README.md) · [Installation](INSTALL.md) · [Phone companion](PHONE.md) · [FAQ](FAQ.md)
 
-The TV serves a small web page on your home network. There is nothing to install on the phone.
+The TV serves a small web page on your home network. There is nothing to install on the phone, and it works on iPhone and iPad too.
+(The Android app, if you use it, connects to the same thing and also installs Bazar TV on the TV; see [Installation](INSTALL.md).)
+
+![Settings → Phone on the TV](img/settings-phone.png)
 
 1. On the TV: **Settings → Phone**, turn on **Phone connection** and press **Show code**.
-2. On the phone (same Wi-Fi): scan the QR code, or open the address shown and type the PIN.
+2. On the phone (same Wi-Fi): scan the QR code, or open the address shown and type the 6-digit PIN. The code works once and expires in 5 minutes.
+3. Optional: in Safari on iPhone or iPad use **Share → Add to Home Screen**; on Android use the browser's **Add to Home screen** option.
 
 From the phone you can browse the catalogue, install and update apps, restore your backup and, in the **IPK** tab,
 install an app that is not in the catalogue:
