@@ -15,7 +15,8 @@ The ideas and the testing are by [JoseKill09](https://github.com/JoseKill09).**
 
 Bazar TV does not modify, repackage or re-upload the apps it installs. Each one is downloaded from the address given by its
 author's repository, or by a community repository, and installed as it is. Names, icons, descriptions and licenses belong to their
-authors. A mention here does not mean that they endorse Bazar TV.
+authors. Each app page names the source repository and, when its publisher provides it, the address of the project's code or website, so that people can get to know
+the project and support its author. Bazar TV makes no money from the apps. A mention here does not mean that they endorse Bazar TV.
 
 Do you develop for webOS? See [how to list your app](docs/DEVELOPERS.md).
 

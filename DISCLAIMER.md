@@ -19,6 +19,9 @@ webOS apps and the person who decides to install them:
   modify or re-upload those app packages.
 - To build the catalogue, the project's own index stores public information about some apps: name, icon, description, version, download
   address and checksum.
+- It does not profit from the apps: it does not sell them, show adverts or charge authors or users.
+- It gives visibility to the developers' work. Each app page names the repository the app comes from and, when its publisher provides it, the address of
+  the project's code or website. In the Android app, a button opens it directly.
 - Bazar TV does not provide, host or transmit films, series, music, television channels, playlists, accounts or subscriptions.
 
 ### 2. Third-party apps
@@ -86,6 +89,9 @@ apps para webOS y la persona que decide instalarlas:
   vuelve a subir esos paquetes.
 - Para formar el catálogo, el índice propio del proyecto guarda información pública de algunas apps: nombre, icono, descripción, versión, dirección
   de descarga y huella de comprobación.
+- No se lucra con las apps: no las vende, no muestra publicidad y no cobra ni a los autores ni a los usuarios.
+- Da visibilidad al trabajo de los desarrolladores. Cada ficha indica de qué repositorio viene la app y, cuando quien la publica lo facilita, la dirección
+  del código o la web del proyecto. En la app de Android, un botón la abre directamente.
 - Bazar TV no ofrece, aloja ni transmite películas, series, música, canales de televisión, listas de reproducción, cuentas ni suscripciones.
 
 ### 2. Apps de terceros

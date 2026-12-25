@@ -61,6 +61,9 @@ the pointer: install, update and remove IPK apps directly on the TV.
 Bazar TV does not modify the apps it installs. They are downloaded directly from their authors' repositories, or from
 community ones, and installed as they are.
 
+Bazar TV makes no money from them: no sales, no adverts, no fees. The aim is the opposite, to give developers more visibility. Each app page names the
+repository the app comes from and, when its publisher provides it, shows the address of the project's code or website; in the Android app, a button opens it directly.
+
 ## For developers: get your app seen
 
 Bazar TV also helps webOS projects get noticed, especially new ones. If you publish an IPK on GitHub, add the topic
