@@ -50,11 +50,13 @@ the pointer: install, update and remove IPK apps directly on the TV.
 | **Settings → Phone** | |
 | ![Phone settings](docs/img/settings-phone.png) | |
 
-### On your phone
+### On your phone: the Android app
 
-| Catalogue | App page | Repositories | Send an IPK |
+| Catalogue | App page | The author's project | Session and notices |
 | --- | --- | --- | --- |
-| ![Phone catalogue](docs/img/phone-catalogue.png) | ![Phone app page](docs/img/phone-app-page.png) | ![Phone repositories](docs/img/phone-repositories.png) | ![Phone IPK install](docs/img/phone-ipk.png) |
+| ![Catalogue](docs/img/android-catalogue.png) | ![App page](docs/img/android-app-page.png) | ![Button to the project on GitHub](docs/img/android-project.png) | ![Developer session](docs/img/android-session.png) |
+
+On iPhone, iPad or any browser there is a [web page served by the TV](docs/PHONE.md), with nothing to install.
 
 ## The apps come from their authors
 

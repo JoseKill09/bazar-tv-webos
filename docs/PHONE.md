@@ -11,6 +11,10 @@ The TV serves a small web page on your home network. There is nothing to install
 2. On the phone (same Wi-Fi): scan the QR code, or open the address shown and type the 6-digit PIN. The code works once and expires in 5 minutes.
 3. Optional: in Safari on iPhone or iPad use **Share → Add to Home Screen**; on Android use the browser's **Add to Home screen** option.
 
+| Catalogue | App page | Repositories | Send an IPK |
+| --- | --- | --- | --- |
+| ![Catalogue](img/phone-catalogue.png) | ![App page](img/phone-app-page.png) | ![Repositories](img/phone-repositories.png) | ![Send an IPK](img/phone-ipk.png) |
+
 From the phone you can browse the catalogue, install and update apps, restore your backup and, in the **IPK** tab,
 install an app that is not in the catalogue:
 
