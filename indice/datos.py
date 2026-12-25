@@ -6,7 +6,7 @@
 Solo lectura de GitHub. Transporte: GH_TOKEN si existe; si no y INDICE_GH=1, el programa `gh api graphql --input -`.
 Lo que traen los catálogos, GitHub y los servidores de descarga es texto ajeno: se valida todo y un fallo nunca tumba lo demás.
 """
-import ipaddress, json, os, re, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import ipaddress, json, os, random, re, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -26,7 +26,27 @@ GH_URL = re.compile(r"https://(?:www\.)?github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,3
 
 
 class Limite(I.Fallo):
-    """GitHub dice que se ha pasado el límite: no se insiste con el resto."""
+    """GitHub dice que se ha pasado el límite. «espera»: los segundos que pide, si los dice."""
+    espera = 0
+
+
+PACIENCIA = [480]  # segundos que se puede esperar en total, en toda la pasada, a que GitHub levante el límite
+
+
+def pausa(s):
+    time.sleep(s if os.environ.get("INDICE_LENTO", "1") == "1" else 0)
+
+
+def espera_de(cab):
+    """Lo que GitHub pide esperar (Retry-After, o la hora a la que se repone el cupo si está a cero)."""
+    try:
+        if cab.get("Retry-After"):
+            return max(1, int(cab["Retry-After"]))
+        if cab.get("X-RateLimit-Remaining") == "0":
+            return max(1, int(cab["X-RateLimit-Reset"]) - int(time.time()) + 2)
+    except (TypeError, ValueError):
+        pass
+    return 0
 
 
 def hoy():
@@ -251,7 +271,9 @@ def transporte(consulta):
             with urllib.request.urlopen(r, timeout=90) as x:
                 b = x.read(MAX_RESP + 1)
         except urllib.error.HTTPError as e:
-            raise (Limite if e.code in (403, 429) else I.Fallo)(f"GitHub HTTP {e.code}")
+            f = (Limite if e.code in (403, 429) else I.Fallo)(f"GitHub HTTP {e.code}")
+            f.espera = espera_de(e.headers)
+            raise f
         except (urllib.error.URLError, OSError) as e:
             raise I.Fallo("GitHub: " + type(e).__name__)
     elif os.environ.get("INDICE_GH") == "1":
@@ -273,17 +295,25 @@ def transporte(consulta):
 
 
 def ejecuta(consulta):
-    """Datos de una consulta. Un fallo pasajero se repite una vez; el límite de peticiones corta."""
-    for intento in (0, 1):
+    """Datos de una consulta. Un fallo pasajero se repite una vez; el límite de peticiones se espera mientras quede paciencia."""
+    fallos = limites = 0
+    while True:
         try:
             r = transporte(consulta)
             break
-        except Limite:
-            raise
-        except I.Fallo:
-            if intento:
+        except Limite as e:
+            s = e.espera or 60 * 2 ** limites  # sin indicación, GitHub pide al menos un minuto y doblar
+            limites += 1
+            if limites > 3 or s > PACIENCIA[0]:
                 raise
-            time.sleep(1 if os.environ.get("INDICE_LENTO", "1") == "1" else 0)
+            PACIENCIA[0] -= s
+            print(f"AVISO: GitHub pide ir más despacio; se espera {s} s")
+            pausa(s)
+        except I.Fallo:
+            fallos += 1
+            if fallos > 1:
+                raise
+            pausa(1)
     if not isinstance(r, dict):
         raise I.Fallo("respuesta inesperada")
     for e in r.get("errors") if isinstance(r.get("errors"), list) else []:
@@ -337,7 +367,7 @@ def suma_releases(d, rel):
 
 def lee_github(proyectos):
     """-> (info {proyecto canónico en minúsculas: datos}, canon {pedido en minúsculas: canónico}, fallidos {pedidos sin datos nuevos})"""
-    info, canon, fallidos, pend = {}, {}, set(), sorted({p.lower(): p for p in proyectos}.values(), key=str.lower)
+    info, canon, fallidos, pend = {}, {}, set(), list({p.lower(): p for p in proyectos}.values())  # en el orden en que se piden
     por_alias = {}
 
     def lote(nombres, cursores=None):
@@ -351,6 +381,8 @@ def lee_github(proyectos):
         if parar:
             fallidos |= {n.lower() for n in nombres}
             continue
+        if i:
+            pausa(1)  # GitHub corta las ráfagas aunque quede cupo
         try:
             res = lote(nombres)
         except Limite as e:
@@ -642,6 +674,10 @@ def generar(carpeta):
     if not apps:
         raise I.Fallo("no se ha podido leer ningún catálogo: no se toca lo publicado")
     proyectos = sorted({o["proy"] for a in apps.values() for o in a["orig"] if o["proy"]}, key=str.lower)[:MAX_PROY]
+    # Primero los que aún no tienen datos y el resto al azar: si GitHub corta, no se quedan sin leer siempre los mismos
+    vistos = {e["proy"].lower() for e in prev.get("apps", {}).values() if e.get("proy")}
+    random.shuffle(proyectos)
+    proyectos.sort(key=lambda p: p.lower() in vistos)
     info, canon, fallidos = lee_github(proyectos)
     entradas, mapa, frescas = monta(apps, info, canon, fallidos, prev.get("apps", {}))
     if fallo_cat:  # un catálogo no respondió: sus apps no desaparecen de golpe

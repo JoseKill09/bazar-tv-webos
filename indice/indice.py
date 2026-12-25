@@ -165,7 +165,26 @@ def mira(proyecto, patron="", previa=None):
 
 
 def comentario_seguro(t):
-    return re.sub(r"[`<>\[\]|@#\r\n]", " ", str(t))[:300]  # nada de lo que escribe el autor puede dar formato ni avisar a nadie
+    t = re.sub(r"[`<>\[\]|@#*_~\\\r\n]", " ", str(t)[:2000])  # nada de lo que escribe el autor puede dar formato ni avisar a nadie
+    return re.sub(r"(?i)\b(https?|ftp|mailto):/*|\bwww\.", " ", t)[:300]  # ni quedar como enlace que se pueda pulsar
+
+
+def patron_valido(v):
+    """El patrón que elige archivo se busca en nombres ajenos: corto, sin grupos y con pocos comodines, para que no pueda atascar el robot."""
+    return isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9._+*?^$|\\-]{0,80}", v) is not None and len(re.findall(r"[+*?]", v)) <= 3
+
+
+def peticion_valida(a, ok):
+    """Solo crear, comentar y cerrar o reabrir incidencias, y solo con los campos que usa este programa."""
+    d = a.get("datos")
+    if not isinstance(a.get("url"), str) or not ok.fullmatch(a["url"]) or not isinstance(d, dict) or not d:
+        return False
+    fin = a["url"].rsplit("/", 1)[1]
+    campos = {"title", "body", "labels"} if fin == "issues" else {"body"} if fin == "comments" else {"state"}
+    if a.get("metodo") != ("PATCH" if campos == {"state"} else "POST") or set(d) - campos:
+        return False
+    return all(isinstance(d.get(c, ""), str) and len(d.get(c, "")) <= 60000 for c in ("title", "body")) \
+        and d.get("labels", ["candidate"]) == ["candidate"] and d.get("state", "closed") in ("closed", "open")
 
 
 def probados_de(carpeta):
@@ -406,7 +425,7 @@ def decisiones_validas(d, rechazos):
         if not ID.fullmatch(str(v.get("id", ""))) or str(v["id"]).lower().startswith("tv.bazar.app"):
             raise Fallo(f"decisión no válida: {k}")
         if set(v) - {"id", "num", "cat", "archivo", "root"} or (v.get("cat") and v["cat"] not in CATEGORIAS) \
-                or not isinstance(v.get("archivo", ""), str) or not isinstance(v.get("root", True), bool):
+                or not patron_valido(v.get("archivo", "")) or not isinstance(v.get("root", True), bool):
             raise Fallo(f"decisión no válida: {k}")
     return d
 
@@ -457,8 +476,8 @@ def cola(res):
     pedidas = [json.loads(l) for l in (f.read_text().splitlines() if f.exists() else [])[:100]]
     ok = re.compile(rf"/repos/{re.escape(aqui)}/issues(/\d+(/comments)?)?")
     for a in pedidas:
-        if not ok.fullmatch(a.get("url", "")) or a.get("metodo") not in ("POST", "PATCH") or not isinstance(a.get("datos"), dict):
-            raise Fallo(f"petición no permitida: {str(a.get('url'))[:80]}")
+        if not isinstance(a, dict) or not peticion_valida(a, ok):
+            raise Fallo(f"petición no permitida: {str(a)[:80]}")
     for a in pedidas:
         try:
             pide(a["url"], a["datos"], a["metodo"])
