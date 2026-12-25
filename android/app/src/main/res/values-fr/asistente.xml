@@ -107,6 +107,8 @@
     <string name="as_fallo_clave_boton">Vérifier la clé</string>
     <string name="as_fallo_internet_titulo">Votre téléphone n’a pas internet</string>
     <string name="as_fallo_internet_texto">Vérifiez la connexion. Vous n’avez rien à refaire sur la TV.</string>
+    <string name="as_fallo_servidor_titulo">Impossible de télécharger Bazar TV</string>
+    <string name="as_fallo_servidor_texto">Internet fonctionne, mais le serveur de téléchargement ne répond pas correctement. Réessayez dans quelques minutes. Vous n’avez rien à refaire sur la TV.</string>
     <string name="as_fallo_huella_titulo">Le téléchargement n’est pas sûr à installer</string>
     <string name="as_fallo_huella_texto">Il est arrivé incomplet ou modifié, je ne l’ai donc pas installé. Téléchargez-le de nouveau.</string>
     <string name="as_fallo_huella_boton">Télécharger de nouveau</string>

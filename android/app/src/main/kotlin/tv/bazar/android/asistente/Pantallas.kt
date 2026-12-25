@@ -274,6 +274,7 @@ fun PantallaFallo(m: Modelo, fallo: Fallo, detalle: String) {
         Fallo.SIN_RESPUESTA -> Triple(R.string.as_fallo_sin_respuesta_titulo, R.string.as_fallo_sin_respuesta_texto, R.string.as_fallo_sin_respuesta_boton)
         Fallo.CLAVE_INCORRECTA -> Triple(R.string.as_fallo_clave_titulo, R.string.as_fallo_clave_texto, R.string.as_fallo_clave_boton)
         Fallo.SIN_INTERNET -> Triple(R.string.as_fallo_internet_titulo, R.string.as_fallo_internet_texto, R.string.as_reintentar)
+        Fallo.SERVIDOR -> Triple(R.string.as_fallo_servidor_titulo, R.string.as_fallo_servidor_texto, R.string.as_reintentar)
         Fallo.HUELLA -> Triple(R.string.as_fallo_huella_titulo, R.string.as_fallo_huella_texto, R.string.as_fallo_huella_boton)
         Fallo.ENVIO -> Triple(R.string.as_fallo_envio_titulo, R.string.as_fallo_envio_texto, R.string.as_fallo_envio_boton)
         Fallo.RECHAZADA -> Triple(R.string.as_fallo_rechazada_titulo, R.string.as_fallo_rechazada_texto, R.string.as_fallo_rechazada_boton)

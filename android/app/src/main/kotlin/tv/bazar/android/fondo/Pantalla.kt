@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.selection.toggleable
 import kotlinx.coroutines.CancellationException
@@ -75,15 +74,16 @@ fun AvisosYSesion(margen: PaddingValues, control: ControlFondo, modifier: Modifi
     var sinPermiso by remember { mutableStateOf(false) }
     var renovando by remember { mutableStateOf(false) }; var leyendo by remember { mutableStateOf(false) }
     var pedirClave by remember { mutableStateOf(false) }; var falloLeer by remember { mutableStateOf<MotivoAcceso?>(null) }
+    var sinKeyServer by remember { mutableStateOf(false) } // con la clave escrita y sin respuesta, lo normal es Key Server apagado
     var revisa by remember { mutableIntStateOf(0) }       // vuelve a mirar el permiso tras pedirlo
     val ahora = reloj.ahora()
 
     fun lee(clave: String?) {
         ambito.launch {
-            leyendo = true; falloLeer = null
-            try { control.leeCodigo(clave); pedirClave = false }
+            leyendo = true; falloLeer = null; sinKeyServer = false
+            try { control.leeCodigo(clave); pedirClave = false; if (control.estado.value.sesion) control.renuevaAhora() } // la primera renovación, ya: así se ve cuánto queda
             catch (e: CancellationException) { throw e }
-            catch (e: FalloAcceso) { if (e.motivo == MotivoAcceso.SIN_CLAVE || e.motivo == MotivoAcceso.CLAVE_INCORRECTA) { pedirClave = true; if (clave != null) falloLeer = e.motivo } else { pedirClave = false; falloLeer = e.motivo } }
+            catch (e: FalloAcceso) { if (e.motivo == MotivoAcceso.SIN_CLAVE || e.motivo == MotivoAcceso.CLAVE_INCORRECTA) { pedirClave = true; if (clave != null) falloLeer = e.motivo } else { sinKeyServer = clave != null && e.motivo == MotivoAcceso.SIN_RESPUESTA; if (!sinKeyServer) pedirClave = false; falloLeer = e.motivo } }
             catch (e: Exception) { falloLeer = MotivoAcceso.SIN_RESPUESTA }
             leyendo = false
         }
@@ -104,14 +104,15 @@ fun AvisosYSesion(margen: PaddingValues, control: ControlFondo, modifier: Modifi
                 Text(when { q == null -> stringResource(R.string.fon_quedan_nada); q < 24 -> stringResource(R.string.fon_quedan_hoy); else -> pluralStringResource(R.plurals.fon_quedan, q / 24, q / 24) },
                     style = MaterialTheme.typography.titleLarge, color = if (q != null && q < HORAS_AVISO) LocalPaleta.current.peligro else LocalPaleta.current.acento)
                 Tiempos(est, Funcion.SESION, ahora)
-                val res = falloLeer?.let { when (it) { MotivoAcceso.SIN_RESPUESTA -> R.string.fon_acc_sin_respuesta; MotivoAcceso.SIN_CODIGO -> R.string.fon_acc_sin_codigo; MotivoAcceso.CLAVE_INCORRECTA -> R.string.fon_acc_clave_incorrecta; MotivoAcceso.SIN_CLAVE -> null } }
+                val res = falloLeer?.let { when (it) { MotivoAcceso.SIN_RESPUESTA -> if (sinKeyServer) R.string.fon_acc_sin_keyserver else R.string.fon_acc_sin_respuesta; MotivoAcceso.SIN_CODIGO -> R.string.fon_acc_sin_codigo; MotivoAcceso.CLAVE_INCORRECTA -> R.string.fon_acc_clave_incorrecta; MotivoAcceso.SIN_CLAVE -> null } }
                     ?: when { !est.hayCodigo || est.resultado == Resultado.SIN_CODIGO -> R.string.fon_res_sin_codigo; est.resultado == Resultado.RECHAZADA -> R.string.fon_res_rechazada; est.resultado == Resultado.TEMPORAL -> R.string.fon_res_temporal; est.resultado == Resultado.BIEN -> R.string.fon_res_bien; else -> null }
-                if (res != null) Text(stringResource(res), style = MaterialTheme.typography.bodyMedium, color = if (est.resultado == Resultado.BIEN && falloLeer == null) LocalPaleta.current.suave else LocalPaleta.current.peligro, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                if (res != null) Text(stringResource(res), style = MaterialTheme.typography.bodyMedium, color = if (falloLeer == null && (res == R.string.fon_res_bien || res == R.string.fon_res_sin_codigo)) LocalPaleta.current.suave else LocalPaleta.current.peligro, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                 val rechazada = est.resultado == Resultado.RECHAZADA
                 if (est.hayCodigo && !rechazada) Boton(stringResource(if (renovando) R.string.fon_renovando else R.string.fon_renovar), Modifier.fillMaxWidth(), Tono.SUAVE, activo = !renovando) {
                     ambito.launch { renovando = true; try { control.renuevaAhora() } finally { renovando = false } }
                 }
-                Boton(stringResource(if (leyendo) R.string.fon_leyendo else R.string.fon_leer), Modifier.fillMaxWidth(), if (!est.hayCodigo || rechazada) Tono.SUAVE else Tono.NEUTRO, activo = !leyendo) { lee(null) }
+                if (pedirClave) PedirClave(falloLeer == MotivoAcceso.CLAVE_INCORRECTA, leyendo, { pedirClave = false; falloLeer = null }) { lee(it) }
+                else Boton(stringResource(if (leyendo) R.string.fon_leyendo else R.string.fon_leer), Modifier.fillMaxWidth(), if (!est.hayCodigo || rechazada) Tono.SUAVE else Tono.NEUTRO, activo = !leyendo) { lee(null) }
             }
         }
         Bloque(R.string.fon_nov_t, R.string.fon_nov_d, est.novedades, { alterna(Funcion.NOVEDADES, it) }) { if (est.novedades) Tiempos(est, Funcion.NOVEDADES, ahora) }
@@ -120,7 +121,6 @@ fun AvisosYSesion(margen: PaddingValues, control: ControlFondo, modifier: Modifi
         if (sinPermiso || (revisa >= 0 && (est.sesion || est.novedades || est.borradas) && !permiso(ctx))) Nota(R.string.fon_perm_t, R.string.fon_perm, R.string.fon_perm_ajustes) {
             abre(ctx, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName)))
         }
-        if (pedirClave) PedirClave(falloLeer == MotivoAcceso.CLAVE_INCORRECTA, leyendo, { pedirClave = false; falloLeer = null }) { lee(it) }
         Nota(R.string.fon_limites_t, R.string.fon_limites, null, R.string.fon_uno) {}
         // Solo lleva a la lista del sistema: no se pide la exención ni se muestra ningún diálogo de permiso
         Nota(R.string.fon_bat_t, R.string.fon_bat, R.string.fon_bat_ajustes) { abre(ctx, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS), Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName))) }
@@ -162,16 +162,16 @@ private fun Nota(titulo: Int, texto: Int, boton: Int?, extra: Int? = null, al: (
     }
 }
 
-/** Va dentro de la pantalla (no en un diálogo) para que no tape lo que explica. La passphrase no se guarda. */
+/** Va en el sitio del botón que la abre: más abajo quedaría fuera de la pantalla. La passphrase no se guarda. */
 @Composable
-private fun PedirClave(mal: Boolean, ocupado: Boolean, cancela: () -> Unit, sigue: (String) -> Unit) = Tarjeta(Modifier.fillMaxWidth()) {
+private fun PedirClave(mal: Boolean, ocupado: Boolean, cancela: () -> Unit, sigue: (String) -> Unit) {
     var clave by remember { mutableStateOf("") }
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.fon_clave_t), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.fon_clave_d), style = MaterialTheme.typography.bodySmall, color = LocalPaleta.current.suave)
-        OutlinedTextField(clave, { clave = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.fon_clave_campo)) }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
+        OutlinedTextField(clave, { clave = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.fon_clave_campo)) }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false), isError = mal, supportingText = if (mal) ({ Text(stringResource(R.string.fon_acc_clave_incorrecta)) }) else null)
-        Boton(stringResource(R.string.fon_seguir), Modifier.fillMaxWidth(), Tono.SUAVE, activo = clave.isNotEmpty() && !ocupado, chico = true) { val c = clave; clave = ""; sigue(c) }
+        Boton(stringResource(if (ocupado) R.string.fon_leyendo else R.string.fon_seguir), Modifier.fillMaxWidth(), Tono.SUAVE, activo = clave.isNotEmpty() && !ocupado, chico = true) { sigue(clave) }
         Boton(stringResource(R.string.fon_cancelar), Modifier.fillMaxWidth(), Tono.TEXTO, chico = true, al = cancela)
     }
 }

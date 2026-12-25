@@ -107,6 +107,8 @@
     <string name="as_fallo_clave_boton">Controlla la chiave</string>
     <string name="as_fallo_internet_titulo">Il tuo telefono non ha internet</string>
     <string name="as_fallo_internet_texto">Controlla la connessione. Non devi ripetere nulla sulla TV.</string>
+    <string name="as_fallo_servidor_titulo">Non è stato possibile scaricare Bazar TV</string>
+    <string name="as_fallo_servidor_texto">Internet funziona, ma il server dei download non risponde bene. Riprova tra qualche minuto. Non devi ripetere nulla sulla TV.</string>
     <string name="as_fallo_huella_titulo">Il download non è sicuro da installare</string>
     <string name="as_fallo_huella_texto">È arrivato incompleto o modificato, quindi non l’ho installato. Scaricalo di nuovo.</string>
     <string name="as_fallo_huella_boton">Scarica di nuovo</string>

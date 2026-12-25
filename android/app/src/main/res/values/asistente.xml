@@ -107,6 +107,8 @@
     <string name="as_fallo_clave_boton">Check the key</string>
     <string name="as_fallo_internet_titulo">Your phone has no internet</string>
     <string name="as_fallo_internet_texto">Check the connection. You don’t have to repeat anything on the TV.</string>
+    <string name="as_fallo_servidor_titulo">Bazar TV couldn’t be downloaded</string>
+    <string name="as_fallo_servidor_texto">Your internet works, but the download server isn’t answering properly. Try again in a few minutes. You don’t have to repeat anything on the TV.</string>
     <string name="as_fallo_huella_titulo">The download isn’t safe to install</string>
     <string name="as_fallo_huella_texto">It arrived incomplete or changed, so I haven’t installed it. Download it again.</string>
     <string name="as_fallo_huella_boton">Download again</string>

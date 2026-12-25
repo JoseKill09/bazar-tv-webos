@@ -463,6 +463,7 @@ Tienes la {x} y ya está la {y}. Al actualizarse, la tienda se cierra: vuelve a 
 Hay una versión nueva de Bazar TV|A new version of Bazar TV is available|È disponibile una nuova versione di Bazar TV|Une nouvelle version de Bazar TV est disponible
 Más tarde|Later|Più tardi|Plus tard
 Descargada {x} veces|Downloaded {x} times|Scaricata {x} volte|Téléchargée {x} fois
+Descargada 1 vez|Downloaded once|Scaricata 1 volta|Téléchargée 1 fois
 Tamaño del texto|Text size|Dimensione del testo|Taille du texte
 Normal|Normal|Normale|Normale
 Grande|Large|Grande|Grand
@@ -526,7 +527,14 @@ Sin mantenimiento|Unmaintained|Senza manutenzione|Non maintenue
 Archivada por su autor. Puede que no funcione.|Archived by its author. It may not work.|Archiviata dall'autore. Potrebbe non funzionare.|Archivée par son auteur. Elle peut ne pas fonctionner.
 Instalar de todos modos|Install anyway|Installa comunque|Installer quand même
 Se instala desde |Installs from |Si installa da |S'installe depuis 
-Este repositorio está en: |This repository is at: |Questo repository è su: |Ce dépôt est sur : 
+Este repositorio está en: |This repository is at: |Questo repository è su: |Ce dépôt est sur :
+iPhone, iPad y Android|iPhone, iPad and Android|iPhone, iPad e Android|iPhone, iPad et Android
+Sin instalar nada: iPhone, iPad y cualquier navegador|Nothing to install: iPhone, iPad and any browser|Senza installare nulla: iPhone, iPad e qualsiasi browser|Sans rien installer : iPhone, iPad et tout navigateur
+En Android, además, hay una app.|On Android there is also an app.|Su Android c'è anche un'app.|Sur Android, il y a aussi une appli.
+Para tenerla como una app: toca Compartir y luego «Añadir a pantalla de inicio». Al abrirla desde el icono tendrás que conectar otra vez con un PIN nuevo.|To keep it like an app: tap Share, then “Add to Home Screen”. When you open it from the icon you will need to connect again with a new PIN.|Per averla come app: tocca Condividi e poi «Aggiungi a schermata Home». Aprendola dall'icona dovrai collegarti di nuovo con un PIN nuovo.|Pour l'avoir comme une appli : touchez Partager puis « Sur l'écran d'accueil ». En l'ouvrant depuis l'icône, il faudra vous reconnecter avec un nouveau PIN.
+Entendido|Got it|Ok|Compris
+Desde el icono de inicio no se puede escanear el QR: usa el PIN.|You can't scan the QR code from the home-screen icon: use the PIN.|Dall'icona Home non si può inquadrare il QR: usa il PIN.|Depuis l'icône d'accueil, impossible de scanner le QR : utilisez le PIN.
+Espacio de la tele|TV storage|Spazio della TV|Espace de la télé
 `.split('\n')) {
   const f = l.split('|'); if (f.length === 4) TEXTOS.set(f[0], f[{ en: 1, it: 2, fr: 3 }[IDIOMA]]);
 }

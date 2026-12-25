@@ -232,7 +232,7 @@ class Modelo(private val instalador: Instalador, private val memoria: SharedPref
     /** Del error al paso que lo arregla, sin empezar de cero. */
     fun arregla(fallo: Fallo) = when (fallo) {
         Fallo.CLAVE_INCORRECTA -> ve(Paso.CLAVE)
-        Fallo.SIN_INTERNET, Fallo.HUELLA -> instala()
+        Fallo.SIN_INTERNET, Fallo.SERVIDOR, Fallo.HUELLA -> instala()
         Fallo.SIN_RESPUESTA, Fallo.ENVIO, Fallo.RECHAZADA -> ve(Paso.KEY_SERVER)
     }
 

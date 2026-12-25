@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -125,7 +126,16 @@ internal fun TarjetaNueva(app: App, vuela: Boolean, al: () -> Unit, modifier: Mo
     val titulo = remember(app.titulo) { limpia(app.titulo, 80) }; val p = LocalPaleta.current
     Column(modifier.width(168.dp).clip(RoundedCornerShape(20.dp)).background(p.bloque).clickable(role = Role.Button, onClick = al).padding(14.dp), Arrangement.spacedBy(6.dp)) {
         androidx.compose.runtime.CompositionLocalProvider(tv.bazar.android.tienda.LocalVuela provides vuela) { Icono(app.id, titulo, app.icono, Modifier.size(56.dp)) }
-        Text(titulo, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (app.resumen.isNotBlank()) Text(remember(app.resumen) { limpia(app.resumen, 120) }, Modifier.testTag("recortable"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        // Todas miden lo mismo: se reserva el sitio de dos líneas de nombre y dos de resumen, se usen o no
+        Box {
+            Column(Modifier.alpha(0f).clearAndSetSemantics {}, Arrangement.spacedBy(6.dp)) {
+                Text("", style = MaterialTheme.typography.titleMedium, minLines = 2, maxLines = 2)
+                Text("", style = MaterialTheme.typography.bodySmall, minLines = 2, maxLines = 2)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(titulo, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (app.resumen.isNotBlank()) Text(remember(app.resumen) { limpia(app.resumen, 120) }, Modifier.testTag("recortable"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
     }
 }

@@ -16,7 +16,7 @@ interface Instalador {
 }
 
 enum class Fase { CLAVE, DESCARGAR, ENVIAR, INSTALAR }
-enum class Fallo { SIN_RESPUESTA, CLAVE_INCORRECTA, SIN_INTERNET, HUELLA, ENVIO, RECHAZADA }
+enum class Fallo { SIN_RESPUESTA, CLAVE_INCORRECTA, SIN_INTERNET, SERVIDOR, HUELLA, ENVIO, RECHAZADA }
 
 sealed interface Avance {
     /** [parte] va de 0 a 1, o null si no se sabe. */

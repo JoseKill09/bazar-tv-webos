@@ -29,10 +29,10 @@ internal class Incluida(val indice: String, val abre: () -> InputStream) {
 private const val TOPE_IPK = 100L * 1024 * 1024
 
 internal fun leeIndice(json: String): Version {
-    val m = try { JSONObject(json).getJSONArray("packages").getJSONObject(0).getJSONObject("manifest") } catch (e: JSONException) { throw Fallido(Fallo.SIN_INTERNET, "Índice ilegible") }
+    val m = try { JSONObject(json).getJSONArray("packages").getJSONObject(0).getJSONObject("manifest") } catch (e: JSONException) { throw Fallido(Fallo.SERVIDOR, "Índice ilegible") }
     val sha = m.optJSONObject("ipkHash")?.optString("sha256").orEmpty().lowercase()
     if (!Regex("[0-9a-f]{64}").matches(sha)) throw Fallido(Fallo.HUELLA, "El índice no trae huella")
-    val url = m.optString("ipkUrl"); if (url.isEmpty()) throw Fallido(Fallo.SIN_INTERNET, "El índice no trae la dirección del IPK")
+    val url = m.optString("ipkUrl"); if (url.isEmpty()) throw Fallido(Fallo.SERVIDOR, "El índice no trae la dirección del IPK")
     return Version(url, m.optLong("ipkSize", 0), sha, m.optString("version"), m.optString("firma"))
 }
 
@@ -64,15 +64,15 @@ internal class Descarga(private val soloHttps: Boolean, private val abiertas: Ab
     private fun abre(direccion: String): HttpURLConnection {
         var u = URL(direccion)
         repeat(6) {
-            if (soloHttps && u.protocol != "https") throw Fallido(Fallo.SIN_INTERNET, "Dirección sin HTTPS")
+            if (soloHttps && u.protocol != "https") throw Fallido(Fallo.SERVIDOR, "Dirección sin HTTPS")
             val c = (u.openConnection() as HttpURLConnection).apply { connectTimeout = 10_000; readTimeout = 20_000; instanceFollowRedirects = false; useCaches = false }
             abiertas.anota { c.disconnect() }
             val codigo = c.responseCode
             if (codigo == 200) return c
             val a = c.getHeaderField("Location"); c.disconnect()
-            if (codigo !in intArrayOf(301, 302, 303, 307, 308) || a == null) throw IOException("HTTP $codigo")
+            if (codigo !in intArrayOf(301, 302, 303, 307, 308) || a == null) throw Fallido(Fallo.SERVIDOR, "HTTP $codigo")
             u = URL(u, a)
         }
-        throw IOException("Demasiadas redirecciones")
+        throw Fallido(Fallo.SERVIDOR, "Demasiadas redirecciones")
     }
 }

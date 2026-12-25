@@ -476,7 +476,7 @@ function ajApp() {
     panel('puntero', Puntero.orilla, tr('Mando con puntero'), () => [conInterruptor('orilla', tr('Desplazar en los bordes'), tr('Con el puntero en un borde, la pantalla avanza sola'), Puntero.orilla, () => { Puntero.pon(!Puntero.orilla); pinta(); })])
   ], [
     panel('idioma', ELEGIDO, tr('Idioma'), () => [h('div', { c: 'eleccion idiomas', 'data-zona': true }, ...[['', tr('Automático')], ...IDIOMAS].map(([k, n]) => chip(n, null, 'id:' + k, () => ponIdioma(k), ELEGIDO === k)))]),
-    panel('tienda', [e.version, S.descargas].join(), 'Bazar TV', () => { pideDescargas(); return [h('p', {}, tr('Versión') + ' ' + e.version), typeof S.descargas === 'number' ? h('p', { c: 'suave' }, tr('Descargada {x} veces').replace('{x}', num(S.descargas))) : null]; }),
+    panel('tienda', [e.version, S.descargas].join(), 'Bazar TV', () => { pideDescargas(); return [h('p', {}, tr('Versión') + ' ' + e.version), typeof S.descargas === 'number' ? h('p', { c: 'suave' }, tr(S.descargas === 1 ? 'Descargada 1 vez' : 'Descargada {x} veces').replace('{x}', num(S.descargas))) : null]; }),
     { k: 'catalogo', f: 'c', crear: () => h('div', { c: 'panel', 'data-bloque': true }, h('h3', {}, tr('Catálogo')), h('div', { c: 'en-linea' }, h('p'), boton(tr('Actualizar'), 'refrescar', refresca, { i: 'girar', etiqueta: tr('Actualizar catálogo') }))), tras: (x) => { const p = $('p', x), t = e.cargando ? tr('Leyendo los repositorios…') : cuantas(aLaVista().length, tr('app'), tr('apps')) + tr(', actualizado ') + hace(e.ultima); if (p.textContent !== t) p.textContent = t; $('.ico', x).classList.toggle('gira', !!e.cargando); } }
   ]);
 }
@@ -528,8 +528,9 @@ function ajMovil() {
   if (!m) return [{ k: 'espera', f: '', crear: () => h('p', { c: 'cargando' }, h('i', { c: 'girando' }), tr('Consultando…')) }];
   const e = m.emparejando;
   return dosColumnas([
-    panel('activar', JSON.stringify([m.activo, m.url, m.error]), tr('Usar el teléfono'), () => [conInterruptor('movil', tr('Conexión con el móvil'), tr('Solo dentro de tu red de casa'), m.activo, () => ordenMovil('movil', { activo: !m.activo })),
+    panel('activar', JSON.stringify([m.activo, m.url, m.error]), tr('iPhone, iPad y Android'), () => [conInterruptor('movil', tr('Conexión con el móvil'), tr('Sin instalar nada: iPhone, iPad y cualquier navegador'), m.activo, () => ordenMovil('movil', { activo: !m.activo })),
       m.error ? h('p', { c: 'fallo' }, ico('aviso'), h('span', {}, tr(m.error))) : m.activo && m.url ? h('p', { c: 'suave nota' }, tr('Dirección: '), h('b', {}, m.url.replace(/^http:\/\/|\/$/g, ''))) : null,
+      h('p', { c: 'suave nota' }, tr('En Android, además, hay una app.')), // la web sirve a iPhone/iPad; en Android hay app propia además
       h('p', { c: 'suave nota' }, tr('Es una conexión sin cifrar dentro de casa. Tras apagar la tele, abre Bazar TV una vez para que el móvil vuelva a encontrarla.'))]),
     panel('telefonos', JSON.stringify(m.telefonos), tr('Teléfonos conectados'), () => (m.telefonos.length ? m.telefonos.map((p) => h('div', { c: 'en-linea linea-app' }, h('p', {}, h('b', {}, p.nombre), h('em', { c: 'suave' }, tr('Usado ') + hace(p.visto))), boton(tr('Quitar'), 'tel:' + p.id, () => ordenMovil('movil/quitar', { id: p.id }), { i: 'papelera', c: 'rojo' }))) : [h('p', { c: 'suave' }, tr('Ninguno todavía'))]))
   ], !m.activo ? [] : [

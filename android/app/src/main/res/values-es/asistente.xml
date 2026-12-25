@@ -107,6 +107,8 @@
     <string name="as_fallo_clave_boton">Revisar la clave</string>
     <string name="as_fallo_internet_titulo">El móvil no tiene internet</string>
     <string name="as_fallo_internet_texto">Revisa la conexión. En la tele no tienes que repetir nada.</string>
+    <string name="as_fallo_servidor_titulo">No se ha podido descargar Bazar TV</string>
+    <string name="as_fallo_servidor_texto">Tienes internet, pero el servidor de descargas no responde bien. Prueba dentro de unos minutos. En la tele no tienes que repetir nada.</string>
     <string name="as_fallo_huella_titulo">La descarga no es de fiar</string>
     <string name="as_fallo_huella_texto">Ha llegado incompleta o cambiada y no la he instalado. Vuelve a descargarla.</string>
     <string name="as_fallo_huella_boton">Descargar otra vez</string>

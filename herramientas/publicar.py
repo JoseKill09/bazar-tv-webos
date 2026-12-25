@@ -56,25 +56,31 @@ def preparar(args):
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
     shutil.copy(ipk, destino / ARCHIVO)  # nombre fijo: así sirve el enlace releases/latest/download/…
-    etiqueta = "v" + v.removesuffix(".0")  # 1.0.0 se publica como v1.0
-    base = f"https://github.com/{CUENTA}/releases/download/{etiqueta}/"
-    web = f"https://github.com/{CUENTA}"
-    docs = f"https://raw.githubusercontent.com/{CUENTA}/main/docs/"
-    manifiesto = {
-        "id": "tv.bazar.app", "version": v, "type": "web", "title": "Bazar TV", "appDescription": RESUMEN,
-        "iconUri": docs + "img/icon.png", "sourceUrl": web, "rootRequired": False,
-        "ipkUrl": base + ARCHIVO, "ipkHash": {"sha256": sha}, "ipkSize": len(datos), "firma": firma,
-    }
-    repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1}, "packages": [{
-        "id": "tv.bazar.app", "title": "Bazar TV", "iconUri": docs + "img/icon.png", "shortDescription": RESUMEN,
-        "manifestUrl": docs + "tv.bazar.app.manifest.json", "manifest": manifiesto,
-    }]}
-    (RAIZ / "docs").mkdir(exist_ok=True)
-    for nombre, contenido in (("tv.bazar.app.manifest.json", manifiesto), ("r.json", repo)):
-        (RAIZ / "docs" / nombre).write_text(json.dumps(contenido, indent=2) + "\n")
+    etiqueta = escribir_docs_tele(RAIZ / "docs", v, sha, len(datos), firma)
     print(f"Release {etiqueta} preparada en {destino}")
     for f in sorted(destino.iterdir()):
         print(f"  {f.name}  ({f.stat().st_size} bytes)")
+
+
+def escribir_docs_tele(docs, v, sha, tam, firma):
+    """r.json y manifiesto que anuncian el IPK. Devuelve la etiqueta de la release."""
+    etiqueta = "v" + v.removesuffix(".0")  # 1.0.0 se publica como v1.0
+    base = f"https://github.com/{CUENTA}/releases/download/{etiqueta}/"
+    web = f"https://github.com/{CUENTA}"
+    crudo = f"https://raw.githubusercontent.com/{CUENTA}/main/docs/"
+    manifiesto = {
+        "id": "tv.bazar.app", "version": v, "type": "web", "title": "Bazar TV", "appDescription": RESUMEN,
+        "iconUri": crudo + "img/icon.png", "sourceUrl": web, "rootRequired": False,
+        "ipkUrl": base + ARCHIVO, "ipkHash": {"sha256": sha}, "ipkSize": tam, "firma": firma,
+    }
+    repo = {"paging": {"page": 1, "count": 1, "maxPage": 1, "itemsTotal": 1}, "packages": [{
+        "id": "tv.bazar.app", "title": "Bazar TV", "iconUri": crudo + "img/icon.png", "shortDescription": RESUMEN,
+        "manifestUrl": crudo + "tv.bazar.app.manifest.json", "manifest": manifiesto,
+    }]}
+    docs.mkdir(parents=True, exist_ok=True)
+    for nombre, contenido in (("tv.bazar.app.manifest.json", manifiesto), ("r.json", repo)):
+        (docs / nombre).write_text(json.dumps(contenido, indent=2) + "\n")
+    return etiqueta
 
 
 def preparar_android(args):

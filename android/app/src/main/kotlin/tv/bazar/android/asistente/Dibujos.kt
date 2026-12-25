@@ -352,7 +352,7 @@ private fun DibujoViaje(descripcion: String, fase: Fase?, parte: Float?, complet
             d.drawPath(p, c.copy(alpha = if (hecho && !activo) .6f else 1f), style = Stroke(4f, cap = StrokeCap.Round, pathEffect = if (hecho && !activo) null else PathEffect.dashPathEffect(floatArrayOf(.5f, 8f), if (activo) -t * 17 else 0f)))
         }
         val i = if (completa) 9 else fase?.ordinal ?: 0
-        nube(57f, 32f, if (fallo == Fallo.SIN_INTERNET) Tenue else if (fallo == null && i == Fase.DESCARGAR.ordinal) PaletaOled.acento else PaletaOled.suave)
+        nube(57f, 32f, if (fallo == Fallo.SIN_INTERNET || fallo == Fallo.SERVIDOR) Tenue else if (fallo == null && i == Fase.DESCARGAR.ordinal) PaletaOled.acento else PaletaOled.suave)
         tramo(bajada, fallo == null && i == 1, i > 1)
         tramo(salto, fallo == null && (i == 0 || i == 2), i > 2)
         movil(24f, 84f, 66f, 112f) { w, h -> if (fallo == null && i >= 1 || fallo == Fallo.HUELLA || fallo == Fallo.ENVIO) bolsa(w / 2 - 19, h / 2 - 17, 38f) else ondas(w / 2, h / 2 + 11, 19f, PaletaOled.suave) }
@@ -374,7 +374,7 @@ private fun DibujoViaje(descripcion: String, fase: Fase?, parte: Float?, complet
         }
         when (fallo) {
             null -> Unit
-            Fallo.SIN_INTERNET -> aspa(57f, 66f, 12f)
+            Fallo.SIN_INTERNET, Fallo.SERVIDOR -> aspa(57f, 66f, 12f)
             Fallo.HUELLA -> aspa(82f, 112f, 13f)
             Fallo.ENVIO -> aspa(111f, 125f, 13f)
             Fallo.SIN_RESPUESTA -> aspa(222f, 118f, 20f)

@@ -46,6 +46,8 @@ function sinHtml(h) {
     .replace(/<[a-z!\/][^<>]*>/gi, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, '&')
     .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n'), 6000);
 }
+// Los resúmenes salen en una línea: sin las etiquetas ni los saltos que algunos autores ponen
+const unaLinea = (v) => (typeof v === 'string' ? texto(sinHtml(v).replace(/[ \n\t]+/g, ' '), 240) : '');
 const CATS = { __proto__: null, game: 'juegos', multimedia: 'multimedia', homemedia: 'servidor', streaming: 'streaming', entertainment: 'streaming', utility: 'herramientas', internet: 'herramientas', system: 'sistema', launcher: 'lanzadores', amblight: 'personalizacion', screensaver: 'personalizacion' };
 
 async function limita(lista, n, fn) {
@@ -63,7 +65,7 @@ function limpia(p, m, repo, base, pagina) {
   const sha = m.ipkHash && typeof m.ipkHash.sha256 === 'string' && /^[0-9a-f]{64}$/i.test(m.ipkHash.sha256) ? m.ipkHash.sha256.toLowerCase() : '';
   const req = p.requirements || {};
   return {
-    id: m.id, titulo: texto(p.title || m.title, 80) || m.id, resumen: texto(p.shortDescription || m.appDescription, 240),
+    id: m.id, titulo: texto(p.title || m.title, 80) || m.id, resumen: unaLinea(p.shortDescription || m.appDescription),
     icono: enlace(p.iconUri, pagina) || enlace(m.iconUri, base), cat: CATS[p.category] || 'otras',
     capturas: (Array.isArray(p.screenshots) ? p.screenshots : []).map((s) => enlace(typeof s === 'string' ? s : s && (s.url || s.uri || s.src), pagina)).filter((s) => s && (local || !s.startsWith('data:'))).slice(0, 8),
     descargas: numero(p.stats && p.stats.downloads),

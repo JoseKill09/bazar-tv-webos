@@ -67,6 +67,9 @@ internal object Catalogo {
     private val SALTO = Regex("<(?:" + Js.ci("br") + "|/" + Js.ci("p") + "|/" + Js.ci("h") + "[0-9]|/" + Js.ci("div") + "|/" + Js.ci("ul") + ")" + Js.SIN_PALABRA_DESPUES + "[^<>]*>")
     private val ETIQUETA = Regex("<[a-zA-Z!/][^<>]*>")
     private val ESPACIOS = Regex("[ \\t]+"); private val ANTES_DESPUES = Regex(" *\\n *"); private val SALTOS = Regex("\\n{3,}")
+    private val BLANCOS = Regex("[ \\n\\t]+")
+    /** Los resúmenes salen en una línea: sin las etiquetas ni los saltos que algunos autores ponen. */
+    fun unaLinea(v: Any?): String = if (v is String) Js.texto(sinHtml(v).replace(BLANCOS, " "), 240) else ""
     fun sinHtml(h: String): String {
         val s = if (h.length > 200000) h.substring(0, 200000) else h
         val sb = StringBuilder(); var dentro = false; var ini = 0
@@ -108,7 +111,7 @@ internal object Catalogo {
         val clave = Js.str(Js.prop(p, "category"))
         return AppCat(
             id = id, titulo = Js.texto(Js.o(Js.prop(p, "title"), Js.prop(m, "title")), 80).ifEmpty { id },
-            resumen = Js.texto(Js.o(Js.prop(p, "shortDescription"), Js.prop(m, "appDescription")), 240),
+            resumen = unaLinea(Js.o(Js.prop(p, "shortDescription"), Js.prop(m, "appDescription"))),
             icono = enlace(Js.prop(p, "iconUri"), pag).ifEmpty { enlace(Js.prop(m, "iconUri"), base) }, cat = CATS[clave] ?: Categoria.OTRAS, capturas = capt,
             descargas = (if (Js.truthy(stats)) Js.numero(Js.prop(stats, "downloads")) else 0L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
             larga = sinData(enlace(Js.prop(p, "fullDescriptionUrl"), pag)), larga2 = sinHtml(Js.str(Js.o(Js.o(Js.prop(m, "longDescription"), Js.prop(p, "description")), ""))),

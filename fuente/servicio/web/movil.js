@@ -57,6 +57,16 @@ function pregunta(t, texto, si, peligro) {
   });
 }
 
+// ---------- iPhone / iPad
+// Safari no da portapapeles ni service worker por http, y la app añadida al inicio NO comparte el almacenamiento con Safari: ahí se vuelve a emparejar con PIN.
+const esIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const enIcono = () => !!navigator.standalone || (!!window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+function pintaConsejo() {
+  const c = $('#consejo'); if (!c) return;
+  c.hidden = !(esIos && !enIcono() && S.token && !guardado('bazar.consejoIos'));
+  if (!c.hidden && !c.firstChild) c.append(h('p', {}, tr('Para tenerla como una app: toca Compartir y luego «Añadir a pantalla de inicio». Al abrirla desde el icono tendrás que conectar otra vez con un PIN nuevo.')), h('button', { ok: () => { guardado('bazar.consejoIos', '1'); c.hidden = true; } }, tr('Entendido')));
+}
+
 // ---------- Emparejar
 function desconecta() { S.token = ''; guardado('bazar.telefono', ''); S.sello = null; S.ficha = null; clearTimeout(turno); pintaEntrada(); }
 async function vincula(datos) {
@@ -67,13 +77,13 @@ async function vincula(datos) {
   } catch (e) { pintaEntrada(e.message); }
 }
 function pintaEntrada(error) {
-  for (const x of ['#menu', '#tarea', '#hoja', '#dialogo']) $(x).hidden = true;
+  for (const x of ['#menu', '#tarea', '#hoja', '#dialogo', '#consejo']) $(x).hidden = true;
   barra = null; $('#cab').replaceChildren();
-  const pin = h('input', { c: 'pin', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, placeholder: '······', 'aria-label': tr('PIN de 6 cifras') });
+  const pin = h('input', { c: 'pin', inputmode: 'numeric', enterkeyhint: 'go', autocomplete: 'one-time-code', maxlength: 6, placeholder: '······', 'aria-label': tr('PIN de 6 cifras') });
   const envia = () => (/^\d{6}$/.test(pin.value.trim()) ? vincula({ pin: pin.value.trim() }) : aviso(tr('El PIN tiene 6 cifras'), true));
   pin.onkeydown = (e) => { if (e.key === 'Enter') envia(); };
   $('#vista').replaceChildren(h('div', { c: 'entrar' }, h('img', { src: '/icono.png', alt: '' }), h('h2', {}, tr('Conectar con la tele')),
-    h('p', { c: 'suave' }, tr('En la tele: Ajustes → Teléfono → Mostrar código. Escanea el QR o escribe aquí el PIN.')), error && h('p', { c: 'rojo' }, error), pin, h('button', { c: 'fuerte', ok: envia }, tr('Conectar'))));
+    h('p', { c: 'suave' }, tr('En la tele: Ajustes → Teléfono → Mostrar código. Escanea el QR o escribe aquí el PIN.')), enIcono() && h('p', { c: 'suave' }, tr('Desde el icono de inicio no se puede escanear el QR: usa el PIN.')), error && h('p', { c: 'rojo' }, error), pin, h('button', { c: 'fuerte', ok: envia }, tr('Conectar'))));
 }
 
 // ---------- Datos
@@ -312,13 +322,20 @@ function pinta() {
         ...faltan.map((x) => h('div', { c: 'renglon' }, h('div', {}, h('p', {}, x.titulo), RAZONES[x.estado] && h('p', { c: 'ambar chico' }, RAZONES[x.estado]), x.estado === 'lista' && x.root && h('p', { c: 'ambar chico' }, tr('pide root: podría no funcionar'))), h('button', { ok: () => ignora([x]) }, tr('Ignorar')))),
         h('div', { c: 'botones' }, faltan.length > 1 && h('button', { ok: () => ignora(faltan) }, tr('Ignorar todas')), faltan.some((x) => x.estado === 'lista') && h('button', { c: 'fuerte', ok: () => unaVez('res', async () => { const r = await api('POST', 'restaurar'); aviso(r.puestas + tr(' en cola') + (r.omitidas.length ? ', ' + r.omitidas.length + tr(' se quedan fuera') : '')); S.copia = await api('GET', 'copia'); sondea(); }) }, tr('Restaurar')))) : '',
       S.apuntes && S.apuntes.length ? h('div', { c: 'caja' }, h('h2', {}, tr('Historial')), ...S.apuntes.slice(0, 10).map((x) => h('div', { c: 'renglon' }, h('div', {}, h('p', {}, (x.quita ? tr('Desinstalada') : tr('Instalada')) + ': ' + (x.titulo || x.id)), h('p', { c: 'suave chico' }, [conV(x.version), x.repo, x.quien, new Date(x.cuando).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })].filter(Boolean).join(' · ')))))) : '',
-      h('div', { c: 'cab-lista' }, h('div', {}, h('h2', {}, tr('Instaladas') + ' (' + todas + ')'), S.estado && S.estado.espacio && h('p', { c: 'suave' }, tr('Quedan libres en la tele: ') + (tam(S.estado.espacio.libre) || '0 kB'))),
+      S.estado && S.estado.espacio && h('div', { c: 'caja' }, h('p', { c: 'suave' }, tr('Espacio de la tele') + ': ' + (tam(S.estado.espacio.libre) || '0 kB') + ' ' + tr('libres') + (S.estado.espacio.total > 0 ? ' ' + tr('de') + ' ' + tam(S.estado.espacio.total) : '')), usoEspacio()),
+      h('div', { c: 'cab-lista' }, h('div', {}, h('h2', {}, tr('Instaladas') + ' (' + todas + ')')),
         todas > 1 && h('button', { ok: () => { S.porTam = !S.porTam; pinta(); } }, S.porTam ? tr('Ordenar por nombre') : tr('Ordenar por tamaño'))),
       ...ins.map((a) => fila(a, [conV(a.instalada), a.ocupa ? tam(a.ocupa) : '', a.fijada ? tr('fijada') : ''].filter(Boolean).join(' · '), botonDe(a))),
       ...[...S.sueltas].sort(orden_).map((a) => h('div', { c: 'fila' }, icono(a), h('div', { c: 'que' }, h('strong', {}, a.titulo), h('span', {}, [conV(a.version), a.ocupa ? tam(a.ocupa) : '', tr('fuera del catálogo')].filter(Boolean).join(' · '))), h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')), h('button', { c: 'rojo', ok: () => quita(a) }, tr('Desinstalar')))));
   } else pintaRepos(v);
 }
 
+// Barra de uso del almacenamiento: la misma cuenta que «Espacio para apps» en la tele (libre y total del estado)
+function usoEspacio() {
+  const x = S.estado && S.estado.espacio; if (!x || !(x.total > 0)) return '';
+  const u = Math.min(1, Math.max(0, 1 - x.libre / x.total)), b = h('i'); b.style.transform = 'scaleX(' + u + ')';
+  return h('div', { c: 'uso' + (u > 0.9 ? ' lleno' : ''), role: 'img', 'aria-label': Math.round(u * 100) + ' %' }, b);
+}
 const RAZONES = { sinhuella: tr('sin huella: instálala desde su ficha'), sincatalogo: tr('ya no está en ningún repositorio'), origen: tr('ahora viene de otro repositorio: instálala desde su ficha'), incompatible: tr('no es compatible con esta tele') };
 const ignora = async (l) => {
   if (await pregunta(tr('¿Ignorar ') + (l.length === 1 ? '«' + l[0].titulo + '»' : l.length + tr(' apps')) + '?', tr('No se restaurarán y saldrán de la copia. Podrás instalarlas desde el catálogo si están en él.'), tr('Ignorar'), true)) unaVez('olvida', async () => { await api('POST', 'olvidar', { ids: l.map((x) => x.id) }); S.copia = await api('GET', 'copia'); pinta(); });
@@ -378,7 +395,7 @@ function pintaFicha() {
 // ---------- Arranque
 function arranca() {
   if (!S.token) return pintaEntrada();
-  S.sello = null; S.estado = null; monta(); pinta(); sondea();
+  S.sello = null; S.estado = null; monta(); pinta(); pintaConsejo(); sondea();
   api('POST', 'refrescar', { siHaceMas: 3600 }).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.token) sondea(); });
