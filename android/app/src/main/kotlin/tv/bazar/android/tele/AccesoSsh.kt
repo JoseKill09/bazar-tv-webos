@@ -24,19 +24,20 @@ internal class AccesoSsh(private val llaves: (String) -> Llaves, private val tex
         else -> FalloAcceso(MotivoAcceso.SIN_RESPUESTA)
     }
 
-    override suspend fun leeSesion(ip: String, clave: String?): String {
+    /** En un hilo de red: la pantalla lo llama desde el principal, donde Android prohíbe conectar y parecía que la tele no contestaba. */
+    override suspend fun leeSesion(ip: String, clave: String?): String = enIO {
         try {
             if (clave != null) llaves(ip).conecta(ip, clave)
             else if (llaves(ip).abre(ip) == null) throw FalloAcceso(MotivoAcceso.SIN_CLAVE)
         } catch (e: CancellationException) { throw e } catch (e: Exception) { throw traduce(e, clave != null) }
         val m = mando(ip)
-        try { return m.lee(RUTA_CODIGO) ?: throw FalloAcceso(MotivoAcceso.SIN_CODIGO) }
+        try { m.lee(RUTA_CODIGO) ?: throw FalloAcceso(MotivoAcceso.SIN_CODIGO) }
         catch (e: CancellationException) { throw e } catch (e: Exception) { throw traduce(e, false) } finally { m.cierra() }
     }
 
-    override suspend fun apps(ip: String): List<tv.bazar.android.fondo.AppTele> {
+    override suspend fun apps(ip: String): List<tv.bazar.android.fondo.AppTele> = enIO {
         val m = mando(ip)
-        try { return m.apps().map { tv.bazar.android.fondo.AppTele(it.id, it.version) } }
+        try { m.apps().map { tv.bazar.android.fondo.AppTele(it.id, it.version) } }
         catch (e: CancellationException) { throw e } catch (e: FalloTienda) { if (e.tipo == FalloTienda.Tipo.CLAVE) throw FalloAcceso(MotivoAcceso.SIN_CLAVE); throw IOException("sin lectura") } finally { m.cierra() }
     }
 

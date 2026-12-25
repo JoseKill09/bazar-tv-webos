@@ -91,7 +91,7 @@ internal class MandoSsh(
     override fun cierra() = cierraYa()
 
     /** Una orden con la sesión, reabriéndola una vez si se había caído. [repite]: solo si la orden se puede lanzar dos veces sin daño. */
-    private suspend fun <T> sesion(repite: Boolean, haz: suspend (Abierta) -> T): T = turno.withLock {
+    private suspend fun <T> sesion(repite: Boolean, haz: suspend (Abierta) -> T): T = withContext(Dispatchers.IO) { turno.withLock {
         var intentos = 0
         while (true) {
             currentCoroutineContext().ensureActive()
@@ -106,7 +106,7 @@ internal class MandoSsh(
             }
         }
         error("")
-    }
+    } }
 
     private suspend fun orden(o: Abierta, texto: String, terminal: Boolean, plazo: Long, envia: (suspend (java.io.OutputStream) -> Unit)? = null): Ssh.Respuesta {
         ultimoUso = ahora()
