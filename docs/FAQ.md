@@ -7,6 +7,11 @@ Bazar TV does not need it. Apps that say they need root are marked; if your TV h
 root" is what each repository declares about its own apps: Bazar TV cannot check it, so it is not a guarantee. If the TV
 itself is rooted, an app has far more reach than it would otherwise.
 
+**How did people install unofficial apps before, and what changes?**
+They were scattered over dozens of places: you searched GitHub project by project, or added to Homebrew Channel the repositories that
+collect some of them. Bazar TV brings about 200 repositories together in one catalogue on the TV, and offers new versions of the apps you
+have that are in it. You can keep Homebrew Channel: both can be installed at the same time.
+
 **Who can see that I use Bazar TV?**
 Icons and screenshots in the catalogue are loaded from the servers of each repository's author. Opening the catalogue
 therefore shows your home IP address to them, as visiting any web page would. Apps are also downloaded from the

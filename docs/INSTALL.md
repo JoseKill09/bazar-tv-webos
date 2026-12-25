@@ -7,6 +7,9 @@ The [illustrated install guide](https://josekill09.github.io/bazar-tv-webos/inst
 [home page](https://josekill09.github.io/bazar-tv-webos/) introduces the project. There are six ways to install, all below:
 the Android app, webOS Dev Manager, Homebrew Channel, one command, LG's command line tools and an AI assistant.
 
+You only do this once. Before, each unofficial app meant finding its project, or a repository that included it, and often sending the file to
+the TV yourself. Once Bazar TV is installed, you find, install and update them from the TV.
+
 ## 1. Enable Developer Mode
 
 1. Create a free account at the [LG developer site](https://webostv.developer.lge.com/).

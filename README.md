@@ -24,6 +24,19 @@ the pointer: install, update and remove IPK apps directly on the TV.
 - **Three ways to use it**: on the TV with the remote (it does everything), with the Android app (optional, alone or alongside Bazar TV on the TV),
   or from an iPhone through a web page the TV serves.
 
+## Before and now
+
+Until now, unofficial apps for LG TVs were scattered over dozens of places. Now they are one click of the remote away.
+
+| | Before | With Bazar TV |
+| --- | --- | --- |
+| **Find** | Search GitHub project by project, or add to Homebrew Channel the repositories that collect some of them | Nearly 700 apps from about 200 repositories in one catalogue, with categories, search and screenshots |
+| **Install** | If the app was in none of those repositories, download its IPK and send it to the TV with another tool | One button on the TV, no computer |
+| **Update** | For those apps, visit each project to look for a new version and repeat the process | New versions of the apps you already have and the ones you install later, if they are in the catalogue |
+| **Discover** | Hear about a new app by chance | The catalogue grows by itself, and new apps appear on the home screen |
+
+You need LG's Developer Mode, which is free, and a computer or an Android phone to install Bazar TV the first time only.
+
 ## Features
 
 - **Your own repositories**: add any HTTPS repository in the webOS Homebrew format.
