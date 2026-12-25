@@ -27,6 +27,8 @@ the pointer: install, update and remove IPK apps directly on the TV.
 ## Features
 
 - **Your own repositories**: add any HTTPS repository in the webOS Homebrew format.
+- **Updates the apps you already have, and the ones you install later**: it recognises the apps on your TV that are in its catalogue, even if you
+  installed them with another tool, and offers their new versions.
 - **Updates** with release notes, "Update all", version pinning and rollback to the previous version.
 - **Keeps itself up to date**: each time it opens it looks for a new release here and offers to install it.
 - **Checks for you**: free space, root requirement and webOS compatibility before downloading, and the SHA-256

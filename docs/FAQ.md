@@ -71,6 +71,11 @@ has Homebrew Channel. If you keep the app you get: no remote needed and a real k
 (**Phone only**), optional notices of updates and of lost apps, renewal of the Developer Mode session in the background, and sending
 an IPK (**More → Install an IPK**).
 
+**Does it update the apps I already had?**
+Yes. Bazar TV recognises the apps already on your TV that are in its catalogue, even if you installed them with Homebrew Channel, webOS Dev Manager or
+another tool, and offers their new versions in **Updates**. The same goes for everything you install later. You choose when to update, one by one or all
+at once, and you can pin a version. Apps that are not in any of your repositories cannot be updated from here.
+
 **Can I remove the Android app afterwards?**
 Yes. Once Bazar TV is on the TV, uninstall the app and nothing is lost on the TV. If you used **Phone only**, the apps stay on the TV
 as well. You can reinstall the app or use the phone web page whenever you want.
