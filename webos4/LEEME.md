@@ -21,5 +21,8 @@ Dos pruebas sobre la actualización de la propia tienda fallan también con el c
 
 Los programas de la tele se lanzan desde un proceso pequeño (`compat/lanzador.js`): con el servicio entero, la tele respondía «spawn ENOMEM».
 
-Probado en una LG OLED65E9PLA (webOS 4.10.0, firmware 05.50.00): la app abre, carga el catálogo completo y lee los datos de la tele.
-Pendiente de comprobar en la tele, tras las últimas correcciones: instalar, actualizar y quitar apps, y renovar el modo desarrollador.
+Probado en una LG OLED65E9PLA (webOS 4.10.0, firmware 05.50.00): la app abre, carga el catálogo completo, lee los datos de la tele
+e instala una app (Fruit Ninja), que funciona. Pendiente de comprobar en la tele: actualizar y quitar apps.
+
+Límite en esa tele: no deja que Bazar TV lea ni renueve la sesión del modo desarrollador. «Renovar ahora» abre la app Developer Mode de LG
+para hacerlo ahí, y «Mantenerlo activo» no puede renovarla por su cuenta.
