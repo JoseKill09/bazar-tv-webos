@@ -1,0 +1,23 @@
+
+/* ---------- Ajustes a mano para webOS 4 (Chromium 53: sin «grid», «gap» ni «aspect-ratio») */
+[data-sx]::-webkit-scrollbar, [data-sy]::-webkit-scrollbar { display: none; }
+/* Iconos cuadrados */
+.icono { height: 207px; } .icono.gigante { height: 244px; } .icono.chico { height: 88px; } .novedad .icono.chico { height: 104px; } .linea-app .icono.chico { height: 68px; }
+/* Rejillas */
+.rejilla { display: flex; flex-wrap: wrap; margin-right: -28px; margin-bottom: -26px; } .rejilla > .tarjeta { margin: 0 24px 26px 0; }
+.filas { display: flex; flex-wrap: wrap; margin-right: -24px; margin-bottom: -18px; } .filas > .renglon { width: calc(50% - 24px); margin: 0 24px 18px 0; }
+.tu-tele { display: flex; flex-wrap: wrap; } .tu-tele h3 { width: 100%; } .tu-tele .dato { width: calc((100% - 24px) * .5652); margin: 10px 24px 0 0; } .tu-tele .dato:nth-child(odd) { width: calc((100% - 24px) * .4347); margin-right: 0; }
+.cols { display: flex; } .cols > .izq { flex: 1 1 0%; } .cols > .der { flex: 0 0 560px; margin-left: 28px; } .cols.mitades > .der { flex: 1 1 0%; margin-left: 18px; }
+/* Filas que saltan de línea */
+.acciones { margin-right: -18px; margin-bottom: -18px; } .acciones > * { margin-right: 18px; margin-bottom: 18px; } .acciones > .fallo { width: calc(100% - 18px); }
+.eleccion { margin: -8px; } .eleccion > * { margin: 8px; }
+/* Elementos que ya llevaban margen propio, o que van detrás de otros sin sitio en la fila */
+.portada > .velo, .portada > .lado, .portada > .puntos { margin-left: 0; }
+.filtros > .raya { margin-left: 20px; }
+.datos > .nivel { margin-left: 18px; }
+.izq > .chips.opciones { margin-top: 10px; } .izq > .aviso-root.no { margin-top: 14px; } .izq > .capturas { margin-top: 8px; }
+.cuerpo-aj > .chips.niveles, .cuerpo-aj > .lista-repos { margin-top: 8px; }
+.caja > .botones { margin-top: 32px; } .caja > .eleccion { margin-top: 10px; }
+#pie > .pista-tecla { margin-left: 32px; }
+/* Detrás hay texto suelto, no un elemento */
+.marca > .ico { margin-right: 6px; } .etiqueta-root > .ico { margin-right: 6px; } .pista-tecla > kbd { margin-right: 10px; } .en-curso > .girando { margin-right: 14px; } .cargando > .girando { margin-right: 16px; }
