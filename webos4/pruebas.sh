@@ -11,4 +11,5 @@ const b=require("'"$A"'/node_modules/@babel/core"),fs=require("fs"),f=process.ar
 fs.writeFileSync(f,b.transformFileSync(f,{babelrc:false,configFile:false,sourceType:"script",presets:[["'"$A"'/node_modules/@babel/preset-env",{targets:{node:"0.12"},modules:false}]]}).code)' "$T/bazar/tests/sim/tele.js"
 python3 -B -c 'import sys;sys.path.insert(0,sys.argv[1]);import genera;genera.genera(sys.argv[2])' "$A/../tests/sim" "$T/gen"
 export SIM_FUENTE="$T/bazar/fuente" SIM_GENERADO="$T/gen" SERVICIO="$T/bazar/fuente/servicio"
+"${NODE012:-node}" "$A/lanzador.prueba.js" || exit 1
 cd "$T/bazar/tests/servicio" && node --test --test-reporter="${INFORME:-dot}" ${1:+--test-name-pattern="$1"} servicio.test.js ampliacion.test.js copia.test.js nuevo.test.js raiz.test.js seguridad.test.js tanda2.test.js catalogo.test.js ipk.test.js novedades.test.js

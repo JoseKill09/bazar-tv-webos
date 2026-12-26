@@ -13,6 +13,8 @@ const junta = (entrada, salida, extra) => esbuild.buildSync(Object.assign({ entr
 
 // ---------- Servicio
 cambia(path.join(serv, 'service.js'), [
+  ['async function renueva() {\n  await tele.renueva();', 'async function renueva(aMano) {\n  await tele.renueva(aMano);'],
+  ['if (b.renovar === true) try { await renueva(); }', 'if (b.renovar === true) try { await renueva(true); }'],
   ["'/media/internal/.bazar-tv', TMP", "require('./compat').carpetaDatos(), TMP"],
   // La versión oficial no funciona en webOS 4: esta compilación no debe sustituirse a sí misma por ella
   ['const firmaOk = (o) => !!o && C.firmaValida(SIM, YO, o.version, o.sha, o.firma);', 'const firmaOk = (o) => !!process.env.BAZAR_PRUEBA_FIRMA && SIM && !!o && C.firmaValida(SIM, YO, o.version, o.sha, o.firma);'],
@@ -20,11 +22,30 @@ cambia(path.join(serv, 'service.js'), [
 ]);
 // Si la jaula de la tele no deja usar luna-send-pub, las órdenes van por el bus directamente
 cambia(path.join(serv, 'tele.js'), [
+  ["const cp = require('child_process'), LUNA", "const cp = require('./lanzador'), LUNA"],
   ["if (e) return no(new Error('La tele no responde'));", "if (e && sinLuna(e)) return porBus(uri, params, false, (r) => (r.returnValue === false ? no(new Error(r.errorText || 'La tele rechazó la orden')) : si(r)), no, 15000);\n    if (e) return no(new Error('La tele no responde'));"],
   ["h.on('error', () => acaba(new Error('No se pudo hablar con la tele')));", "h.on('error', (e) => (sinLuna(e) ? porBus(uri, params, true, (r) => { mira(JSON.stringify(r)); return listo; }, acaba, limite) : acaba(new Error('No se pudo hablar con la tele'))));"],
   ["h.on('close', () => {", "h.on('close', () => { if (!h.pid) return;"],
+  // webOS 4 deniega estas dos órdenes a la conexión anónima: se prueban las otras dos vías públicas y, si se pidió a mano, se abre la app de LG
+  ["sesion: async () => String((await pideBus('devSessionTimeStatus'))", "sesion: async () => String((await pideSesion('devSessionTimeStatus'))"],
+  ["renueva: async () => { const r = await pideBus('resetSession');", `renueva: async (aMano) => {
+    let r; try { r = await pideSesion('resetSession'); } catch (e) {
+      if (!aMano || !denegado(e)) throw e;
+      await una(AM + 'launch', { id: 'com.palmdts.devmode', params: { extend: true } });
+      throw new Error('Tu tele solo deja renovar desde la app Developer Mode de LG, que se acaba de abrir. Comprueba ahí el tiempo que queda.');
+    }`],
+  ['module.exports = {', `const denegado = (e) => /denied|not permitted|permission/i.test(e.message);
+async function pideSesion(metodo) {
+  try { return await pideBus(metodo); } catch (e) {
+    if (!denegado(e)) throw e;
+    try { return await una(DEV + metodo, {}); } catch (x) { /* tampoco por la herramienta pública */ }
+    const antes = bus;
+    try { bus = new (require('palmbus').Handle)('', true); return await pideBus(metodo); } catch (x) { throw e; } finally { bus = antes; }
+  }
+}
+module.exports = {`],
   ['let bus = null;', `let bus = null;
-const sinLuna = (e) => e.code === 'ENOENT' || e.code === 'EACCES' || e.code === 126 || e.code === 127;
+const sinLuna = (e) => e.code === 'ENOENT' || e.code === 'EACCES' || e.code === 126 || e.code === 127 || e.code === 'ENOMEM';
 function porBus(uri, params, sigue, da, no, plazo) {
   let p; try { p = conexion()[sigue ? 'subscribe' : 'call'](uri, JSON.stringify(params || {})); } catch (e) { return no(new Error('No se pudo hablar con la tele')); }
   const t = setTimeout(() => { try { p.cancel(); } catch (e) {} no(new Error('La tele no responde')); }, plazo);
@@ -32,8 +53,10 @@ function porBus(uri, params, sigue, da, no, plazo) {
 }`]
 ]);
 for (const f of fs.readdirSync(serv).filter((x) => x.endsWith('.js'))) traduce(path.join(serv, f), { node: '0.12' });
-fs.writeFileSync(path.join(serv, 'service.js'), "require('./compat');\n" + lee(path.join(serv, 'service.js')));
-junta('entrada-nodo.js', path.join(serv, 'compat.js'), { platform: 'node', format: 'cjs', external: ['./raices.json'] });
+// El lanzador va antes que nada: tiene que arrancar mientras el servicio ocupa poca memoria
+fs.copyFileSync(path.join(aqui, 'compat/lanzador.js'), path.join(serv, 'lanzador.js'));
+fs.writeFileSync(path.join(serv, 'service.js'), "require('./lanzador');\nrequire('./compat');\n" + lee(path.join(serv, 'service.js')));
+junta('entrada-nodo.js', path.join(serv, 'compat.js'), { platform: 'node', format: 'cjs', external: ['./raices.json', './lanzador'] });
 // Certificados raíz: los de Mozilla que trae Node.js, más dos raíces antiguas con las que aún firman cruzado algunas cadenas (OpenSSL 1.0.1 no sabe buscar el camino corto)
 const viejas = JSON.parse(lee(path.join(aqui, 'raices-cruzadas.json'))), ahora = Date.now();
 const raices = [...new Set(tls.rootCertificates.concat(viejas).map((c) => c.trim()))].filter((c) => Date.parse(new X509Certificate(c).validTo) > ahora);

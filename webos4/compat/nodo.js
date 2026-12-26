@@ -45,13 +45,21 @@ fs.writeFileSync = function (f, d, op) {
   var b = B.isBuffer(d) ? d : new B(String(d), 'utf8'), n = 0; while (n < b.length) n += escribe.call(fs, f, b, n, b.length - n, null);
 };
 if (!('ctimeMs' in fs.Stats.prototype)) Object.defineProperty(fs.Stats.prototype, 'ctimeMs', { get: function () { return +this.ctime; } });
-// Espacio libre: lo dice «df». Se recuerda un momento, porque se pregunta en cada consulta de la interfaz
-var libres = {};
+// Espacio libre: lo dice «df». Se recuerda un momento, porque se pregunta en cada consulta de la interfaz. Lo ya sabido lo renueva el lanzador
+var libres = {}, lanzador = require('./lanzador');
+function leeDf(s) { var m = /(\d+)\s+(\d+)\s+(\d+)\s+\d+%/.exec(s); return m ? { blocks: +m[1], bavail: +m[3], bsize: 1024 } : null; }
 fs.statfsSync = fs.statfsSync || function (p) {
   var r = libres[p];
+  if (r && r.s && lanzador.hayAyudante()) {
+    if (Math.abs(Date.now() - r.t) > 3000 && !r.pide) {
+      r.pide = true;
+      lanzador.execFile('df', ['-k', p], { timeout: 4000, maxBuffer: 1e5 }, function (e, out) { r.pide = false; r.t = Date.now(); r.s = (!e && leeDf(out)) || r.s; });
+    }
+    return r.s;
+  }
   if (!r || Math.abs(Date.now() - r.t) > (r.s ? 3000 : 60000)) {
     r = libres[p] = { t: Date.now(), s: null };
-    try { var m = /(\d+)\s+(\d+)\s+(\d+)\s+\d+%/.exec(cp.execFileSync('df', ['-k', p], { timeout: 4000, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); if (m) r.s = { blocks: +m[1], bavail: +m[3], bsize: 1024 }; } catch (e) { /* sin df: no se sabe */ }
+    try { r.s = leeDf(cp.execFileSync('df', ['-k', p], { timeout: 4000, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch (e) { /* sin df: no se sabe */ }
   }
   if (!r.s) throw new Error('statfs'); return r.s;
 };

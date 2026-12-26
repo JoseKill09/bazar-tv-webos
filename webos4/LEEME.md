@@ -19,4 +19,7 @@ NODE012=/ruta/node-0.12 webos4/pruebas.sh        # pruebas del servicio en Node.
 
 Dos pruebas sobre la actualización de la propia tienda fallan también con el código original.
 
-Probado en una LG OLED65E9PLA (webOS 4.x): la app abre y funciona. Falta anotar la versión exacta y qué funciones se han comprobado.
+Los programas de la tele se lanzan desde un proceso pequeño (`compat/lanzador.js`): con el servicio entero, la tele respondía «spawn ENOMEM».
+
+Probado en una LG OLED65E9PLA (webOS 4.10.0, firmware 05.50.00): la app abre, carga el catálogo completo y lee los datos de la tele.
+Pendiente de comprobar en la tele, tras las últimas correcciones: instalar, actualizar y quitar apps, y renovar el modo desarrollador.
