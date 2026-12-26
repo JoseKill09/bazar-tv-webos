@@ -1,0 +1,1 @@
+{"name":"bazar-tv-webos4","private":true,"description":"Herramientas para compilar Bazar TV para webOS 4.x","devDependencies":{"@babel/core":"^8.1.9","@babel/preset-env":"^8.1.5","core-js":"^3.52.0","esbuild":"^0.28.2","regenerator-runtime":"^0.14.1"}}
