@@ -465,6 +465,12 @@
     "id": "com.magness.dispatcharrtv",
     "num": 1419834037
   },
+  "andrey-vasin/EnigmaTV-WebOS": {
+    "cat": "streaming",
+    "id": "ru.e2tv.webos",
+    "num": 1512885599,
+    "root": false
+  },
   "andromyth/jiotv-lg-webos": {
     "cat": "streaming",
     "id": "com.codex.jtvwebos",
