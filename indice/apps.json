@@ -42,6 +42,11 @@
     "id": "com.giantbomb.tv.webos",
     "num": 1242416194
   },
+  "CraigJDuffy/lantern": {
+    "cat": "homemedia",
+    "id": "io.github.craigjduffy.lantern",
+    "num": 1510493920
+  },
   "DaWasteh/LHMC-Local-Host-Media-Centre": {
     "cat": "homemedia",
     "id": "com.lhmc.mediacentre",
@@ -478,6 +483,12 @@
     "id": "io.github.casualculated.hdmiscaler",
     "num": 1485959540
   },
+  "cayetanogros/freehome-tv": {
+    "archivo": "^com\\.freehome\\.tv_",
+    "cat": "launcher",
+    "id": "com.freehome.tv",
+    "num": 1510449631
+  },
   "cg089/webos-iptv-player": {
     "cat": "streaming",
     "id": "org.iptvplayer.app",
@@ -631,6 +642,12 @@
     "cat": "homemedia",
     "id": "com.lsd.tvf.web",
     "num": 1450430613
+  },
+  "hyperpuncher/leantube": {
+    "cat": "streaming",
+    "id": "org.hyperpuncher.leantube",
+    "num": 1434768629,
+    "root": true
   },
   "iDaddyCz/ha-lg-webos-pip": {
     "cat": "utility",
@@ -1089,5 +1106,10 @@
     "cat": "streaming",
     "id": "io.yash.meetube.tv",
     "num": 1457264017
+  },
+  "yorulmazsinan/couchsubs": {
+    "cat": "game",
+    "id": "com.couchsubs.tv",
+    "num": 1440870086
   }
 }
