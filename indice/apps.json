@@ -377,6 +377,11 @@
     "num": 1463381823,
     "root": true
   },
+  "adamff-dev/twitch-lite-webos": {
+    "cat": "streaming",
+    "id": "com.twitchlite.app",
+    "num": 1442271746
+  },
   "affectman/rustylight": {
     "cat": "game",
     "id": "dev.rustylight.client",
@@ -595,6 +600,11 @@
     "id": "tv.getvelvet",
     "num": 1489014623
   },
+  "gnacho/butaca": {
+    "cat": "homemedia",
+    "id": "com.butaca",
+    "num": 1357959005
+  },
   "gprot42/webos-launch-home": {
     "cat": "launcher",
     "id": "org.webosbrew.lounge.launcher",
@@ -691,6 +701,12 @@
     "cat": "multimedia",
     "id": "pl.fala.radio",
     "num": 1504423914
+  },
+  "kromatv/kroma": {
+    "archivo": "^tv\\.kroma\\.webos_",
+    "cat": "homemedia",
+    "id": "tv.kroma.webos",
+    "num": 1282571532
   },
   "lazarh/webos-tvheadend-lite": {
     "cat": "homemedia",
@@ -944,6 +960,11 @@
     "cat": "streaming",
     "id": "com.bestiptv.tv",
     "num": 1504473801
+  },
+  "shehatesdenis/jellyfin-webos-fast": {
+    "cat": "homemedia",
+    "id": "org.jellyfin.webos.fast",
+    "num": 1503059686
   },
   "sostk/reactfin": {
     "cat": "homemedia",
