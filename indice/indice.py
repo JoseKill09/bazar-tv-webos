@@ -1,34 +1,25 @@
 #!/usr/bin/env python3
 """Índice de Bazar TV: apps que publican su IPK en GitHub pero no tienen repositorio de webOS Homebrew.
 
-  indice.py candidatos [carpeta] busca proyectos nuevos (con la etiqueta y otras búsquedas) y abre una incidencia por cada uno (no publica nada)
-  indice.py resolver <número>   aplica la decisión de una incidencia: «approved» (+ «cat:<clave>») o «rejected»
+  indice.py aprobar             añade a apps.json las apps aprobadas que llegan en la variable APROBAR
   datos.py generar <carpeta>    (programa aparte) descargas, estrellas, forks e IPK rotos: datos.json e historial.json
   indice.py construir <carpeta> genera apps.json y los iconos con la última versión de cada app aprobada
   indice.py aplicar <carpeta>   (trabajo con permisos de escritura) valida lo que dejó el trabajo de lectura y lo copia a indice/
-  indice.py cola <carpeta>      (idem) hace lo que el trabajo de lectura dejó pedido en las incidencias
 
-El trabajo que lee archivos ajenos no escribe nada: con INDICE_COLA apunta a un archivo, las escrituras en GitHub se anotan
-ahí en vez de hacerse, y solo `aplicar` y `cola` (que no leen nada ajeno) las ejecutan, tras comprobarlas.
+El trabajo que lee archivos ajenos no escribe nada en GitHub: deja su resultado en un artefacto y solo `aplicar`, que no lee nada ajeno,
+lo copia tras comprobarlo.
 
-Una app solo entra con la aprobación de quien mantiene el proyecto. Después se actualiza sola mientras no cambien
-ni el proyecto de GitHub (por su número interno, no por el nombre) ni el identificador de la app.
-Necesita GH_TOKEN y GITHUB_REPOSITORY en el entorno. Las decisiones llegan como etiquetas de la incidencia (las pone el bot del NAS o
-una persona): «approved» con «cat:<categoría>» (la de categoría, antes), o «rejected». La <carpeta> es la rama «index».
+Una app solo entra con la aprobación de quien mantiene el proyecto, que busca y decide fuera de este repositorio. Después se actualiza sola
+mientras no cambien ni el proyecto de GitHub (por su número interno, no por el nombre) ni el identificador de la app.
+Usa GH_TOKEN y GITHUB_REPOSITORY del entorno. La <carpeta> es la rama «index».
 """
 import hashlib, io, json, os, re, sys, tarfile, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 APPS, RECHAZADOS = AQUI / "apps.json", AQUI / "rechazados.json"
-ETIQUETA = "bazar-tv-app"
-ROBOT = "github-actions[bot]"
 MAX_IPK = 300_000_000
-MAX_PROBADOS = 40  # proyectos que se miran por pasada: cada uno puede costar un IPK de 300 MB y el trabajo se corta a los 30 minutos
-REINTENTO_DIAS = 3  # un proyecto que falló no vuelve a probarse antes, para que los rotos no tapen a los demás
-# Repositorios que ya trae la tienda y donde un id repetido sería un problema (más, en INDICE_REPOS separados por espacios)
-REPOS_INCLUIDOS = ("https://repo.webosbrew.org/api/apps.json", "https://repo.webosbrew.org/api/non-free/apps.json")
 ID = re.compile(r"[a-z0-9][a-z0-9.+-]{1,127}", re.I)
 PROYECTO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
 FUERA = "no-bazar-tv"  # con esta etiqueta en su proyecto, un autor queda fuera sin pedírselo a nadie
@@ -41,17 +32,13 @@ class Fallo(Exception):
     pass
 
 
-def pide(url, datos=None, metodo=None, tope=20_000_000):
+def pide(url, tope=20_000_000):
+    """Solo lectura: este programa no escribe nada en GitHub."""
     api = url.startswith("/")
-    if api and (metodo or ("POST" if datos is not None else "GET")) != "GET" and os.environ.get("INDICE_COLA"):
-        with open(os.environ["INDICE_COLA"], "a") as f:  # trabajo sin permiso de escritura: se anota y lo hace otro
-            f.write(json.dumps({"url": url, "datos": datos, "metodo": metodo or "POST"}) + "\n")
-        return {}
     cab = {"User-Agent": "bazar-tv-index", "Accept": "application/vnd.github+json" if api else "*/*"}
     if api and os.environ.get("GH_TOKEN"):  # el permiso solo viaja a la API, nunca a los servidores de descarga
         cab["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
-    r = urllib.request.Request(("https://api.github.com" + url) if api else url, headers=cab, method=metodo,
-                               data=None if datos is None else json.dumps(datos).encode())
+    r = urllib.request.Request(("https://api.github.com" + url) if api else url, headers=cab)
     with urllib.request.urlopen(r, timeout=60) as x:
         b = x.read(tope + 1)
     if len(b) > tope:
@@ -164,180 +151,29 @@ def mira(proyecto, patron="", previa=None):
     return base, icono
 
 
-def comentario_seguro(t):
-    t = re.sub(r"[`<>\[\]|@#*_~\\\r\n]", " ", str(t)[:2000])  # nada de lo que escribe el autor puede dar formato ni avisar a nadie
-    return re.sub(r"(?i)\b(https?|ftp|mailto):/*|\bwww\.", " ", t)[:300]  # ni quedar como enlace que se pueda pulsar
-
-
 def patron_valido(v):
     """El patrón que elige archivo se busca en nombres ajenos: corto, sin grupos y con pocos comodines, para que no pueda atascar el robot."""
     return isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9._+*?^$|\\-]{0,80}", v) is not None and len(re.findall(r"[+*?]", v)) <= 3
 
 
-def peticion_valida(a, ok):
-    """Solo crear, comentar y cerrar o reabrir incidencias, y solo con los campos que usa este programa."""
-    d = a.get("datos")
-    if not isinstance(a.get("url"), str) or not ok.fullmatch(a["url"]) or not isinstance(d, dict) or not d:
-        return False
-    fin = a["url"].rsplit("/", 1)[1]
-    campos = {"title", "body", "labels"} if fin == "issues" else {"body"} if fin == "comments" else {"state"}
-    if a.get("metodo") != ("PATCH" if campos == {"state"} else "POST") or set(d) - campos:
-        return False
-    return all(isinstance(d.get(c, ""), str) and len(d.get(c, "")) <= 60000 for c in ("title", "body")) \
-        and d.get("labels", ["candidate"]) == ["candidate"] and d.get("state", "closed") in ("closed", "open")
-
-
-def probados_de(carpeta):
-    """Proyectos mirados hace poco (id -> fecha). Sirve para repartir el tope de cada pasada entre todos."""
-    try:
-        d = lee(Path(carpeta) / "probados.json", {}) if carpeta else {}
-    except (OSError, ValueError, RecursionError):
-        d = {}
-    d = d if isinstance(d, dict) else {}
-    return {str(k): v for k, v in d.items() if (dias := dias_desde(v)) is not None and 0 <= dias < 14}  # fechas corruptas o del futuro no valen
-
-
-def dias_desde(v):
-    """Días desde una fecha AAAA-MM-DD; None si no es una fecha de verdad (probados.json viene de fuera)."""
-    try:
-        return (datetime.now(timezone.utc).date() - datetime.strptime(v, "%Y-%m-%d").date()).days if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) else None
-    except ValueError:
-        return None
-
-
-def reciente(probados, id_):
-    dias = dias_desde(probados.get(str(id_)))
-    return dias is not None and dias < REINTENTO_DIAS
-
-
-def ids_en_repos():
-    """{id de app: repositorio} de los repositorios que trae la tienda. Un fallo de red no impide nada: solo falta el aviso."""
-    if not hasattr(ids_en_repos, "cache"):
-        urls = list(REPOS_INCLUIDOS) + [u for u in os.environ.get("INDICE_REPOS", "").split() if u.startswith("https://")]
-        def uno(u):
-            try:
-                d = json.loads(pide(u, tope=30_000_000))
-                return [(str(p["id"]).lower(), u, p) for p in d["packages"] if isinstance(p, dict) and "id" in p]
-            except Exception:
-                return []
-        from concurrent.futures import ThreadPoolExecutor
-        filas = [f for fila in ThreadPoolExecutor(8).map(uno, urls) for f in fila]
-        ids_en_repos.cache = {i: u for i, u, _ in filas}
-        ids_en_repos.proyectos = {}  # id -> proyectos de GitHub con ese id en esos repositorios (para reconocer renombrados)
-        for i, _, p in filas:
-            m = p.get("manifest") if isinstance(p.get("manifest"), dict) else {}
-            for c in (m.get("sourceUrl"), m.get("ipkUrl"), p.get("sourceUrl")):
-                g = re.match(r"https://(?:www\.)?github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38})/([A-Za-z0-9._-]{1,100})", c) if isinstance(c, str) else None
-                if g:
-                    ids_en_repos.proyectos.setdefault(i, set()).add(f"{g[1]}/{g[2]}")
-    return ids_en_repos.cache
-
-
-def ya_en_catalogo(x):
-    """¿Esta candidata ya está en el catálogo de otros repositorios, quizá con otro nombre (renombrada o cambiada de dueño)?
-    Solo se mira donde el id coincide, y se confirma con el número interno del proyecto (GitHub redirige los nombres viejos)."""
-    ids_en_repos()
-    for proy in sorted(ids_en_repos.proyectos.get(x["id"].lower(), ())):
-        if proy.lower() == x["proyecto"].lower():
-            return True
+def aprobar():
+    """Añade al índice las apps que quien mantiene el proyecto ha aprobado en privado (con su bot). Llegan en APROBAR:
+    [{"proyecto": "dueño/nombre", "num": número interno, "id": id de la app, "cat": categoría}]. Lo que no cuadra se salta."""
+    pedidas = json.loads(os.environ.get("APROBAR") or "[]")
+    if not isinstance(pedidas, list) or len(pedidas) > 30:
+        raise SystemExit("lista de aprobadas con forma inesperada")
+    for a in pedidas:
         try:
-            if pide(f"/repos/{proy}")["id"] == x["num"]:
-                return True
-        except Exception:
-            pass
-    return False
-
-
-def aviso_duplicado(x):
-    """Texto de aviso si el id de la app ya está en un repositorio incluido; vacío si no."""
-    u = ids_en_repos().get(x["id"].lower())
-    return f"El id {x['id']} ya está en el repositorio {u}: quien tenga ese id en la tele recibiría las actualizaciones de este proyecto." if u else ""
-
-
-BUSQUEDAS = (f"topic:{ETIQUETA}", "topic:webos-homebrew", "topic:webosbrew", "topic:lg-webos", "topic:webos-tv", "topic:webos", "topic:lgtv",
-             "webos ipk in:name,description,readme", "lg webos in:name,description", "webos tv app in:name,description")
-
-
-def candidatos(carpeta=""):
-    aqui = os.environ["GITHUB_REPOSITORY"]
-    probados, hoy, vistos_ahora = probados_de(carpeta), datetime.now(timezone.utc).strftime("%Y-%m-%d"), 0
-    vistos = {x["num"] for x in lee(APPS, {}).values()} | {x["num"] for x in lee(RECHAZADOS, {}).values()}
-    abiertas, pag = set(), 1
-    while True:
-        l = pide(f"/repos/{aqui}/issues?labels=candidate&state=all&per_page=100&page={pag}")
-        abiertas |= {i["title"].removeprefix("App: ").lower() for i in l}
-        if len(l) < 100:
-            break
-        pag += 1
-    nuevas = 0
-    desde, vistas = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%d"), set()
-    resultados = []
-    for q in BUSQUEDAS:  # la de la etiqueta, entera; las demás, solo lo movido en los últimos días
-        q = q if q.endswith(ETIQUETA) else f"{q} pushed:>={desde}"
-        try:
-            resultados += pide(f"/search/repositories?per_page=100&sort=updated&q={urllib.parse.quote(q)}")["items"]
-        except Exception as e:  # una búsqueda que falla no impide las demás
-            print("AVISO: búsqueda sin resultado:", type(e).__name__)
-    for r in resultados:
-        if r["id"] in vistas:
-            continue
-        vistas.add(r["id"])
-        if r["id"] in vistos or r["full_name"].lower() in abiertas or r["fork"] or nuevas >= 20 or reciente(probados, r["id"]):
-            continue
-        if vistos_ahora >= MAX_PROBADOS:
-            break
-        vistos_ahora += 1
-        probados[str(r["id"])] = hoy
-        try:
-            x, _ = mira(r["full_name"])
-        except Exception as e:  # un proyecto raro no puede parar a los demás
-            print("sin IPK válido:", r["full_name"], type(e).__name__, e)
-            continue
-        if ya_en_catalogo(x):
-            print("ya está en otro repositorio de la tienda:", r["full_name"])
-            continue
-        filas = [("App", f"{comentario_seguro(x['titulo'])} {x['version']}"), ("ID", x["id"]), ("Description", comentario_seguro(x["descripcion"])),
-                 ("License", x["licencia"] or "none"), ("Stars / created", f"{x['estrellas']} / {x['creado']}"),
-                 ("Background services", ", ".join(map(comentario_seguro, x["servicios"])) or "none"), ("Root", {True: "yes", False: "no"}.get(x.get("root"), "not stated")), ("Size", f"{x['tam'] / 1e6:.1f} MB"), ("SHA-256", x["sha"])]
-        if aviso := aviso_duplicado(x):
-            filas.append(("Warning", comentario_seguro(aviso)))
-        cuerpo = f"https://github.com/{x['proyecto']}\n\n| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in filas)
-        cuerpo += "\n\nAdd the label `approved` to list this app, or `rejected` to discard it. Nothing is published until then."
-        pide(f"/repos/{aqui}/issues", {"title": "App: " + x["proyecto"], "body": cuerpo, "labels": ["candidate"]})
-        nuevas += 1
-    if carpeta:
-        guarda(Path(carpeta) / "probados.json", probados)
-    print("candidatas nuevas:", nuevas)
-
-
-def resolver(numero):
-    aqui = os.environ["GITHUB_REPOSITORY"]
-    i = pide(f"/repos/{aqui}/issues/{int(numero)}")
-    puestas, proyecto = {e["name"] for e in i["labels"]}, i["title"].removeprefix("App: ").strip()
-    if (i.get("user") or {}).get("login") != ROBOT or i.get("pull_request"):
-        sys.exit("esa incidencia no la abrió el robot: se ignora")  # si no, bastaría ponerle las dos etiquetas a una ajena
-    if "candidate" not in puestas or not PROYECTO.fullmatch(proyecto):
-        sys.exit("esa incidencia no es una candidata")
-    if "rejected" in puestas:
-        d = lee(RECHAZADOS, {})
-        r = pide(f"/repos/{proyecto}")
-        d[r["full_name"]] = {"num": r["id"]}
-        guarda(RECHAZADOS, d)
-        texto = "Not listed."
-    elif "approved" in puestas:
-        x, _ = mira(proyecto)
-        revisada = re.search(r"\| SHA-256 \| ([0-9a-f]{64}) \|", i["body"] or "")
-        if not revisada or revisada[1] != x["sha"]:
-            raise SystemExit("el IPK ha cambiado desde que se abrió la incidencia: ciérrala y vuelve a buscar candidatas")
-        cats = [e[4:] for e in puestas if e.startswith("cat:") and e[4:] in CATEGORIAS]  # lista cerrada; lo demás se ignora
-        motivo = aprueba(x, **({"cat": cats[0]} if len(cats) == 1 else {}))
-        if motivo:
-            raise SystemExit(motivo)
-        texto = f"Listed as `{x['id']}`. New releases will be picked up automatically."
-    else:
-        sys.exit("falta la etiqueta approved o rejected")
-    pide(f"/repos/{aqui}/issues/{int(numero)}/comments", {"body": texto})
-    pide(f"/repos/{aqui}/issues/{int(numero)}", {"state": "closed"}, "PATCH")
+            if not isinstance(a, dict) or not PROYECTO.fullmatch(str(a.get("proyecto"))) or a.get("cat") not in CATEGORIAS:
+                raise Fallo("petición no válida")
+            x, _ = mira(a["proyecto"])
+            if x["num"] != a.get("num") or x["id"] != a.get("id"):
+                raise Fallo("no es el proyecto o la app que se aprobó")
+            if motivo := aprueba(x, cat=a["cat"]):
+                raise Fallo(motivo)
+            print("añadida:", x["proyecto"])
+        except Exception as e:  # una que falla no impide las demás
+            print("AVISO: no se añade", str(a)[:120], "-", type(e).__name__, e)
 
 
 def aprueba(x, **mas):
@@ -371,6 +207,8 @@ def lista_publica(paquetes):
 def construir(carpeta):
     destino, previas, sale, paquetes = Path(carpeta), {}, {}, []
     (destino / "icons").mkdir(parents=True, exist_ok=True)
+    for viejo in ("probados.json", "vistos.json"):  # de cuando la búsqueda se hacía aquí
+        (destino / viejo).unlink(missing_ok=True)
     previas = lee(destino / "estado.json", {})
     for proyecto, regla in sorted(lee(APPS, {}).items(), key=lambda t: t[0].lower()):
         try:
@@ -439,7 +277,7 @@ def salida_valida(carpeta):
         if p.is_dir():
             continue
         rel = p.relative_to(carpeta).as_posix()
-        if rel not in {"apps.json", "estado.json", "README.md", "vistos.json", "probados.json", "datos.json", "historial.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
+        if rel not in {"apps.json", "estado.json", "README.md", "datos.json", "historial.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
             raise Fallo(f"archivo inesperado en el índice: {rel}")
         total += p.stat().st_size
         if rel in ("datos.json", "historial.json"):
@@ -470,25 +308,8 @@ def aplicar(res):
         salida_valida(res / "salida")
 
 
-def cola(res):
-    """Hace las escrituras en incidencias que pidió el trabajo de lectura, y solo las de este programa (crear, comentar, cerrar)."""
-    f, aqui, hechas = Path(res) / "cola.jsonl", os.environ["GITHUB_REPOSITORY"], 0
-    pedidas = [json.loads(l) for l in (f.read_text().splitlines() if f.exists() else [])[:100]]
-    ok = re.compile(rf"/repos/{re.escape(aqui)}/issues(/\d+(/comments)?)?")
-    for a in pedidas:
-        if not isinstance(a, dict) or not peticion_valida(a, ok):
-            raise Fallo(f"petición no permitida: {str(a)[:80]}")
-    for a in pedidas:
-        try:
-            pide(a["url"], a["datos"], a["metodo"])
-            hechas += 1
-        except Exception as e:  # una incidencia que falla no impide las demás
-            print("AVISO: no se pudo", a["metodo"], a["url"], type(e).__name__)
-    print("peticiones hechas:", hechas, "de", len(pedidas))
-
-
 if __name__ == "__main__":
-    orden = {"candidatos": candidatos, "resolver": resolver, "construir": construir, "aplicar": aplicar, "cola": cola}.get(sys.argv[1] if len(sys.argv) > 1 else "")
+    orden = {"aprobar": aprobar, "construir": construir, "aplicar": aplicar}.get(sys.argv[1] if len(sys.argv) > 1 else "")
     if not orden:
         sys.exit(__doc__)
     orden(*sys.argv[2:])

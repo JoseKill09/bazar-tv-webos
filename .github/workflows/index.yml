@@ -1,14 +1,17 @@
 name: App index
 # Mantiene la rama «index», que Bazar TV lee como un repositorio más. Explicación: docs/DEVELOPERS.md
 # Dos trabajos: «leer» abre IPK y textos ajenos y NO puede escribir nada en GitHub; «publicar» sí puede, pero no abre nada ajeno.
-# El bot de Telegram corre en el NAS del autor: aquí no hay secretos de Telegram; las decisiones son etiquetas de incidencias.
-# Lo que «leer» quiere escribir (decisiones, rama index, incidencias) viaja en un artefacto y «publicar» lo comprueba antes de usarlo.
+# Las apps nuevas se buscan y se revisan fuera de aquí: a este flujo solo le llegan las ya aprobadas, y no toca las incidencias.
+# Lo que «leer» quiere escribir (apps aprobadas, rama index) viaja en un artefacto y «publicar» lo comprueba antes de usarlo.
 on:
   schedule:
     - cron: "7 7,19 * * *"  # hora UTC: 8:07 y 20:07 en invierno, 9:07 y 21:07 en verano. Con minutos de margen: a las horas en punto GitHub retrasa tareas
   workflow_dispatch:
-  issues:
-    types: [labeled]
+    inputs:
+      aprobar:
+        description: Apps aprobadas (JSON). Vacío = solo actualizar el índice
+        required: false
+        default: ""
 
 permissions: {}
 
@@ -18,19 +21,15 @@ concurrency:
 
 jobs:
   leer:
-    if: github.event_name != 'issues' || github.event.label.name == 'approved' || github.event.label.name == 'rejected'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
-      issues: read
     outputs:
       construir: ${{ steps.construir.outputs.estado }}
     env:
       GH_TOKEN: ${{ github.token }}
-      INCIDENCIA: ${{ github.event.issue.number }}
-      EVENTO: ${{ github.event_name }}
-      INDICE_COLA: /tmp/res/cola.jsonl  # con esta variable, indice.py anota las escrituras en vez de hacerlas
+      APROBAR: ${{ inputs.aprobar }}  # siempre por variable, nunca dentro de una orden
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
         with:
@@ -40,22 +39,17 @@ jobs:
         run: |
           mkdir -p /tmp/res/salida
           if git fetch --depth 1 origin index; then git archive FETCH_HEAD | tar -x -C /tmp/res/salida; fi
-      - name: Decisión en una incidencia
-        if: github.event_name == 'issues'
-        run: python3 indice/indice.py resolver "$INCIDENCIA"
-      - name: Buscar apps nuevas
-        if: github.event_name != 'issues'
-        continue-on-error: true  # que buscar falle no impide construir ni publicar el índice
-        run: python3 indice/indice.py candidatos /tmp/res/salida  # abre incidencias (van a la cola); las decisiones se toman con las etiquetas approved / rejected
+      - name: Añadir las apps aprobadas
+        if: github.event_name == 'workflow_dispatch' && inputs.aprobar != ''
+        run: python3 indice/indice.py aprobar
       - name: Construir el índice
         id: construir
         if: ${{ !cancelled() }}
         run: |
-          if [ "$EVENTO" = issues ] && git diff --quiet -- indice; then echo "estado=nada" >> "$GITHUB_OUTPUT"; exit 0; fi
           if python3 indice/indice.py construir /tmp/res/salida; then echo "estado=ok" >> "$GITHUB_OUTPUT"; else echo "estado=fallo" >> "$GITHUB_OUTPUT"; fi
           touch /tmp/res/toca
       - name: Datos de descargas, forks y rotos
-        if: ${{ !cancelled() && github.event_name != 'issues' }}
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.aprobar == '') }}
         continue-on-error: true  # solo lectura de GitHub (GH_TOKEN); si falla, el índice se publica igual y datos.json conserva lo anterior
         run: python3 indice/datos.py generar /tmp/res/salida
       - name: Reunir lo que sale
@@ -63,7 +57,6 @@ jobs:
         run: |
           mkdir -p /tmp/res
           cp indice/apps.json indice/rechazados.json /tmp/res/
-          touch /tmp/res/cola.jsonl
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5.0.0
         if: ${{ !cancelled() }}
         with:
@@ -79,7 +72,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      issues: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -112,8 +104,6 @@ jobs:
           git add -A
           git commit -q -m "Índice de apps"
           git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY.git" index
-      - name: Incidencias pedidas
-        run: python3 indice/indice.py cola /tmp/res
       - name: Avisar si el índice no se pudo construir
         if: needs.leer.outputs.construir == 'fallo'
         run: echo "::error::El índice no se pudo construir (se han guardado las decisiones, pero no se ha tocado lo publicado)"; exit 1
