@@ -42,6 +42,12 @@
     "id": "com.giantbomb.tv.webos",
     "num": 1242416194
   },
+  "CoffeeCC/finesse": {
+    "cat": "homemedia",
+    "id": "com.finesse.tv",
+    "num": 1391865177,
+    "root": false
+  },
   "CraigJDuffy/lantern": {
     "cat": "homemedia",
     "id": "io.github.craigjduffy.lantern",
@@ -132,6 +138,12 @@
     "num": 1508105023,
     "root": true
   },
+  "MahitP/wellyTV": {
+    "cat": "launcher",
+    "id": "dev.mahit.welly",
+    "num": 1441491077,
+    "root": false
+  },
   "MarcelReichelt/lg-remote-branded-key-replacer": {
     "cat": "system",
     "id": "org.webosbrew.keyreplacer",
@@ -156,6 +168,13 @@
     "cat": "multimedia",
     "id": "dev.nikgob.music.tv",
     "num": 1455679440
+  },
+  "NuvioMedia/NuvioTVSmart": {
+    "archivo": "^NuvioTV-webOS-\\d",
+    "cat": "streaming",
+    "id": "space.nuvio.webos",
+    "num": 1179741352,
+    "root": false
   },
   "Obednal97/plex-lite": {
     "cat": "homemedia",
@@ -355,6 +374,12 @@
     "id": "com.sostk.jellyfintv",
     "num": 1466125761
   },
+  "Wzkiie/tonalo": {
+    "cat": "homemedia",
+    "id": "tonalo",
+    "num": 1433544885,
+    "root": false
+  },
   "X901/GameSub-TV": {
     "cat": "game",
     "id": "app.gamesub.tv",
@@ -467,6 +492,12 @@
     "id": "io.github.ballslober.opticraft",
     "num": 1457721878
   },
+  "betterstremio/origin": {
+    "cat": "streaming",
+    "id": "io.github.betterstremio.origin",
+    "num": 1449720520,
+    "root": false
+  },
   "bilalkan/webos-sade": {
     "cat": "launcher",
     "id": "com.bilal.sade",
@@ -545,6 +576,12 @@
     "cat": "streaming",
     "id": "youtube.nextgen",
     "num": 1447533282
+  },
+  "emoorpheus/eArcNG": {
+    "cat": "system",
+    "id": "com.github.emoorpheus.earcng",
+    "num": 1442980811,
+    "root": true
   },
   "ericschaal/prysm": {
     "cat": "amblight",
@@ -798,6 +835,12 @@
     "num": 1505588909,
     "root": true
   },
+  "medioman-ita/MedioPlayer": {
+    "cat": "homemedia",
+    "id": "com.conemedia.player",
+    "num": 1477702620,
+    "root": false
+  },
   "merschie/kabeltv-webos": {
     "cat": "homemedia",
     "id": "de.merschie.kabelboxtv",
@@ -807,6 +850,12 @@
     "cat": "streaming",
     "id": "io.byoplayer.tv",
     "num": 1475085953
+  },
+  "mhassan9021/Siraj-Munir": {
+    "cat": "multimedia",
+    "id": "io.byoplayer.sirajmunir",
+    "num": 1510690602,
+    "root": false
   },
   "michaeldvinci/swiftshelf-webos": {
     "cat": "multimedia",
@@ -906,6 +955,12 @@
     "id": "de.lumenhome.leiste",
     "num": 1458685663,
     "root": true
+  },
+  "piermark/omarchytv": {
+    "cat": "launcher",
+    "id": "com.omarchytv.home",
+    "num": 1434123082,
+    "root": false
   },
   "pixelhush/unbadge-webos": {
     "cat": "system",
@@ -1074,6 +1129,12 @@
     "id": "org.tvlauncher.app",
     "num": 1479396441,
     "root": true
+  },
+  "venity/AnyoneTv": {
+    "cat": "streaming",
+    "id": "com.anyonetv.player",
+    "num": 1500645571,
+    "root": false
   },
   "vichu259/prism-tv": {
     "cat": "streaming",
