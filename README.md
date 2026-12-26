@@ -100,8 +100,24 @@ who already has Bazar TV, under **New since your last visit**, the next time the
 ## Requirements
 
 - An LG TV running webOS with **Developer Mode** enabled. Bazar TV does not need root; [some of the apps do](#root-what-you-need-to-know).
-- A reasonably recent webOS: the background service needs a modern Node.js on the TV.
-  **Tested only on an LG 43NANO81 (webOS SDK 11.2.0).** Reports from other models are very welcome.
+- **webOS 26** for Bazar TV on the TV. See the table below.
+
+### Supported webOS versions
+
+| webOS version | Bazar TV on the TV |
+| --- | --- |
+| **webOS 26** | **Works.** Tested on an LG 43NANO81 (webOS SDK 11.2.0) |
+| webOS 22, 23, 24 and 25 | Not supported at the moment |
+| webOS 6 and earlier | Not supported |
+
+The service that Bazar TV runs on the TV needs Node.js 20, and [according to LG](https://webostv.developer.lge.com/develop/guides/js-service-basics)
+only webOS 26 has it. We have not tested other versions. Installing it another way does not change this. What counts is the webOS version, not the year
+of the TV: look it up in the TV's settings, in the TV information section.
+
+The Android app in **Phone only** mode does not use that service, but it is not confirmed on versions other than webOS 26. One user reports
+that on webOS 4 it connects to the TV but does not finish installing apps.
+
+Reports from other models are very welcome.
 
 ## Install
 

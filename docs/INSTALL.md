@@ -10,6 +10,21 @@ the Android app, webOS Dev Manager, Homebrew Channel, one command, LG's command 
 You only do this once. Before, each unofficial app meant finding its project, or a repository that included it, and often sending the file to
 the TV yourself. Once Bazar TV is installed, you find, install and update them from the TV.
 
+**Check your webOS version first:** Bazar TV on the TV needs **webOS 26** at the moment.
+
+| webOS version | Bazar TV on the TV |
+| --- | --- |
+| **webOS 26** | **Works.** Tested on an LG 43NANO81 (webOS SDK 11.2.0) |
+| webOS 22, 23, 24 and 25 | Not supported at the moment |
+| webOS 6 and earlier | Not supported |
+
+The service that Bazar TV runs on the TV needs Node.js 20, and [according to LG](https://webostv.developer.lge.com/develop/guides/js-service-basics)
+only webOS 26 has it. We have not tested other versions. Installing it another way does not change this. What counts is the webOS version, not the year
+of the TV: look it up in the TV's settings, in the TV information section.
+
+The Android app in **Phone only** mode does not use that service, but it is not confirmed on versions other than webOS 26. One user reports
+that on webOS 4 it connects to the TV but does not finish installing apps.
+
 **Root:** installing Bazar TV does not need it. From Bazar TV you can install apps that need no root and also apps that do, but without root on
 your TV those might not work. They are marked, and you get a warning first.
 
