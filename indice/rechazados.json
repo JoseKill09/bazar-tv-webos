@@ -1,4 +1,10 @@
 {
+  "BarisBayraktar/CosmiStream": {
+    "num": 1504891901
+  },
+  "DiegoFernandoLojanTenesaca/ruxer-tv-releases": {
+    "num": 1490271844
+  },
   "GermanS61/kino-watch-webos-updates": {
     "num": 1457787454
   },
@@ -23,6 +29,9 @@
   "haidersameron/cinemana-webos5": {
     "num": 1512576312
   },
+  "hilajamal/live-tv": {
+    "num": 1502533933
+  },
   "ihtisham1211/native-tv": {
     "num": 1439075404
   },
@@ -31,6 +40,12 @@
   },
   "kleinpimmel/jutsu-webos": {
     "num": 1477579685
+  },
+  "lasharor/cleanyourtv-WebOS": {
+    "num": 1428303251
+  },
+  "leomzto/cinematch": {
+    "num": 1478603053
   },
   "luciferopensource/Lucifer-AstraX": {
     "num": 1509280034
@@ -43,5 +58,11 @@
   },
   "rorygallagher2024/glasshouse": {
     "num": 1360644822
+  },
+  "thecapibara/KFDX": {
+    "num": 1485185629
+  },
+  "unlockerstore/alannaxuper-webos": {
+    "num": 1506509151
   }
 }

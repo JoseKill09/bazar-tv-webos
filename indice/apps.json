@@ -32,6 +32,12 @@
     "id": "mx.teleretro",
     "num": 1506663993
   },
+  "ByteThis/webos-tapo-camera": {
+    "cat": "utility",
+    "id": "com.cmiguel.perimeter",
+    "num": 1507329899,
+    "root": true
+  },
   "CHAD2BAD/IvanaFin-TV": {
     "cat": "homemedia",
     "id": "org.ivanafin.app",
@@ -420,6 +426,13 @@
     "num": 1506395122,
     "root": true
   },
+  "aliihjt/4lii-tv": {
+    "archivo": "^com\\.alii\\.ambient_",
+    "cat": "screensaver",
+    "id": "com.alii.ambient",
+    "num": 1512656413,
+    "root": false
+  },
   "alsrssai/manara-player-for-iptv": {
     "cat": "streaming",
     "id": "com.manara.tv",
@@ -456,6 +469,12 @@
     "cat": "streaming",
     "id": "com.codex.jtvwebos",
     "num": 1433078517
+  },
+  "aningako/tiktok-webos": {
+    "cat": "streaming",
+    "id": "com.homebrew.tiktok",
+    "num": 1461092628,
+    "root": false
   },
   "axellaffite/openhome-webos": {
     "cat": "launcher",
@@ -563,6 +582,11 @@
     "id": "io.github.ericschaal.prysm",
     "num": 1156285860
   },
+  "eskwisit/xptv": {
+    "cat": "streaming",
+    "id": "tv.xptv.app",
+    "num": 1512691786
+  },
   "ethanimooney/mtnview": {
     "cat": "launcher",
     "id": "com.mtnview.launcher",
@@ -622,6 +646,12 @@
     "cat": "multimedia",
     "id": "com.gamadev009.ondelo",
     "num": 1501346988
+  },
+  "gekomod/kinora": {
+    "cat": "homemedia",
+    "id": "com.github.gekomod.kinora",
+    "num": 1511013243,
+    "root": false
   },
   "getvelvet/velvet": {
     "cat": "homemedia",
@@ -1011,6 +1041,13 @@
     "cat": "homemedia",
     "id": "org.jellyfin.webos.fast",
     "num": 1503059686
+  },
+  "simank19/mivibra-tv": {
+    "archivo": "^MiVibraTV-LG\\.ipk$",
+    "cat": "streaming",
+    "id": "co.mivibra.tv",
+    "num": 1434642218,
+    "root": false
   },
   "sostk/reactfin": {
     "cat": "homemedia",
