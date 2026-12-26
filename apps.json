@@ -1,0 +1,4508 @@
+{
+ "paging": {
+  "page": 1,
+  "count": 222,
+  "maxPage": 1,
+  "itemsTotal": 222
+ },
+ "packages": [
+  {
+   "id": "io.github.1e1.lghome.standalone",
+   "title": "MyHome Lite",
+   "shortDescription": "Lightweight custom Home screen for rooted LG webOS TVs (com.1e1.lghome): Home-button takeover via LG Input Hook, remappable remote shortcut keys, procedural dynamic wallpaper, ephemeral on-TV editor.",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.1e1.lghome.standalone",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "MyHome Lite",
+    "sourceUrl": "https://github.com/1e1/lgtv-debloat",
+    "ipkUrl": "https://github.com/1e1/lgtv-debloat/releases/download/v0.1.0/io.github.1e1.lghome.standalone_0.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "7bcf3ed7b3de8a06605f43f4c06dcb5516a8712ff125e0773583dee89517a8b4"
+    },
+    "ipkSize": 84294,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.1e1.lghome.standalone.png"
+   },
+   "iconUri": "icons/io.github.1e1.lghome.standalone.png"
+  },
+  {
+   "id": "com.prowlarr.app",
+   "title": "Prowlarr",
+   "shortDescription": "Run Prowlarr on your LG webOS TV - a homebrew .ipk with a launcher UI and a background service that downloads, runs and supervises the official Prowlarr build. Works on rooted and non-rooted TVs (webOS 4.x-9.x); manage from any device at ht",
+   "category": "utility",
+   "manifest": {
+    "id": "com.prowlarr.app",
+    "version": "1.0.16",
+    "type": "web",
+    "title": "Prowlarr",
+    "sourceUrl": "https://github.com/6ebeng/prowlarr-webos",
+    "ipkUrl": "https://github.com/6ebeng/prowlarr-webos/releases/download/v1.0.16/com.prowlarr.app_1.0.16_all.ipk",
+    "ipkHash": {
+     "sha256": "7204fa12e80a6a68c2d534e1404d3db3c41de6e64059afe121ff51a927c32cc5"
+    },
+    "ipkSize": 71498,
+    "rootRequired": true,
+    "iconUri": "icons/com.prowlarr.app.png"
+   },
+   "iconUri": "icons/com.prowlarr.app.png"
+  },
+  {
+   "id": "misrquran.radio",
+   "title": "Quran Radio Cairo",
+   "shortDescription": "Holy Quran Radio from Cairo (إذاعة القرآن الكريم من القاهرة) - LG webOS TV App",
+   "category": "multimedia",
+   "manifest": {
+    "id": "misrquran.radio",
+    "version": "1.0.2",
+    "type": "web",
+    "title": "Quran Radio Cairo",
+    "sourceUrl": "https://github.com/aabdelghani/quran-radio-cairo-webos",
+    "ipkUrl": "https://github.com/aabdelghani/quran-radio-cairo-webos/releases/download/v1.0.2/misrquran.radio_1.0.2_all.ipk",
+    "ipkHash": {
+     "sha256": "b8371db2599e1f93b3deccaf5c014466bd5dc2efdd7baf37cb8cb68f82c80aa1"
+    },
+    "ipkSize": 3490164,
+    "iconUri": "icons/misrquran.radio.png"
+   },
+   "iconUri": "icons/misrquran.radio.png"
+  },
+  {
+   "id": "com.abbiedoobie.crosshair",
+   "title": "Crosshair Overlay",
+   "shortDescription": "A crosshair overlay for rooted LG webOS TVs, for console and PC games without one of their own.",
+   "category": "game",
+   "manifest": {
+    "id": "com.abbiedoobie.crosshair",
+    "version": "0.6.4",
+    "type": "web",
+    "title": "Crosshair Overlay",
+    "sourceUrl": "https://github.com/AbbieDoobie/webos-crosshair",
+    "ipkUrl": "https://github.com/AbbieDoobie/webos-crosshair/releases/download/v0.6.4/com.abbiedoobie.crosshair_0.6.4_all.ipk",
+    "ipkHash": {
+     "sha256": "f717c3ef82d3ba55ebe2192f526aca7cb56ff29e5b89b96989cfab910bf2f0be"
+    },
+    "ipkSize": 30356,
+    "rootRequired": true,
+    "iconUri": "icons/com.abbiedoobie.crosshair.png"
+   },
+   "iconUri": "icons/com.abbiedoobie.crosshair.png"
+  },
+  {
+   "id": "com.signage.tvplayer",
+   "title": "Signage Player",
+   "shortDescription": "Signage Manager: downloads and website. Every screen on your network, run from one Windows PC.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.signage.tvplayer",
+    "version": "1.9.1",
+    "type": "web",
+    "title": "Signage Player",
+    "sourceUrl": "https://github.com/abodan09/signage-manager",
+    "ipkUrl": "https://github.com/abodan09/signage-manager/releases/download/v1.9.1/signage-webos-player.ipk",
+    "ipkHash": {
+     "sha256": "eb470553088f40c06270d5c647f4969be3ecd72ec67261a9468cf9d26f5e7be4"
+    },
+    "ipkSize": 11054,
+    "iconUri": "icons/com.signage.tvplayer.png"
+   },
+   "iconUri": "icons/com.signage.tvplayer.png"
+  },
+  {
+   "id": "com.github.acuntex.takt",
+   "title": "Takt",
+   "shortDescription": "The beat, on the big screen. Takt turns a rooted LG webOS 4 TV into a native Music Assistant player, written in Rust.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.github.acuntex.takt",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Takt",
+    "sourceUrl": "https://github.com/acuntex/takt",
+    "ipkUrl": "https://github.com/acuntex/takt/releases/download/v0.2.0/com.github.acuntex.takt_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "b4e44c7546fe6c79a55b6fd0e0a843af5a8cc88362ac9ee0617661d66238c117"
+    },
+    "ipkSize": 3169214,
+    "rootRequired": true,
+    "iconUri": "icons/com.github.acuntex.takt.png"
+   },
+   "iconUri": "icons/com.github.acuntex.takt.png"
+  },
+  {
+   "id": "com.twitchlite.app",
+   "title": "Twitch Lite",
+   "shortDescription": "A lightweight Twitch client for LG webOS TVs",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.twitchlite.app",
+    "version": "1.5.0",
+    "type": "web",
+    "title": "Twitch Lite",
+    "sourceUrl": "https://github.com/adamff-dev/twitch-lite-webos",
+    "ipkUrl": "https://github.com/adamff-dev/twitch-lite-webos/releases/download/v1.5.0/com.twitchlite.app_1.5.0_all.ipk",
+    "ipkHash": {
+     "sha256": "e9e11e6dfcb0cb917da3a5523b88f8bfa52f54c2f541bd2f52a6ff08df5f4e5e"
+    },
+    "ipkSize": 118258,
+    "iconUri": "icons/com.twitchlite.app.png"
+   },
+   "iconUri": "icons/com.twitchlite.app.png"
+  },
+  {
+   "id": "dev.rustylight.client",
+   "title": "Rustylight",
+   "shortDescription": "GameStream client for Windows, macOS, Android, Android TV and LG TVs, built in Rust. Pairs with Rustyshine and Sunshine. GPL-3.0.",
+   "category": "game",
+   "manifest": {
+    "id": "dev.rustylight.client",
+    "version": "1.12.1",
+    "type": "web",
+    "title": "Rustylight",
+    "sourceUrl": "https://github.com/affectman/rustylight",
+    "ipkUrl": "https://github.com/affectman/rustylight/releases/download/v1.12.1/Rustylight-lg-webos-arm.ipk",
+    "ipkHash": {
+     "sha256": "e4082bb2de105a9d4502e1074f33a76c2a154bd4214ddb1fe4052dca1c3590ba"
+    },
+    "ipkSize": 10824500,
+    "iconUri": "icons/dev.rustylight.client.png"
+   },
+   "iconUri": "icons/dev.rustylight.client.png"
+  },
+  {
+   "id": "com.hasasneh.quran",
+   "title": "القرآن الكريم",
+   "shortDescription": "القرآن الكريم — listen to 240+ reciters on Android, Mac and LG TV",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.hasasneh.quran",
+    "version": "1.6.0",
+    "type": "web",
+    "title": "القرآن الكريم",
+    "sourceUrl": "https://github.com/Ahmad-Hasasneh/quran-app",
+    "ipkUrl": "https://github.com/Ahmad-Hasasneh/quran-app/releases/download/v1.6.0/com.hasasneh.quran_1.6.0_all.ipk",
+    "ipkHash": {
+     "sha256": "c5f3ab3870fd79a1fbe6ad7f2b1ccb08367fc5b864dd29604696e5652c57f9d3"
+    },
+    "ipkSize": 41108,
+    "iconUri": "icons/com.hasasneh.quran.png"
+   },
+   "iconUri": "icons/com.hasasneh.quran.png"
+  },
+  {
+   "id": "tv.afnon.launcher",
+   "title": "Afnon LG",
+   "shortDescription": "⁧أفنون: الصلاة والأذان شاشةً رئيسية لتلفاز LG‏ · Afnon LG: prayer times, adhan, Qibla and Quran radio as the Home screen of a rooted LG webOS TV‎⁩",
+   "category": "launcher",
+   "manifest": {
+    "id": "tv.afnon.launcher",
+    "version": "1.6.1",
+    "type": "web",
+    "title": "Afnon LG",
+    "sourceUrl": "https://github.com/alequab/afnon-lg",
+    "ipkUrl": "https://github.com/alequab/afnon-lg/releases/download/v1.6.1/tv.afnon.launcher_1.6.1_all.ipk",
+    "ipkHash": {
+     "sha256": "c6995e5d140e44d3319f85ec648bd31bc16c18a01f4260990e7323550f0c3676"
+    },
+    "ipkSize": 996522,
+    "rootRequired": true,
+    "iconUri": "icons/tv.afnon.launcher.png"
+   },
+   "iconUri": "icons/tv.afnon.launcher.png"
+  },
+  {
+   "id": "tv.afnon.lg",
+   "title": "Afnon LG Lite",
+   "shortDescription": "⁧أفنون إل جي لايت: يوم الصلاة على تلفازك‏ · Afnon LG Lite: the prayer day on an LG webOS TV from the LG Content Store - the next prayer in a mihrab arch, offline prayer times, Qibla, the adhan, reminders and Quran radio‎⁩",
+   "category": "launcher",
+   "manifest": {
+    "id": "tv.afnon.lg",
+    "version": "1.0.2",
+    "type": "web",
+    "title": "Afnon LG Lite",
+    "sourceUrl": "https://github.com/alequab/afnon-webos",
+    "ipkUrl": "https://github.com/alequab/afnon-webos/releases/download/v1.0.2/tv.afnon.lg_1.0.2_all.ipk",
+    "ipkHash": {
+     "sha256": "ee81e7a5d12d093bfe110f0ecf4dd6a2423982cf0122da392d4246c52e5f54ba"
+    },
+    "ipkSize": 27406022,
+    "iconUri": "icons/tv.afnon.lg.png"
+   },
+   "iconUri": "icons/tv.afnon.lg.png"
+  },
+  {
+   "id": "com.github.alexforster.idlescreenoff",
+   "title": "Idle Screen Off",
+   "shortDescription": "Turns off a rooted LG webOS TV instead of starting the stock screensaver",
+   "category": "screensaver",
+   "manifest": {
+    "id": "com.github.alexforster.idlescreenoff",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Idle Screen Off",
+    "sourceUrl": "https://github.com/alexforster/webos-idle-screen-off",
+    "ipkUrl": "https://github.com/alexforster/webos-idle-screen-off/releases/download/v1.0.0/com.github.alexforster.idlescreenoff_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "8bf01f66321311d1057640c1b5873769d91b3b8732c997495bb25ffff611e3b3"
+    },
+    "ipkSize": 42904,
+    "rootRequired": true,
+    "iconUri": "icons/com.github.alexforster.idlescreenoff.png"
+   },
+   "iconUri": "icons/com.github.alexforster.idlescreenoff.png"
+  },
+  {
+   "id": "com.alii.ambient",
+   "title": "Ambient",
+   "shortDescription": "Free apps that give old LG webOS TVs a second life, with a spare Android phone as the helper: player, files and reader, Persian calendar, weather, screen time, ambient sounds and more.",
+   "category": "screensaver",
+   "manifest": {
+    "id": "com.alii.ambient",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Ambient",
+    "sourceUrl": "https://github.com/aliihjt/4lii-tv",
+    "ipkUrl": "https://github.com/aliihjt/4lii-tv/releases/download/v1.0.0/com.alii.ambient_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "71cf761f625c0ec2675809417bb45e7765380043bde42ac762bf10df47f9a164"
+    },
+    "ipkSize": 10400908,
+    "rootRequired": false,
+    "iconUri": "icons/com.alii.ambient.png"
+   },
+   "iconUri": "icons/com.alii.ambient.png"
+  },
+  {
+   "id": "com.manara.tv",
+   "title": "Manara Player for IPTV",
+   "shortDescription": "Manara Player for IPTV: a player for your own IPTV subscriptions on Windows, Android and LG webOS. No channels or subscriptions included.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.manara.tv",
+    "version": "2.1.0",
+    "type": "web",
+    "title": "Manara Player for IPTV",
+    "sourceUrl": "https://github.com/alsrssai/manara-player-for-iptv",
+    "ipkUrl": "https://github.com/alsrssai/manara-player-for-iptv/releases/download/v2.1.0/com.manara.tv_2.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "00627e123766798d66d6b27b0c7801ade29283e2d8af15488752620a93a1686d"
+    },
+    "ipkSize": 2801800,
+    "iconUri": "icons/com.manara.tv.png"
+   },
+   "iconUri": "icons/com.manara.tv.png"
+  },
+  {
+   "id": "com.ammar027.lumen.gallery",
+   "title": "Lumen Gallery",
+   "shortDescription": "Lumen Gallery: an art-mode screensaver for LG webOS TVs (paintings and Islamic art in real-looking frames)",
+   "category": "screensaver",
+   "manifest": {
+    "id": "com.ammar027.lumen.gallery",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Lumen Gallery",
+    "sourceUrl": "https://github.com/ammar027/lumen-gallery-webos",
+    "ipkUrl": "https://github.com/ammar027/lumen-gallery-webos/releases/download/v1.0.1/com.ammar027.lumen.gallery_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "b43e9b318dc577d93ce56dc9d7612804139a9a6531860d5b7b8452878c56f0b2"
+    },
+    "ipkSize": 1300248,
+    "iconUri": "icons/com.ammar027.lumen.gallery.png"
+   },
+   "iconUri": "icons/com.ammar027.lumen.gallery.png"
+  },
+  {
+   "id": "com.xtrmiptv.app",
+   "title": "Xtream IPTV",
+   "shortDescription": "Xtream Codes client for Samsung Tizen, LG webOS, Android TV / Fire TV and Windows, macOS and Linux",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.xtrmiptv.app",
+    "version": "5.5.2",
+    "type": "web",
+    "title": "Xtream IPTV",
+    "sourceUrl": "https://github.com/andreadegiovine/xtream-iptv-client",
+    "ipkUrl": "https://github.com/andreadegiovine/xtream-iptv-client/releases/download/v5.5.2/xtream-iptv-5.5.2_webos.ipk",
+    "ipkHash": {
+     "sha256": "36e6f7b45be6a9157280d4b713236b23308198cb19fd42fbde4a864a1c32de9c"
+    },
+    "ipkSize": 595638,
+    "iconUri": "icons/com.xtrmiptv.app.png"
+   },
+   "iconUri": "icons/com.xtrmiptv.app.png"
+  },
+  {
+   "id": "io.github.andreswhr.octane.kick",
+   "title": "Octane for Kick",
+   "shortDescription": "Octane for Kick: native Kick client for LG webOS TVs (Rust, SDL2, GLES2)",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.andreswhr.octane.kick",
+    "version": "0.3.0",
+    "type": "web",
+    "title": "Octane for Kick",
+    "sourceUrl": "https://github.com/andreswhr/octane-kick",
+    "ipkUrl": "https://github.com/andreswhr/octane-kick/releases/download/v0.3.0/io.github.andreswhr.octane.kick_0.3.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "bee515776c71657808eb52e2f07c46beafc41e2a7b476ea47d9fa82ea1430574"
+    },
+    "ipkSize": 2224450,
+    "iconUri": "icons/io.github.andreswhr.octane.kick.png"
+   },
+   "iconUri": "icons/io.github.andreswhr.octane.kick.png"
+  },
+  {
+   "id": "io.github.andreswhr.octane.twitch",
+   "title": "Octane for Twitch",
+   "shortDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.andreswhr.octane.twitch",
+    "version": "0.7.1",
+    "type": "web",
+    "title": "Octane for Twitch",
+    "sourceUrl": "https://github.com/andreswhr/octane-twitch",
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.7.1/io.github.andreswhr.octane.twitch_0.7.1_arm.ipk",
+    "ipkHash": {
+     "sha256": "70f004d93490f16ad39ed6a9c50e6b88a4eb0df2972bcca5d08ab87e7fdde76a"
+    },
+    "ipkSize": 2377482,
+    "iconUri": "icons/io.github.andreswhr.octane.twitch.png"
+   },
+   "iconUri": "icons/io.github.andreswhr.octane.twitch.png"
+  },
+  {
+   "id": "com.magness.dispatcharrtv",
+   "title": "Dispatcharr TV",
+   "shortDescription": "Native Dispatcharr IPTV client for webOS TVs",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.magness.dispatcharrtv",
+    "version": "0.2.2",
+    "type": "web",
+    "title": "Dispatcharr TV",
+    "sourceUrl": "https://github.com/andrewmagness/webos-dispatcharr",
+    "ipkUrl": "https://github.com/andrewmagness/webos-dispatcharr/releases/download/v0.2.2/com.magness.dispatcharrtv_0.2.2_arm.ipk",
+    "ipkHash": {
+     "sha256": "ef681b5ad04d734b6cbcfd19ca57b437c295c841bd015f60ba1e1d13a286ea71"
+    },
+    "ipkSize": 15809962,
+    "iconUri": "icons/com.magness.dispatcharrtv.png"
+   },
+   "iconUri": "icons/com.magness.dispatcharrtv.png"
+  },
+  {
+   "id": "ru.e2tv.webos",
+   "title": "Enigma TV",
+   "shortDescription": "Enigma TV для телевизоров LG webOS. IPTV-плеер со скинами Enigma2, архивом, телепрограммой и управлением Magic Remote.",
+   "category": "streaming",
+   "manifest": {
+    "id": "ru.e2tv.webos",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Enigma TV",
+    "sourceUrl": "https://github.com/andrey-vasin/EnigmaTV-WebOS",
+    "ipkUrl": "https://github.com/andrey-vasin/EnigmaTV-WebOS/releases/download/v1.0.0/ru.e2tv.webos_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "9c5379ffaf24f382ef1cce09273a2f829fe98829a6d6308a8a801c20efcd6a19"
+    },
+    "ipkSize": 23579466,
+    "rootRequired": false,
+    "iconUri": "icons/ru.e2tv.webos.png"
+   },
+   "iconUri": "icons/ru.e2tv.webos.png"
+  },
+  {
+   "id": "com.codex.jtvwebos",
+   "title": "JTV for webOS",
+   "shortDescription": "Unofficial JioTV app for LG webOS Smart TVs. Remote-friendly live TV playback, HLS/DASH support, and Developer Mode installation guides. Requires a compatible Jio account and subscription. Not affiliated with Jio or LG.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.codex.jtvwebos",
+    "version": "0.4.1",
+    "type": "web",
+    "title": "JTV for webOS",
+    "sourceUrl": "https://github.com/andromyth/jiotv-lg-webos",
+    "ipkUrl": "https://github.com/andromyth/jiotv-lg-webos/releases/download/v0.4.1/com.codex.jtvwebos_0.4.1_all.ipk",
+    "ipkHash": {
+     "sha256": "bc742068011eb36d67c5a0ab5142b9fcd2d97f2d2eb11ca8eadbfb046145ad4f"
+    },
+    "ipkSize": 295462,
+    "iconUri": "icons/com.codex.jtvwebos.png"
+   },
+   "iconUri": "icons/com.codex.jtvwebos.png"
+  },
+  {
+   "id": "com.homebrew.tiktok",
+   "title": "TikTok",
+   "shortDescription": "webos, lg-tv, homebrew, tiktok",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.homebrew.tiktok",
+    "version": "2.7.0",
+    "type": "web",
+    "title": "TikTok",
+    "sourceUrl": "https://github.com/aningako/tiktok-webos",
+    "ipkUrl": "https://github.com/aningako/tiktok-webos/releases/download/v2.7.0/com.homebrew.tiktok_2.7.0_all.ipk",
+    "ipkHash": {
+     "sha256": "c743bdf9d87421a03fe20b8c51c261ce6f9461c0872410f63c52243baa030b8b"
+    },
+    "ipkSize": 38722,
+    "rootRequired": false,
+    "iconUri": "icons/com.homebrew.tiktok.png"
+   },
+   "iconUri": "icons/com.homebrew.tiktok.png"
+  },
+  {
+   "id": "io.github.axellaffite.openhome",
+   "title": "OpenHome",
+   "shortDescription": "A home screen for rooted LG webOS TVs, with the TV's own hidden settings built in",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.axellaffite.openhome",
+    "version": "1.4.17",
+    "type": "web",
+    "title": "OpenHome",
+    "sourceUrl": "https://github.com/axellaffite/openhome-webos",
+    "ipkUrl": "https://github.com/axellaffite/openhome-webos/releases/download/v1.4.17/io.github.axellaffite.openhome_1.4.17_all.ipk",
+    "ipkHash": {
+     "sha256": "18a907c0ece3470b6318b657180a8bd3b82cda2cc1ae30d4776df85c4f48082a"
+    },
+    "ipkSize": 32562008,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.axellaffite.openhome.png"
+   },
+   "iconUri": "icons/io.github.axellaffite.openhome.png"
+  },
+  {
+   "id": "com.rgbtv.app",
+   "title": "RGBTv",
+   "shortDescription": "RGBTv — IPTV player for LG webOS TVs (Xtream Codes / Stalker Portal / M3U) with Android, Windows and Xbox ports",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.rgbtv.app",
+    "version": "2.1.3",
+    "type": "web",
+    "title": "RGBTv",
+    "sourceUrl": "https://github.com/bahaeddineragueb-oss/RGBTv",
+    "ipkUrl": "https://github.com/bahaeddineragueb-oss/RGBTv/releases/download/v2.1.3/RGBTv_v2.1.3.ipk",
+    "ipkHash": {
+     "sha256": "3b90ea51b980ec10d420678272c101f96429b45f0efb8b1452786d4081d13184"
+    },
+    "ipkSize": 249634,
+    "iconUri": "icons/com.rgbtv.app.png"
+   },
+   "iconUri": "icons/com.rgbtv.app.png"
+  },
+  {
+   "id": "io.github.ballslober.opticraft",
+   "title": "OptiCraft webOS",
+   "shortDescription": "opticraft port to webos blud",
+   "category": "game",
+   "manifest": {
+    "id": "io.github.ballslober.opticraft",
+    "version": "1.2.5",
+    "type": "web",
+    "title": "OptiCraft webOS",
+    "sourceUrl": "https://github.com/ballslober12/OptiCraftWebosEdition",
+    "ipkUrl": "https://github.com/ballslober12/OptiCraftWebosEdition/releases/download/zlibiiiiidor/io.github.ballslober.opticraft_1.2.5_arm.ipk",
+    "ipkHash": {
+     "sha256": "3d397cb602e467d6c4c39b1082b641b40ff11dd64caf30caad64dd96603336fe"
+    },
+    "ipkSize": 2859264,
+    "iconUri": "icons/io.github.ballslober.opticraft.png"
+   },
+   "iconUri": "icons/io.github.ballslober.opticraft.png"
+  },
+  {
+   "id": "com.alex.ggforlg",
+   "title": "GG for LG",
+   "shortDescription": "Неофициальный клиент GoodGame.ru для телевизоров LG webOS: прямые трансляции, избранное и восстановление HLS",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.alex.ggforlg",
+    "version": "2.2.5",
+    "type": "web",
+    "title": "GG for LG",
+    "sourceUrl": "https://github.com/Bargus7777/GG-for-LG",
+    "ipkUrl": "https://github.com/Bargus7777/GG-for-LG/releases/download/v2.2.5/ggforlg_2.2.5.ipk",
+    "ipkHash": {
+     "sha256": "5bbe0d3180b52cb9a74b68ce3f2937a3422e7579558bf5c81729ffdaf54794ae"
+    },
+    "ipkSize": 1469304,
+    "iconUri": "icons/com.alex.ggforlg.png"
+   },
+   "iconUri": "icons/com.alex.ggforlg.png"
+  },
+  {
+   "id": "io.github.betterstremio.origin",
+   "title": "Origin",
+   "shortDescription": "Fast, native app for Stremio and Nuvio, with personal recommendations. For LG webOS, Android TV, Windows, Mac and more.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.betterstremio.origin",
+    "version": "3.3.17",
+    "type": "web",
+    "title": "Origin",
+    "sourceUrl": "https://github.com/betterstremio/origin",
+    "ipkUrl": "https://github.com/betterstremio/origin/releases/download/v3.3.17/io.github.betterstremio.origin_3.3.17_arm.ipk",
+    "ipkHash": {
+     "sha256": "b178cd0ecf59b70e1db8bd09e823b1d7a79e2d2c075afb29e5c406e1c81873da"
+    },
+    "ipkSize": 7417958,
+    "rootRequired": false,
+    "iconUri": "icons/io.github.betterstremio.origin.png"
+   },
+   "iconUri": "icons/io.github.betterstremio.origin.png"
+  },
+  {
+   "id": "com.bilal.sade",
+   "title": "Sade",
+   "shortDescription": "Rootlu LG webOS TV'ler için sade bir ana ekran (launcher): widget'lar, HOME tuşu servisi, adım adım kalıcı root ve kurulum rehberi.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.bilal.sade",
+    "version": "2.20.2",
+    "type": "web",
+    "title": "Sade",
+    "sourceUrl": "https://github.com/bilalkan/webos-sade",
+    "ipkUrl": "https://github.com/bilalkan/webos-sade/releases/download/v2.20.2/com.bilal.sade_2.20.2_all.ipk",
+    "ipkHash": {
+     "sha256": "b63290dae509d3e1d1a1bffde84fc8e5fc321edac423cfde00a532233cc4c80e"
+    },
+    "ipkSize": 99766,
+    "rootRequired": true,
+    "iconUri": "icons/com.bilal.sade.png"
+   },
+   "iconUri": "icons/com.bilal.sade.png"
+  },
+  {
+   "id": "org.ytaf.compatlauncher",
+   "title": "YouTube AdFree Compat",
+   "shortDescription": "Experimental compatibility patch for YouTube AdFree v0.5.3 on LG webOS 1/2. Tested on webOS 1.4 with working settings menu and ad blocking. Includes source patch, diagnostics, and test installer.",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.ytaf.compatlauncher",
+    "version": "0.1.2",
+    "type": "web",
+    "title": "YouTube AdFree Compat",
+    "sourceUrl": "https://github.com/brittenpoon/youtube-webos1-compat",
+    "ipkUrl": "https://github.com/brittenpoon/youtube-webos1-compat/releases/download/v0.5.3-devmode.1/org.ytaf.compatlauncher_0.1.2_all.ipk",
+    "ipkHash": {
+     "sha256": "9b5d3f44a9d055d840be42dff1bdcde7a1f76d36cb3619cb61007cb7a9900f8e"
+    },
+    "ipkSize": 3986,
+    "iconUri": "icons/org.ytaf.compatlauncher.png"
+   },
+   "iconUri": "icons/org.ytaf.compatlauncher.png"
+  },
+  {
+   "id": "mx.teleretro",
+   "title": "TeleRetro",
+   "shortDescription": "Tu propia tele: tus canales de YouTube y tus videos, con tus propios cortes",
+   "category": "streaming",
+   "manifest": {
+    "id": "mx.teleretro",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "TeleRetro",
+    "sourceUrl": "https://github.com/Brody730/TeleRetro",
+    "ipkUrl": "https://github.com/Brody730/TeleRetro/releases/download/v1.2.0/TeleRetro-lg.ipk",
+    "ipkHash": {
+     "sha256": "d5768ab5495ca191bdd3e6846fdb75c649c8d0aa885d0af28b84f149af7a0089"
+    },
+    "ipkSize": 30384,
+    "iconUri": "icons/mx.teleretro.png"
+   },
+   "iconUri": "icons/mx.teleretro.png"
+  },
+  {
+   "id": "com.cmiguel.perimeter",
+   "title": "Perimeter",
+   "shortDescription": "Watch live Tapo camera feeds on a rooted LG webOS TV",
+   "category": "utility",
+   "manifest": {
+    "id": "com.cmiguel.perimeter",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Perimeter",
+    "sourceUrl": "https://github.com/ByteThis/webos-tapo-camera",
+    "ipkUrl": "https://github.com/ByteThis/webos-tapo-camera/releases/download/v1.0.0/com.cmiguel.perimeter_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f44b5bc89dc8005af6b37ecca886f248475330d28fafca600a65fffcc6a27480"
+    },
+    "ipkSize": 7900892,
+    "rootRequired": true,
+    "iconUri": "icons/com.cmiguel.perimeter.png"
+   },
+   "iconUri": "icons/com.cmiguel.perimeter.png"
+  },
+  {
+   "id": "io.github.casualculated.hdmiscaler",
+   "title": "HDMI Scaler",
+   "shortDescription": "webos-hdmi-scaler",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.casualculated.hdmiscaler",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "HDMI Scaler",
+    "sourceUrl": "https://github.com/casualculated/webos-hdmi-scaler",
+    "ipkUrl": "https://github.com/casualculated/webos-hdmi-scaler/releases/download/v0.1.0/io.github.casualculated.hdmiscaler_0.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "208c8b564770d02a3cb0903593574e27b2fdb9cf9f7c86b4b1a2bd1ac345ca0a"
+    },
+    "ipkSize": 10262,
+    "iconUri": "icons/io.github.casualculated.hdmiscaler.png"
+   },
+   "iconUri": "icons/io.github.casualculated.hdmiscaler.png"
+  },
+  {
+   "id": "com.ataman.udemyviewer",
+   "title": "Udemy Viewer",
+   "shortDescription": "Personal webOS hosted-app launcher for Udemy",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.ataman.udemyviewer",
+    "version": "0.1.1",
+    "type": "web",
+    "title": "Udemy Viewer",
+    "sourceUrl": "https://github.com/cAtaman/udemy-webos-viewer",
+    "ipkUrl": "https://github.com/cAtaman/udemy-webos-viewer/releases/download/v0.1.1/com.ataman.udemyviewer_0.1.1_all.ipk",
+    "ipkHash": {
+     "sha256": "bc8bda079142c6108d5d815a6d01cd09e058cbfc12034c9319bba7b0408f23d1"
+    },
+    "ipkSize": 3514,
+    "iconUri": "icons/com.ataman.udemyviewer.png"
+   },
+   "iconUri": "icons/com.ataman.udemyviewer.png"
+  },
+  {
+   "id": "com.freehome.tv",
+   "title": "FreeHome TV",
+   "shortDescription": "A quiet, ad-free home screen for LG webOS and Samsung Tizen TVs. Your apps, your background, fully customizable.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.freehome.tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "FreeHome TV",
+    "sourceUrl": "https://github.com/cayetanogros/freehome-tv",
+    "ipkUrl": "https://github.com/cayetanogros/freehome-tv/releases/download/v1.0.0/com.freehome.tv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "2b6e10362e3ab293b1b5635a854a6caee688772966fd8d1b54e1c2d2c9145f7d"
+    },
+    "ipkSize": 133204542,
+    "iconUri": "icons/com.freehome.tv.png"
+   },
+   "iconUri": "icons/com.freehome.tv.png"
+  },
+  {
+   "id": "org.iptvplayer.app",
+   "title": "IPTV Player",
+   "shortDescription": "IPTV-Player fuer gerootete LG-Fernseher (webOS 4.x): M3U, XMLTV-EPG und Enigma2/OpenWebif (VU+, Dreambox)",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.iptvplayer.app",
+    "version": "1.3.0",
+    "type": "web",
+    "title": "IPTV Player",
+    "sourceUrl": "https://github.com/cg089/webos-iptv-player",
+    "ipkUrl": "https://github.com/cg089/webos-iptv-player/releases/download/v1.3.0/org.iptvplayer.app_1.3.0_all.ipk",
+    "ipkHash": {
+     "sha256": "9691ad16d7b6d79d437b7d503cb2762b7dfa532ef95e54677d3ab518c01ae508"
+    },
+    "ipkSize": 59160,
+    "rootRequired": true,
+    "iconUri": "icons/org.iptvplayer.app.png"
+   },
+   "iconUri": "icons/org.iptvplayer.app.png"
+  },
+  {
+   "id": "org.ivanafin.app",
+   "title": "IvanaFin",
+   "shortDescription": "IvanaFin: a Jellyfin app for Samsung (Tizen), LG (webOS) and Android TV / Fire TV, plus the same look for Jellyfin web",
+   "category": "homemedia",
+   "manifest": {
+    "id": "org.ivanafin.app",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "IvanaFin",
+    "sourceUrl": "https://github.com/CHAD2BAD/IvanaFin-TV",
+    "ipkUrl": "https://github.com/CHAD2BAD/IvanaFin-TV/releases/download/v1.0.0/IvanaFin.ipk",
+    "ipkHash": {
+     "sha256": "d4d45d9339cee5dc1df3918177dc2d92b17aa373a7bbb8bce9ed2f8dcf4f08e1"
+    },
+    "ipkSize": 470312,
+    "iconUri": "icons/org.ivanafin.app.png"
+   },
+   "iconUri": "icons/org.ivanafin.app.png"
+  },
+  {
+   "id": "com.giantbomb.tv.webos",
+   "title": "Giant Bomb TV",
+   "shortDescription": "Unofficial LG webOS TV app for watching Giant Bomb videos. Sister project to GiantBombTV (Android).",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.giantbomb.tv.webos",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Giant Bomb TV",
+    "sourceUrl": "https://github.com/Clinteastman/GiantBombLGTV",
+    "ipkUrl": "https://github.com/Clinteastman/GiantBombLGTV/releases/download/v1.0.0/com.giantbomb.tv.webos_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f78762a5e30b823658104cb0230c8252b7fa7fcdf21d1770f5b3c867672d72d9"
+    },
+    "ipkSize": 372872,
+    "iconUri": "icons/com.giantbomb.tv.webos.png"
+   },
+   "iconUri": "icons/com.giantbomb.tv.webos.png"
+  },
+  {
+   "id": "com.finesse.tv",
+   "title": "Finesse",
+   "shortDescription": "Your own streaming service: Jellyfin, the *arr apps, Usenet and a VPN, installed and looked after for you. Web, phones, TVs and Android Auto. Windows, Linux and NAS.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.finesse.tv",
+    "version": "3.3.4",
+    "type": "web",
+    "title": "Finesse",
+    "sourceUrl": "https://github.com/CoffeeCC/finesse",
+    "ipkUrl": "https://github.com/CoffeeCC/finesse/releases/download/v3.3.4/com.finesse.tv_3.3.4_all.ipk",
+    "ipkHash": {
+     "sha256": "f3eefdefaa61758e29f72ef94d60fe1b77ef958bac73a58ecdc916c34202348a"
+    },
+    "ipkSize": 942110,
+    "rootRequired": false,
+    "iconUri": "icons/com.finesse.tv.png"
+   },
+   "iconUri": "icons/com.finesse.tv.png"
+  },
+  {
+   "id": "com.ting.cast",
+   "title": "投屏接收",
+   "shortDescription": "Rust port of webos-cast-receiver: DLNA MediaRenderer relaying casts to an LG webOS TV app (5 MB scratch image)",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.ting.cast",
+    "version": "0.2.3",
+    "type": "web",
+    "title": "投屏接收",
+    "sourceUrl": "https://github.com/coomteng/webos-cast-receiver-rs",
+    "ipkUrl": "https://github.com/coomteng/webos-cast-receiver-rs/releases/download/v0.2.4/com.ting.cast_0.2.3_all.ipk",
+    "ipkHash": {
+     "sha256": "b42fb9ce6ca047bfe3602d6ff427ddc2beed54d44a21a1c874bcfa211aa4fc24"
+    },
+    "ipkSize": 37110,
+    "iconUri": "icons/com.ting.cast.png"
+   },
+   "iconUri": "icons/com.ting.cast.png"
+  },
+  {
+   "id": "io.github.craigjduffy.lantern",
+   "title": "Lantern",
+   "shortDescription": "WebDAV media player for LG webOS TVs: your films and shows with posters, resume, skip intro and subtitles, in 4K HDR, Dolby Vision and Atmos.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "io.github.craigjduffy.lantern",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Lantern",
+    "sourceUrl": "https://github.com/CraigJDuffy/lantern",
+    "ipkUrl": "https://github.com/CraigJDuffy/lantern/releases/download/v1.0.1/io.github.craigjduffy.lantern_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "5f449995c48c4e30149b78980197d1da6cb8411df293b292a62cb7421a939dd7"
+    },
+    "ipkSize": 2098118,
+    "iconUri": "icons/io.github.craigjduffy.lantern.png"
+   },
+   "iconUri": "icons/io.github.craigjduffy.lantern.png"
+  },
+  {
+   "id": "com.github.danlflh.uxplaywebos",
+   "title": "UxPlay webOS",
+   "shortDescription": "Experimental native AirPlay mirroring receiver for rooted LG webOS TVs.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.github.danlflh.uxplaywebos",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "UxPlay webOS",
+    "sourceUrl": "https://github.com/danlflh/uxplay-webos",
+    "ipkUrl": "https://github.com/danlflh/uxplay-webos/releases/download/v0.1.0/com.github.danlflh.uxplaywebos_0.1.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "f2a2a96f962680f79ea19ede8860614ad72b0781c65f23d47a198ed16c91f04f"
+    },
+    "ipkSize": 2645506,
+    "rootRequired": true,
+    "iconUri": "icons/com.github.danlflh.uxplaywebos.png"
+   },
+   "iconUri": "icons/com.github.danlflh.uxplaywebos.png"
+  },
+  {
+   "id": "org.synnc.sonosvolume",
+   "title": "Sonos Volume Overlay",
+   "shortDescription": "",
+   "category": "system",
+   "manifest": {
+    "id": "org.synnc.sonosvolume",
+    "version": "2.1.1",
+    "type": "web",
+    "title": "Sonos Volume Overlay",
+    "sourceUrl": "https://github.com/dariofrf/sonos-volume-overlay",
+    "ipkUrl": "https://github.com/dariofrf/sonos-volume-overlay/releases/download/v2.1.1/org.synnc.sonosvolume_2.1.1_all.ipk",
+    "ipkHash": {
+     "sha256": "8b2e8569cd1584a3fe5ad4a445f6a3b5658532dd0a2578a9ce91ac080795debb"
+    },
+    "ipkSize": 17790,
+    "iconUri": "icons/org.synnc.sonosvolume.png"
+   },
+   "iconUri": "icons/org.synnc.sonosvolume.png"
+  },
+  {
+   "id": "com.lhmc.mediacentre",
+   "title": "LHMC",
+   "shortDescription": "🎬 100 % lokaler Rust Media-Server für Filme, Serien, Anime, Musik, E-Books, Hörbücher & Kamera-RAW-Fotos – mit nativer Tray-App, Desktop-Hub, Android-APK & LG webOS Smart-TV-App",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.lhmc.mediacentre",
+    "version": "0.0.6",
+    "type": "web",
+    "title": "LHMC",
+    "sourceUrl": "https://github.com/DaWasteh/LHMC-Local-Host-Media-Centre",
+    "ipkUrl": "https://github.com/DaWasteh/LHMC-Local-Host-Media-Centre/releases/download/v0.0.6/com.lhmc.mediacentre_0.0.6_all.ipk",
+    "ipkHash": {
+     "sha256": "9d1bfd1c85b3ce3804aea999c999df49cd708a67813e82e2308cad40baec1326"
+    },
+    "ipkSize": 23962,
+    "iconUri": "icons/com.lhmc.mediacentre.png"
+   },
+   "iconUri": "icons/com.lhmc.mediacentre.png"
+  },
+  {
+   "id": "org.homebrew.ipkinstaller",
+   "title": "Ipk Installer",
+   "shortDescription": "",
+   "category": "utility",
+   "manifest": {
+    "id": "org.homebrew.ipkinstaller",
+    "version": "1.1.1",
+    "type": "web",
+    "title": "Ipk Installer",
+    "sourceUrl": "https://github.com/Decayingfishi/IpkInstallerWebOS",
+    "ipkUrl": "https://github.com/Decayingfishi/IpkInstallerWebOS/releases/download/Release/org.homebrew.ipkinstaller_1.1.1_all.ipk",
+    "ipkHash": {
+     "sha256": "6f81387e91a7a5be86e48437fabfd5dc0925811d79d2ee097e8609fceeda2aed"
+    },
+    "ipkSize": 62592,
+    "iconUri": "icons/org.homebrew.ipkinstaller.png"
+   },
+   "iconUri": "icons/org.homebrew.ipkinstaller.png"
+  },
+  {
+   "id": "com.dedmen7.orbisiptv",
+   "title": "SIERUS",
+   "shortDescription": "SIERUS • Open-source Rust IPTV player for LG webOS and browsers, with a Samsung Tizen developer preview. Live TV, radio, movies, series and subtitles.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.dedmen7.orbisiptv",
+    "version": "0.1.126",
+    "type": "web",
+    "title": "SIERUS",
+    "sourceUrl": "https://github.com/dedmen7/webos-iptv-rs",
+    "ipkUrl": "https://github.com/dedmen7/webos-iptv-rs/releases/download/v0.1.126/com.dedmen7.orbisiptv_0.1.126_all.ipk",
+    "ipkHash": {
+     "sha256": "1b3118b132066b93aad3b85f9217844f6727c7ee123fb527ba7b60354e98c2da"
+    },
+    "ipkSize": 2445838,
+    "iconUri": "icons/com.dedmen7.orbisiptv.png"
+   },
+   "iconUri": "icons/com.dedmen7.orbisiptv.png"
+  },
+  {
+   "id": "com.github.depius.uxphotos",
+   "title": "UxPhotos",
+   "shortDescription": "An independent, native Synology Photos client for LG webOS televisions. Built in Rust, with hardware acceleration, 13 languages, and no telemetry.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.github.depius.uxphotos",
+    "version": "1.0.30",
+    "type": "web",
+    "title": "UxPhotos",
+    "sourceUrl": "https://github.com/depius/uxphotos-webos",
+    "ipkUrl": "https://github.com/depius/uxphotos-webos/releases/download/v1.0.30/com.github.depius.uxphotos_1.0.30_arm.ipk",
+    "ipkHash": {
+     "sha256": "7696720340fcc067e8de6b3776285d6c43dfac56ae71e0cf4db35b30ca3617d4"
+    },
+    "ipkSize": 8338644,
+    "iconUri": "icons/com.github.depius.uxphotos.png"
+   },
+   "iconUri": "icons/com.github.depius.uxphotos.png"
+  },
+  {
+   "id": "io.github.diederiki.ridge",
+   "title": "Ridge for Proton VPN",
+   "shortDescription": "Independent Proton VPN client for rooted LG webOS TVs. Switch WireGuard servers with your remote, pin favorites, compare latency and see live stats. Includes optional auto-reconnect, a route-based kill switch and auto-connect.",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.diederiki.ridge",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Ridge for Proton VPN",
+    "sourceUrl": "https://github.com/Diederiki/ridge-webos",
+    "ipkUrl": "https://github.com/Diederiki/ridge-webos/releases/download/v1.2.0/io.github.diederiki.ridge_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "6c1823a599aca30e364fd72b48d990fd7d12cd8f9e4ac67765b6d8025e55801b"
+    },
+    "ipkSize": 2052320,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.diederiki.ridge.png"
+   },
+   "iconUri": "icons/io.github.diederiki.ridge.png"
+  },
+  {
+   "id": "com.dorp.tiktok.tv",
+   "title": "TikTok",
+   "shortDescription": "",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.dorp.tiktok.tv",
+    "version": "1.3.0",
+    "type": "web",
+    "title": "TikTok",
+    "sourceUrl": "https://github.com/dor2500/tiktok-webos-tv",
+    "ipkUrl": "https://github.com/dor2500/tiktok-webos-tv/releases/download/v1.3.0/com.dorp.tiktok.tv_1.3.0_all.ipk",
+    "ipkHash": {
+     "sha256": "575e35e910528ab4322bc4edc0081aad65506f089e969320ab587c0a05b7d178"
+    },
+    "ipkSize": 62198,
+    "iconUri": "icons/com.dorp.tiktok.tv.png"
+   },
+   "iconUri": "icons/com.dorp.tiktok.tv.png"
+  },
+  {
+   "id": "com.home.go2rtcviewer",
+   "title": "go2rtc Viewer",
+   "shortDescription": "Lightweight webOS app (.ipk) for LG OLED TVs to monitor IP cameras via go2rtc. Features IP setup screen, auto-discovery of streams, remote navigation, and performance optimization (MSE lazy loading & JPEG snapshots).",
+   "category": "utility",
+   "manifest": {
+    "id": "com.home.go2rtcviewer",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "go2rtc Viewer",
+    "sourceUrl": "https://github.com/DriftEngineer/go2rtc-webos-viewer",
+    "ipkUrl": "https://github.com/DriftEngineer/go2rtc-webos-viewer/releases/download/webos/com.home.go2rtcviewer_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "7804e307e4f71e5c37419c3b4bcba504ec444a81c62576adf03c832f9341e081"
+    },
+    "ipkSize": 12374,
+    "iconUri": "icons/com.home.go2rtcviewer.png"
+   },
+   "iconUri": "icons/com.home.go2rtcviewer.png"
+  },
+  {
+   "id": "com.kinora.tv",
+   "title": "Kinora",
+   "shortDescription": "Self-hosted media server for movies, series, music and live TV, with ffmpeg transcoding to HLS, TMDB metadata, a web UI and Smart TV apps (Samsung Tizen, LG webOS, Android TV / Fire TV).",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.kinora.tv",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Kinora",
+    "sourceUrl": "https://github.com/dvaduva/kinora-mediaplayer",
+    "ipkUrl": "https://github.com/dvaduva/kinora-mediaplayer/releases/download/v0.2.0/com.kinora.tv_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f0866046bae153fd67741cbce00753c83344ea15d1bb7ae8b9ae525ef3517ae2"
+    },
+    "ipkSize": 45454,
+    "iconUri": "icons/com.kinora.tv.png"
+   },
+   "iconUri": "icons/com.kinora.tv.png"
+  },
+  {
+   "id": "com.twitchng.tv",
+   "title": "Twitch NG",
+   "shortDescription": "Community Twitch app for LG webOS TVs with optional pitch-preserving VOD playback speed control.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.twitchng.tv",
+    "version": "2.0.1",
+    "type": "web",
+    "title": "Twitch NG",
+    "sourceUrl": "https://github.com/emoorpheus/TwitchNG",
+    "ipkUrl": "https://github.com/emoorpheus/TwitchNG/releases/download/v2.0.1/com.twitchng.tv_2.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "4b400fb1e4a4e528949d219d390fa6bfd30efd3e98b8659aa1a3e9ae1a247def"
+    },
+    "ipkSize": 1309694,
+    "iconUri": "icons/com.twitchng.tv.png"
+   },
+   "iconUri": "icons/com.twitchng.tv.png"
+  },
+  {
+   "id": "youtube.nextgen",
+   "title": "YouTube Next-Gen",
+   "shortDescription": "YouTube Next-Gen for LG webOS TVs: ad blocking, SponsorBlock, Return YouTube Dislike, playback speed, and OLED mode.",
+   "category": "streaming",
+   "manifest": {
+    "id": "youtube.nextgen",
+    "version": "1.2.2",
+    "type": "web",
+    "title": "YouTube Next-Gen",
+    "sourceUrl": "https://github.com/emoorpheus/YoutubeNG",
+    "ipkUrl": "https://github.com/emoorpheus/YoutubeNG/releases/download/v1.2.2/youtube.nextgen_1.2.2_all.ipk",
+    "ipkHash": {
+     "sha256": "c0054b6c1d4b6853fa014afdd7a947aea217a27a55bffccb8dac343526fdbb2c"
+    },
+    "ipkSize": 129186,
+    "iconUri": "icons/youtube.nextgen.png"
+   },
+   "iconUri": "icons/youtube.nextgen.png"
+  },
+  {
+   "id": "io.github.ericschaal.prysm",
+   "title": "Prysm",
+   "shortDescription": "Real-time ambient lighting for WLED, powered by HDMI/USB video capture, video files, or webOS, with a web control panel and desktop preview.",
+   "category": "amblight",
+   "manifest": {
+    "id": "io.github.ericschaal.prysm",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Prysm",
+    "sourceUrl": "https://github.com/ericschaal/prysm",
+    "ipkUrl": "https://github.com/ericschaal/prysm/releases/download/v1.0.0/io.github.ericschaal.prysm-full_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "69d1f1e87fe60d5720efc25d8465f1e933e0b4147ef063aa02a372f197bd8629"
+    },
+    "ipkSize": 2497260,
+    "iconUri": "icons/io.github.ericschaal.prysm.png"
+   },
+   "iconUri": "icons/io.github.ericschaal.prysm.png"
+  },
+  {
+   "id": "tv.xptv.app",
+   "title": "XPTV",
+   "shortDescription": "Self-hosted live TV, films and shows from your own Xtream line. Hub in Docker, apps for web, Android, Android TV, iOS, macOS, LG and Samsung TVs.",
+   "category": "streaming",
+   "manifest": {
+    "id": "tv.xptv.app",
+    "version": "1.1.1",
+    "type": "web",
+    "title": "XPTV",
+    "sourceUrl": "https://github.com/eskwisit/xptv",
+    "ipkUrl": "https://github.com/eskwisit/xptv/releases/download/v1.1.1/xptv-1.1.1-lg.ipk",
+    "ipkHash": {
+     "sha256": "c9110786496d86809cb54a4a99c2050486e8358086150666275c045f0a9dbd7e"
+    },
+    "ipkSize": 554888,
+    "iconUri": "icons/tv.xptv.app.png"
+   },
+   "iconUri": "icons/tv.xptv.app.png"
+  },
+  {
+   "id": "com.mtnview.launcher",
+   "title": "mtnview",
+   "shortDescription": "Minimalist, ad-free home launcher for rooted LG webOS OLED TVs (forked from CleanFrame)",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.mtnview.launcher",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "mtnview",
+    "sourceUrl": "https://github.com/ethanimooney/mtnview",
+    "ipkUrl": "https://github.com/ethanimooney/mtnview/releases/download/v1.2.0/com.mtnview.launcher_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ed302ae5392acda54a244701c595532591b6b4c47d146f5ce9765e7127b0e8bc"
+    },
+    "ipkSize": 117600,
+    "rootRequired": true,
+    "iconUri": "icons/com.mtnview.launcher.png"
+   },
+   "iconUri": "icons/com.mtnview.launcher.png"
+  },
+  {
+   "id": "org.nightlightwebos.app",
+   "title": "NightLight",
+   "shortDescription": "webOS homebrew app for LG TVs that turns Eye Comfort Mode (blue light filter) on at sunset and off at sunrise, or at times you set.",
+   "category": "utility",
+   "manifest": {
+    "id": "org.nightlightwebos.app",
+    "version": "0.4.0",
+    "type": "web",
+    "title": "NightLight",
+    "sourceUrl": "https://github.com/evilbananas/nightlight-webos",
+    "ipkUrl": "https://github.com/evilbananas/nightlight-webos/releases/download/v0.4.0/org.nightlightwebos.app_0.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "58bb448251a4bd8eee5e6133cfab4874a9fb860293c56b7b5bfd1c941b131c8a"
+    },
+    "ipkSize": 3473222,
+    "rootRequired": true,
+    "iconUri": "icons/org.nightlightwebos.app.png"
+   },
+   "iconUri": "icons/org.nightlightwebos.app.png"
+  },
+  {
+   "id": "com.vision.launcher",
+   "title": "Vision",
+   "shortDescription": "Fast native home launcher for rooted LG webOS TVs: Rust + SDL2 + OpenGL ES, Home key takeover, Home Assistant, Plex, live TV",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.vision.launcher",
+    "version": "0.2.6",
+    "type": "web",
+    "title": "Vision",
+    "sourceUrl": "https://github.com/fatgue/lg-vision-launcher",
+    "ipkUrl": "https://github.com/fatgue/lg-vision-launcher/releases/download/v0.2.6/com.vision.launcher_0.2.6_arm.ipk",
+    "ipkHash": {
+     "sha256": "60d19a4482737f1da281b1591bd0ac9cff26fc82e49d75e1730412995f25090e"
+    },
+    "ipkSize": 4459722,
+    "rootRequired": true,
+    "iconUri": "icons/com.vision.launcher.png"
+   },
+   "iconUri": "icons/com.vision.launcher.png"
+  },
+  {
+   "id": "io.github.fernandofasolo.tvlivre",
+   "title": "TV Livre",
+   "shortDescription": "Kit aberto para deixar Smart TVs LG mais rápidas, sem anúncios e com mais privacidade (guia PT-BR, blocklists DNS, CLI e launcher)",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.fernandofasolo.tvlivre",
+    "version": "0.2.3",
+    "type": "web",
+    "title": "TV Livre",
+    "sourceUrl": "https://github.com/fernandofasolo/tv-livre",
+    "ipkUrl": "https://github.com/fernandofasolo/tv-livre/releases/download/v0.2.3/io.github.fernandofasolo.tvlivre_0.2.3_all.ipk",
+    "ipkHash": {
+     "sha256": "fa94db21f9f7b22c0e53ec793715f70f4d005751647dcce671889520e1cb98b3"
+    },
+    "ipkSize": 130812,
+    "iconUri": "icons/io.github.fernandofasolo.tvlivre.png"
+   },
+   "iconUri": "icons/io.github.fernandofasolo.tvlivre.png"
+  },
+  {
+   "id": "media.fliks.app",
+   "title": "Fliks",
+   "shortDescription": "Fliks is an open-source, self-hosted media server and library manager. It organizes and streams movies, TV shows, musics, books and comics.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "media.fliks.app",
+    "version": "7.8.0",
+    "type": "web",
+    "title": "Fliks",
+    "sourceUrl": "https://github.com/fliks-app/fliks",
+    "ipkUrl": "https://github.com/fliks-app/fliks/releases/download/v7.8.0/media.fliks.app_7.8.0_uhd_1920x1080.ipk",
+    "ipkHash": {
+     "sha256": "503d56a6a0bac1d03c0dc862d99fdbbf5c665ef14b7b209503da2c3d0df247a4"
+    },
+    "ipkSize": 5276308,
+    "iconUri": "icons/media.fliks.app.png"
+   },
+   "iconUri": "icons/media.fliks.app.png"
+  },
+  {
+   "id": "tv.dtvplus.webos.overlay",
+   "title": "DTV 実況オーバーレイ",
+   "shortDescription": "LGTVでMirakurunやEPGStationを接続し、DTV再生と録画再生を容易にするwebOSアプリ。",
+   "category": "homemedia",
+   "manifest": {
+    "id": "tv.dtvplus.webos.overlay",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "DTV 実況オーバーレイ",
+    "sourceUrl": "https://github.com/fnoji/webOS-DTV-Plus",
+    "ipkUrl": "https://github.com/fnoji/webOS-DTV-Plus/releases/download/v1.2.0/tv.dtvplus.webos.overlay_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "61a0fe2716e5700055be974241e62b142a2cc3ca442b4e1890ad5d33dccdce43"
+    },
+    "ipkSize": 11776,
+    "iconUri": "icons/tv.dtvplus.webos.overlay.png"
+   },
+   "iconUri": "icons/tv.dtvplus.webos.overlay.png"
+  },
+  {
+   "id": "io.github.foxi69.foxtended",
+   "title": "YouTube Foxtended",
+   "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a programmable remote.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.foxi69.foxtended",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "YouTube Foxtended",
+    "sourceUrl": "https://github.com/foxi69/youtube-webos",
+    "ipkUrl": "https://github.com/foxi69/youtube-webos/releases/download/v1.0.1/io.github.foxi69.foxtended_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "f03e50e0668cbe887f4162b77bd3ab80e3e7f657b8cb5caddc355c81d02da335"
+    },
+    "ipkSize": 321526,
+    "iconUri": "icons/io.github.foxi69.foxtended.png"
+   },
+   "iconUri": "icons/io.github.foxi69.foxtended.png"
+  },
+  {
+   "id": "io.github.frandevaux.siesta",
+   "title": "Siesta",
+   "shortDescription": "Cliente de Jellyfin liviano para Google TV, Android TV y LG webOS · Lightweight Jellyfin client for Google TV, Android TV and LG webOS",
+   "category": "homemedia",
+   "manifest": {
+    "id": "io.github.frandevaux.siesta",
+    "version": "0.7.1",
+    "type": "web",
+    "title": "Siesta",
+    "sourceUrl": "https://github.com/frandevaux/siesta",
+    "ipkUrl": "https://github.com/frandevaux/siesta/releases/download/v0.7.1/siesta-lg.ipk",
+    "ipkHash": {
+     "sha256": "2de6fb3b964af88fb331a18ee67e010ba3efb707697ddb338687c9db4b399af1"
+    },
+    "ipkSize": 272756,
+    "iconUri": "icons/io.github.frandevaux.siesta.png"
+   },
+   "iconUri": "icons/io.github.frandevaux.siesta.png"
+  },
+  {
+   "id": "org.webosbrew.inputhook.nomute",
+   "title": "LG Input Hook NoMute",
+   "shortDescription": "webOS homebrew: stop the 2025 LG Magic Remote from muting when you hold Volume Down. Based on lginputhook (rooted TVs only)",
+   "category": "system",
+   "manifest": {
+    "id": "org.webosbrew.inputhook.nomute",
+    "version": "1.2.1",
+    "type": "web",
+    "title": "LG Input Hook NoMute",
+    "sourceUrl": "https://github.com/frankthecrank/lginputhook-nomute",
+    "ipkUrl": "https://github.com/frankthecrank/lginputhook-nomute/releases/download/v1.2.1/org.webosbrew.inputhook.nomute_1.2.1_all.ipk",
+    "ipkHash": {
+     "sha256": "61ec9d2fa78dae0234d0a66dde7e3b3ad8136d94309b46a25ada003ac59b1d0d"
+    },
+    "ipkSize": 1633094,
+    "rootRequired": true,
+    "iconUri": "icons/org.webosbrew.inputhook.nomute.png"
+   },
+   "iconUri": "icons/org.webosbrew.inputhook.nomute.png"
+  },
+  {
+   "id": "com.tvhome.app",
+   "title": "Home",
+   "shortDescription": "Home screen for rooted LG webOS TVs: clock, apps and weather, without ads",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.tvhome.app",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Home",
+    "sourceUrl": "https://github.com/gabrielsitta4/tv-home",
+    "ipkUrl": "https://github.com/gabrielsitta4/tv-home/releases/download/v1.0.1/com.tvhome.app_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "c8df6b4799fb7e03c720f7df61a9333465b319ba5b3eb4b3030ca432b6db361f"
+    },
+    "ipkSize": 394890,
+    "rootRequired": true,
+    "iconUri": "icons/com.tvhome.app.png"
+   },
+   "iconUri": "icons/com.tvhome.app.png"
+  },
+  {
+   "id": "com.gamadev009.ondelo",
+   "title": "Ondelo",
+   "shortDescription": "Cross-platform minimalist music player and receiver with pure OLED-black UI and synced lyrics",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.gamadev009.ondelo",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Ondelo",
+    "sourceUrl": "https://github.com/gamadev09/Ondelo",
+    "ipkUrl": "https://github.com/gamadev09/Ondelo/releases/download/v1.0.0-LTS/Ondelo-webos.ipk",
+    "ipkHash": {
+     "sha256": "292b640b91e298a1f0f13caebc76ab40966e206dbedebc33eea48ea2f3b65a20"
+    },
+    "ipkSize": 37338,
+    "iconUri": "icons/com.gamadev009.ondelo.png"
+   },
+   "iconUri": "icons/com.gamadev009.ondelo.png"
+  },
+  {
+   "id": "com.github.gekomod.kinora",
+   "title": "Kinora",
+   "shortDescription": "",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.github.gekomod.kinora",
+    "version": "0.1.61",
+    "type": "web",
+    "title": "Kinora",
+    "sourceUrl": "https://github.com/gekomod/kinora",
+    "ipkUrl": "https://github.com/gekomod/kinora/releases/download/v0.1.61/Kinora-LG-webOS.ipk",
+    "ipkHash": {
+     "sha256": "1e21ba5abf796d866d3c2effd24d61d7dd82a354e0408cf8fcd87743e4ad70ab"
+    },
+    "ipkSize": 135412,
+    "rootRequired": false,
+    "iconUri": "icons/com.github.gekomod.kinora.png"
+   },
+   "iconUri": "icons/com.github.gekomod.kinora.png"
+  },
+  {
+   "id": "tv.getvelvet",
+   "title": "Velvet",
+   "shortDescription": "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "tv.getvelvet",
+    "version": "0.5.0",
+    "type": "web",
+    "title": "Velvet",
+    "sourceUrl": "https://github.com/getvelvet/velvet",
+    "ipkUrl": "https://github.com/getvelvet/velvet/releases/download/v0.5.0/velvet-webos.ipk",
+    "ipkHash": {
+     "sha256": "700f7588f30cc6641f424ecd04d7857571e092a410fc27852b8dc331442cda18"
+    },
+    "ipkSize": 946418,
+    "iconUri": "icons/tv.getvelvet.png"
+   },
+   "iconUri": "icons/tv.getvelvet.png"
+  },
+  {
+   "id": "com.butaca",
+   "title": "Butaca",
+   "shortDescription": "Native Jellyfin client for LG webOS TVs: Rust, GPU-drawn UI at 60 fps, hardware video. Engine based on plx-native.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.butaca",
+    "version": "0.11.29",
+    "type": "web",
+    "title": "Butaca",
+    "sourceUrl": "https://github.com/gnacho/butaca",
+    "ipkUrl": "https://github.com/gnacho/butaca/releases/download/v0.11.29/com.butaca_0.11.29_arm.ipk",
+    "ipkHash": {
+     "sha256": "d4373631a25413466a0999c2641b34f3f0af09425d6c662a2e07b9673c3b56b5"
+    },
+    "ipkSize": 22773850,
+    "iconUri": "icons/com.butaca.png"
+   },
+   "iconUri": "icons/com.butaca.png"
+  },
+  {
+   "id": "org.webosbrew.lounge.launcher",
+   "title": "Launch Home",
+   "shortDescription": "Launch Home: a clean home screen for rooted LG webOS TVs. Your apps and HDMI inputs on your own wallpapers (built-in photos, USB, online, Apple aerials) with background music, Live TV channels, a built-in voice assistant and settings backup",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.webosbrew.lounge.launcher",
+    "version": "0.0.122",
+    "type": "web",
+    "title": "Launch Home",
+    "sourceUrl": "https://github.com/gprot42/webos-launch-home",
+    "ipkUrl": "https://github.com/gprot42/webos-launch-home/releases/download/v0.0.122/org.webosbrew.lounge.launcher_0.0.122_all.ipk",
+    "ipkHash": {
+     "sha256": "53bdd7bd30d7b04997e590c9a135e06eed77d172ba6fa79adb56430de97b29a7"
+    },
+    "ipkSize": 16301872,
+    "rootRequired": true,
+    "iconUri": "icons/org.webosbrew.lounge.launcher.png"
+   },
+   "iconUri": "icons/org.webosbrew.lounge.launcher.png"
+  },
+  {
+   "id": "com.github.gprot42.wine",
+   "title": "Wine",
+   "shortDescription": "Wine for LG webOS TV: native ARM64 Wine with FEX for 32-bit x86 Windows programs, launched from an app icon",
+   "category": "game",
+   "manifest": {
+    "id": "com.github.gprot42.wine",
+    "version": "0.1.42",
+    "type": "web",
+    "title": "Wine",
+    "sourceUrl": "https://github.com/gprot42/webos-wine",
+    "ipkUrl": "https://github.com/gprot42/webos-wine/releases/download/v0.1.42/com.github.gprot42.wine_0.1.42_arm.ipk",
+    "ipkHash": {
+     "sha256": "082e65daf4aeba55cfd8d7f32556f6e44c495723e215a766b06eec18d59a6b21"
+    },
+    "ipkSize": 165419092,
+    "iconUri": "icons/com.github.gprot42.wine.png"
+   },
+   "iconUri": "icons/com.github.gprot42.wine.png"
+  },
+  {
+   "id": "com.guidatronics.clarity",
+   "title": "Clarity",
+   "shortDescription": "Clean, fast home screen for LG webOS TVs. No ads, just your apps.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.guidatronics.clarity",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Clarity",
+    "sourceUrl": "https://github.com/Guidatronics/clarity-webos",
+    "ipkUrl": "https://github.com/Guidatronics/clarity-webos/releases/download/v1.2.0/com.guidatronics.clarity_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "3177868060eb4f7924f5c7942d6e26bf8aa586b2fef89ebe8f3a26c6cc314ed8"
+    },
+    "ipkSize": 29988,
+    "iconUri": "icons/com.guidatronics.clarity.png"
+   },
+   "iconUri": "icons/com.guidatronics.clarity.png"
+  },
+  {
+   "id": "com.hamedafra.netfiles",
+   "title": "Netfiles",
+   "shortDescription": "Open-source network file manager for LG webOS TVs — SMB, FTP/FTPS, SFTP, WebDAV/Nextcloud, S3, DLNA, Google Drive, OneDrive, Dropbox and MEGA. Works without root.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.hamedafra.netfiles",
+    "version": "1.0.2",
+    "type": "web",
+    "title": "Netfiles",
+    "sourceUrl": "https://github.com/hamedafra/netfiles-webos",
+    "ipkUrl": "https://github.com/hamedafra/netfiles-webos/releases/download/v1.0.2/com.hamedafra.netfiles_1.0.2_all.ipk",
+    "ipkHash": {
+     "sha256": "8f94a6c6f238b1c455298036cd1d85cc77d156463f402667c2e7b6e76e12d42c"
+    },
+    "ipkSize": 962622,
+    "rootRequired": false,
+    "iconUri": "icons/com.hamedafra.netfiles.png"
+   },
+   "iconUri": "icons/com.hamedafra.netfiles.png"
+  },
+  {
+   "id": "org.webosbrew.c9screensync",
+   "title": "Hartapfel's Hue Sync",
+   "shortDescription": "Sync Philips Hue lights with video, games and music on an LG C9 using local webOS capture.",
+   "category": "amblight",
+   "manifest": {
+    "id": "org.webosbrew.c9screensync",
+    "version": "0.6.9",
+    "type": "web",
+    "title": "Hartapfel's Hue Sync",
+    "sourceUrl": "https://github.com/hartapfel/hartapfels-hue-sync",
+    "ipkUrl": "https://github.com/hartapfel/hartapfels-hue-sync/releases/download/v0.6.9/org.webosbrew.c9screensync_0.6.9_all.ipk",
+    "ipkHash": {
+     "sha256": "77e797d61f4318854818f115316a29ace1495abad727205f2b6066070b1b0dc1"
+    },
+    "ipkSize": 2740016,
+    "iconUri": "icons/org.webosbrew.c9screensync.png"
+   },
+   "iconUri": "icons/org.webosbrew.c9screensync.png"
+  },
+  {
+   "id": "io.github.haydengriffin.house",
+   "title": "House",
+   "shortDescription": "A Home Assistant panel for LG webOS TVs, made for the remote, with a Wrapped-style weekly recap.",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.haydengriffin.house",
+    "version": "1.5.0",
+    "type": "web",
+    "title": "House",
+    "sourceUrl": "https://github.com/HaydenGriffin/house-webos",
+    "ipkUrl": "https://github.com/HaydenGriffin/house-webos/releases/download/v1.5.0/io.github.haydengriffin.house_1.5.0_all.ipk",
+    "ipkHash": {
+     "sha256": "14c7d71733a16d8887b4f2b9dd75a7de4fbe8856b6849b16a6eef0dc59a933fa"
+    },
+    "ipkSize": 367148,
+    "iconUri": "icons/io.github.haydengriffin.house.png"
+   },
+   "iconUri": "icons/io.github.haydengriffin.house.png"
+  },
+  {
+   "id": "com.lsd.tvf.web",
+   "title": "TVF WebKit",
+   "shortDescription": "Native TVheadend client for LG webOS TVs: fast live TV, programme guide, timeshift, recordings, teletext, HbbTV",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.lsd.tvf.web",
+    "version": "1.261225.2035",
+    "type": "web",
+    "title": "TVF WebKit",
+    "sourceUrl": "https://github.com/hctlnet/tvfrontend",
+    "ipkUrl": "https://github.com/hctlnet/tvfrontend/releases/download/v1.0.2/com.lsd.tvf.web_1.261225.2035_all.ipk",
+    "ipkHash": {
+     "sha256": "30e57a5c541ee219271e8d9cb3c122bdcf144976e52a90b7c89abcad12240dc0"
+    },
+    "ipkSize": 60264252,
+    "iconUri": "icons/com.lsd.tvf.web.png"
+   },
+   "iconUri": "icons/com.lsd.tvf.web.png"
+  },
+  {
+   "id": "org.hyperpuncher.leantube",
+   "title": "LeanTube",
+   "shortDescription": "lightweight ad-free YouTube client for webOS, Linux and Android",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.hyperpuncher.leantube",
+    "version": "0.20.0",
+    "type": "web",
+    "title": "LeanTube",
+    "sourceUrl": "https://github.com/hyperpuncher/leantube",
+    "ipkUrl": "https://github.com/hyperpuncher/leantube/releases/download/v0.20.0/org.hyperpuncher.leantube_0.20.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "98fe9b08079b336de9a5c1a0a58f22baa2013c48b76052b1cc8acb5ab91d9c47"
+    },
+    "ipkSize": 8446518,
+    "rootRequired": true,
+    "iconUri": "icons/org.hyperpuncher.leantube.png"
+   },
+   "iconUri": "icons/org.hyperpuncher.leantube.png"
+  },
+  {
+   "id": "io.github.idaddycz.lgwebospip",
+   "title": "HA PIP",
+   "shortDescription": "Show Home Assistant cameras as picture-in-picture on LG webOS TVs: HA integration + webOS overlay app",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.idaddycz.lgwebospip",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "HA PIP",
+    "sourceUrl": "https://github.com/iDaddyCz/ha-lg-webos-pip",
+    "ipkUrl": "https://github.com/iDaddyCz/ha-lg-webos-pip/releases/download/v1.0.1/io.github.idaddycz.lgwebospip_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "8401d24fc25132409fe7b1ee41177df78adfd359ce1ffe087d446146dc5031d5"
+    },
+    "ipkSize": 204560,
+    "iconUri": "icons/io.github.idaddycz.lgwebospip.png"
+   },
+   "iconUri": "icons/io.github.idaddycz.lgwebospip.png"
+  },
+  {
+   "id": "com.idk.pointer",
+   "title": "Pointr",
+   "shortDescription": "Custom Magic Remote pointers (arrows, Wii-style hand) for rooted LG webOS TVs",
+   "category": "system",
+   "manifest": {
+    "id": "com.idk.pointer",
+    "version": "1.0.15",
+    "type": "web",
+    "title": "Pointr",
+    "sourceUrl": "https://github.com/idk123guy5-arch/pointr",
+    "ipkUrl": "https://github.com/idk123guy5-arch/pointr/releases/download/v1.0.15/com.idk.pointer_1.0.15_all.ipk",
+    "ipkHash": {
+     "sha256": "7cf05d4c3ea3ad5b2fbccced9e501381bfa945d2396ae6c8b30274a65b459fd5"
+    },
+    "ipkSize": 3443264,
+    "rootRequired": true,
+    "iconUri": "icons/com.idk.pointer.png"
+   },
+   "iconUri": "icons/com.idk.pointer.png"
+  },
+  {
+   "id": "com.orbit.iptv",
+   "title": "Potato IPTV",
+   "shortDescription": "IPTV-лаунчер для LG webOS 3.0: нативный HLS без библиотек, строгий ES5, сборка ipk с тестами",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.orbit.iptv",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Potato IPTV",
+    "sourceUrl": "https://github.com/Ignat-hi/potato-iptv-webos",
+    "ipkUrl": "https://github.com/Ignat-hi/potato-iptv-webos/releases/download/v0.2.0/com.orbit.iptv_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "443e96c891d663a7f0768959cf3f2cce0432295a9e9b53b9f405057823d3aa45"
+    },
+    "ipkSize": 181096,
+    "iconUri": "icons/com.orbit.iptv.png"
+   },
+   "iconUri": "icons/com.orbit.iptv.png"
+  },
+  {
+   "id": "io.github.ijaack.tvhub.corner",
+   "title": "TV Hub Corner",
+   "shortDescription": "An indie home screen and library for LG webOS",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.ijaack.tvhub.corner",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "TV Hub Corner",
+    "sourceUrl": "https://github.com/iJaack/couch-me-if-you-can",
+    "ipkUrl": "https://github.com/iJaack/couch-me-if-you-can/releases/download/v2.2.6/io.github.ijaack.tvhub.corner_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "180c0a41d1bef6442a2001a5ad4e1502f2141c3eb668cfdfe015becca5b94b69"
+    },
+    "ipkSize": 5976,
+    "iconUri": "icons/io.github.ijaack.tvhub.corner.png"
+   },
+   "iconUri": "icons/io.github.ijaack.tvhub.corner.png"
+  },
+  {
+   "id": "org.webosbrew.halcyon",
+   "title": "Halcyon",
+   "shortDescription": "home screen for rooted LG webOS TVs, with photo wallpapers, weather and a Home Assistant row",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.webosbrew.halcyon",
+    "version": "1.4.0",
+    "type": "web",
+    "title": "Halcyon",
+    "sourceUrl": "https://github.com/ipatek420/halcyon",
+    "ipkUrl": "https://github.com/ipatek420/halcyon/releases/download/halcyon/org.webosbrew.halcyon_1.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "728ed8625ad18351ba198518d74665cae68ac27243bb65fb025d94f090031021"
+    },
+    "ipkSize": 194912,
+    "rootRequired": true,
+    "iconUri": "icons/org.webosbrew.halcyon.png"
+   },
+   "iconUri": "icons/org.webosbrew.halcyon.png"
+  },
+  {
+   "id": "org.webosbrew.lumen",
+   "title": "Lumen Launcher",
+   "shortDescription": "Apple TV / Projectivy style home screen for rooted LG webOS TVs, with photo wallpapers, weather and a Home Assistant row",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.webosbrew.lumen",
+    "version": "2.4.0",
+    "type": "web",
+    "title": "Lumen Launcher",
+    "sourceUrl": "https://github.com/ipatek420/Lumen-Launcher",
+    "ipkUrl": "https://github.com/ipatek420/Lumen-Launcher/releases/download/2.4.0/org.webosbrew.lumen_2.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "836c30d5b42484b13191d9f7d2cc935b092aaf6c241387895c3d14ff557280a8"
+    },
+    "ipkSize": 143450,
+    "rootRequired": true,
+    "iconUri": "icons/org.webosbrew.lumen.png"
+   },
+   "iconUri": "icons/org.webosbrew.lumen.png"
+  },
+  {
+   "id": "com.islamic.tv.sanctuary",
+   "title": "Islamic TV OS",
+   "shortDescription": "A calm, 100% local Islamic home screen, prayer-time dashboard & Mushaf for LG webOS & Android TV, Windows/macOS/Linux desktop, Chrome/Edge/Firefox New Tab, Mobile PWA & live wallpaper — 15 languages, offline Adhan, Ramadan mode & zero track",
+   "category": "utility",
+   "manifest": {
+    "id": "com.islamic.tv.sanctuary",
+    "version": "6.6.0",
+    "type": "web",
+    "title": "Islamic TV OS",
+    "sourceUrl": "https://github.com/Islamicdevcoder/islamic-tv-os",
+    "ipkUrl": "https://github.com/Islamicdevcoder/islamic-tv-os/releases/download/v6.6.0/com.islamic.tv.sanctuary_6.6.0_all.ipk",
+    "ipkHash": {
+     "sha256": "85fc437cd504e225cbbc810ea32ff64e303f9f39c965cff7d32665a97962e008"
+    },
+    "ipkSize": 4598974,
+    "iconUri": "icons/com.islamic.tv.sanctuary.png"
+   },
+   "iconUri": "icons/com.islamic.tv.sanctuary.png"
+  },
+  {
+   "id": "com.blspeaker.silenceguard",
+   "title": "BL speaker Silence Guard",
+   "shortDescription": "",
+   "category": "system",
+   "manifest": {
+    "id": "com.blspeaker.silenceguard",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "BL speaker Silence Guard",
+    "sourceUrl": "https://github.com/italoskakalia-hub/BL_Speaker_Silence_Guard",
+    "ipkUrl": "https://github.com/italoskakalia-hub/BL_Speaker_Silence_Guard/releases/download/1.0.0/com.blspeaker.silenceguard_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ff03b22c2e7c56eb5cb0b6038381c1bd86d9ff3fc501a91d711250fe47c57ec8"
+    },
+    "ipkSize": 23950,
+    "iconUri": "icons/com.blspeaker.silenceguard.png"
+   },
+   "iconUri": "icons/com.blspeaker.silenceguard.png"
+  },
+  {
+   "id": "io.github.itsjustdeepred.reolink2webos",
+   "title": "Reolink2WebOS",
+   "shortDescription": "Live viewer for Reolink NVRs on rooted LG webOS TVs: camera grid, full screen video, remote control. Local only, no cloud.",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.itsjustdeepred.reolink2webos",
+    "version": "0.1.1",
+    "type": "web",
+    "title": "Reolink2WebOS",
+    "sourceUrl": "https://github.com/itsjustdeepred/Reolink2WebOS",
+    "ipkUrl": "https://github.com/itsjustdeepred/Reolink2WebOS/releases/download/v0.1.1/app.ipk",
+    "ipkHash": {
+     "sha256": "76d6c6f36994c860b6a648248c422f23b6584441e65b3e155b1dc11a59dd14b8"
+    },
+    "ipkSize": 46136,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.itsjustdeepred.reolink2webos.png"
+   },
+   "iconUri": "icons/io.github.itsjustdeepred.reolink2webos.png"
+  },
+  {
+   "id": "com.jeffrey.jefflix",
+   "title": "Jefflix",
+   "shortDescription": "Your Jellyfin, on every screen. macOS, Windows, Linux, iPhone, LG TV and web.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.jeffrey.jefflix",
+    "version": "2.1.0",
+    "type": "web",
+    "title": "Jefflix",
+    "sourceUrl": "https://github.com/JeffreyLauDev/jefflix",
+    "ipkUrl": "https://github.com/JeffreyLauDev/jefflix/releases/download/v2.1.0/com.jeffrey.jefflix_2.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "200f586e2dbe33422628db478dceca94b5de40c4f132448794d6e413b3a61811"
+    },
+    "ipkSize": 415622,
+    "iconUri": "icons/com.jeffrey.jefflix.png"
+   },
+   "iconUri": "icons/com.jeffrey.jefflix.png"
+  },
+  {
+   "id": "io.github.jholhewres.mytvlg",
+   "title": "MyTVLG",
+   "shortDescription": "Ad-free home screen for LG webOS TVs: apps, releases and where to watch, series tracking, Kids zone and optional IPTV.",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.jholhewres.mytvlg",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "MyTVLG",
+    "sourceUrl": "https://github.com/jholhewres/mytvlg",
+    "ipkUrl": "https://github.com/jholhewres/mytvlg/releases/download/v0.1.0/io.github.jholhewres.mytvlg_0.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "30a32c0012d595343a7760a2deb664202502b6f86bac69fe85cb3e5def1cc265"
+    },
+    "ipkSize": 136526,
+    "iconUri": "icons/io.github.jholhewres.mytvlg.png"
+   },
+   "iconUri": "icons/io.github.jholhewres.mytvlg.png"
+  },
+  {
+   "id": "com.jakubjirak",
+   "title": "Stream for Kick",
+   "shortDescription": "Unofficial Kick TV app for LG webOS smart TVs: live streams, VOD replays, favorites and remote-friendly playback. No chat or external proxy.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.jakubjirak",
+    "version": "0.9.0",
+    "type": "web",
+    "title": "Stream for Kick",
+    "sourceUrl": "https://github.com/JirakJ/kick-web-os-app",
+    "ipkUrl": "https://github.com/JirakJ/kick-web-os-app/releases/download/v0.9.0/com.jakubjirak_0.9.0_all.ipk",
+    "ipkHash": {
+     "sha256": "b94931ee4344a9f26c9b303c81e0ac8185e13d83b350c224715df384e7961f19"
+    },
+    "ipkSize": 550092,
+    "iconUri": "icons/com.jakubjirak.png"
+   },
+   "iconUri": "icons/com.jakubjirak.png"
+  },
+  {
+   "id": "com.jonorl.nordrotate",
+   "title": "NordVPN WebOS",
+   "shortDescription": "Single-device split tunnelling for an LG webOS TV: NordVPN over WireGuard on an Asuswrt-Merlin router, with a kill switch and a TV app to pick or rotate servers",
+   "category": "utility",
+   "manifest": {
+    "id": "com.jonorl.nordrotate",
+    "version": "1.8.1",
+    "type": "web",
+    "title": "NordVPN WebOS",
+    "sourceUrl": "https://github.com/jonorl/NordVPN-WebOS",
+    "ipkUrl": "https://github.com/jonorl/NordVPN-WebOS/releases/download/1.8.1/com.jonorl.nordrotate_1.8.1_all.ipk",
+    "ipkHash": {
+     "sha256": "ebf66aff7ba64835ed892bd141ac5397b9e49ed6ee8cc0d9c4c25e90e324972c"
+    },
+    "ipkSize": 724672,
+    "iconUri": "icons/com.jonorl.nordrotate.png"
+   },
+   "iconUri": "icons/com.jonorl.nordrotate.png"
+  },
+  {
+   "id": "com.jpfaraco.cartucho",
+   "title": "Cartucho",
+   "shortDescription": "A tiny video player for LG webOS TVs that Home Assistant can control: play any URL with subtitles, resume, NFC cartridges",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.jpfaraco.cartucho",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "Cartucho",
+    "sourceUrl": "https://github.com/jpfaraco/cartucho",
+    "ipkUrl": "https://github.com/jpfaraco/cartucho/releases/download/v1.1.0/com.jpfaraco.cartucho_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ebe7d6ea98ba168cb9910015647458b7dd7612b9b18b42ff215be51073c525a4"
+    },
+    "ipkSize": 7138,
+    "iconUri": "icons/com.jpfaraco.cartucho.png"
+   },
+   "iconUri": "icons/com.jpfaraco.cartucho.png"
+  },
+  {
+   "id": "com.canvasframe.door",
+   "title": "CanvasFrame Doorbell",
+   "shortDescription": "A clean home screen and web dashboard that link your TVs into a local mesh. Google TV and rooted LG webOS, with a Windows companion app.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.canvasframe.door",
+    "version": "1.38.4",
+    "type": "web",
+    "title": "CanvasFrame Doorbell",
+    "sourceUrl": "https://github.com/JWille/CanvasFrame",
+    "ipkUrl": "https://github.com/JWille/CanvasFrame/releases/download/v1.2.0/com.canvasframe.door_1.38.4_all.ipk",
+    "ipkHash": {
+     "sha256": "68265f880cce7d9f79d584a5018d61c2e40949e80a8f6a73760809c65a1e909b"
+    },
+    "ipkSize": 4084,
+    "rootRequired": true,
+    "iconUri": "icons/com.canvasframe.door.png"
+   },
+   "iconUri": "icons/com.canvasframe.door.png"
+  },
+  {
+   "id": "app.sofacast.tv",
+   "title": "Sofacast",
+   "shortDescription": "Lightweight Jellyfin client for LG webOS TVs and old iPads, made for the remote.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "app.sofacast.tv",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Sofacast",
+    "sourceUrl": "https://github.com/kiketorres98/sofacast",
+    "ipkUrl": "https://github.com/kiketorres98/sofacast/releases/download/v1.0.1/app.sofacast.tv_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "e6c386b8b30813014802331c46af0d4f42a7d1540f24bbe35c331723ae2c77f5"
+    },
+    "ipkSize": 110228,
+    "iconUri": "icons/app.sofacast.tv.png"
+   },
+   "iconUri": "icons/app.sofacast.tv.png"
+  },
+  {
+   "id": "io.github.kiri11.cleanhome",
+   "title": "Clean Home",
+   "shortDescription": "A quiet Home screen for rooted LG webOS TVs: clock, apps and inputs, no ads.",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.kiri11.cleanhome",
+    "version": "1.0.7",
+    "type": "web",
+    "title": "Clean Home",
+    "sourceUrl": "https://github.com/kiri11/webos-clean-home",
+    "ipkUrl": "https://github.com/kiri11/webos-clean-home/releases/download/v1.0.7/io.github.kiri11.cleanhome_1.0.7_all.ipk",
+    "ipkHash": {
+     "sha256": "13b2fe6e47927dd9da4e20e18133ba1413c5f5cbfb75a74f3e01c68b0502825e"
+    },
+    "ipkSize": 20180,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.kiri11.cleanhome.png"
+   },
+   "iconUri": "icons/io.github.kiri11.cleanhome.png"
+  },
+  {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "3.4.0",
+    "type": "web",
+    "title": "APL TV",
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.4.0/apl-tv-lg-webos.ipk",
+    "ipkHash": {
+     "sha256": "472c05be50a33b308d4242073944a00808ef5e4bf1fe480d5d365fc420d26985"
+    },
+    "ipkSize": 5082824,
+    "iconUri": "icons/com.knikt.apltv.png"
+   },
+   "iconUri": "icons/com.knikt.apltv.png"
+  },
+  {
+   "id": "pl.fala.radio",
+   "title": "FALA",
+   "shortDescription": "FALA na telewizory LG webOS • 18 stacji radiowych, okładki, pogoda i świąteczny motyw z lampkami reagującymi na muzykę.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "pl.fala.radio",
+    "version": "0.18.0",
+    "type": "web",
+    "title": "FALA",
+    "sourceUrl": "https://github.com/konrad161185-png/FALA-LG-webOS-Download",
+    "ipkUrl": "https://github.com/konrad161185-png/FALA-LG-webOS-Download/releases/download/v0.18.0/pl.fala.radio_0.18.0_all.ipk",
+    "ipkHash": {
+     "sha256": "64d80115f690f297a3527c30ba7a86a60f120fbfaa9b7919e63049f260d0e319"
+    },
+    "ipkSize": 3055804,
+    "iconUri": "icons/pl.fala.radio.png"
+   },
+   "iconUri": "icons/pl.fala.radio.png"
+  },
+  {
+   "id": "tv.kroma.webos",
+   "title": "KROMA",
+   "shortDescription": "Self-hosted, direct-play, HEVC-first media streaming — Rust server + web, Samsung (Tizen) & LG (webOS) TV clients. A personal Netflix/Plex for your NAS.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "tv.kroma.webos",
+    "version": "0.1.40",
+    "type": "web",
+    "title": "KROMA",
+    "sourceUrl": "https://github.com/kromatv/kroma",
+    "ipkUrl": "https://github.com/kromatv/kroma/releases/download/v0.1.40/tv.kroma.webos_0.1.40_all.ipk",
+    "ipkHash": {
+     "sha256": "4934f70a2607d9af07d2183eddeef2dcd730ded1e563aa6793a4fca8e74f70e8"
+    },
+    "ipkSize": 15772484,
+    "iconUri": "icons/tv.kroma.webos.png"
+   },
+   "iconUri": "icons/tv.kroma.webos.png"
+  },
+  {
+   "id": "com.bigbookshelf.tv",
+   "title": "Bigbookshelf",
+   "shortDescription": "Audiobookshelf client for LG webOS TV - built from Android app",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.bigbookshelf.tv",
+    "version": "0.14.2",
+    "type": "web",
+    "title": "Bigbookshelf",
+    "sourceUrl": "https://github.com/KTheMan/bigbookshelf",
+    "ipkUrl": "https://github.com/KTheMan/bigbookshelf/releases/download/v0.14.3/bigbookshelf-webos.ipk",
+    "ipkHash": {
+     "sha256": "b4f7e79e49a3701bdc02d8141d8a89804561ef1d4ce0277b7ba0568c3c0a3d09"
+    },
+    "ipkSize": 3411742,
+    "iconUri": "icons/com.bigbookshelf.tv.png"
+   },
+   "iconUri": "icons/com.bigbookshelf.tv.png"
+  },
+  {
+   "id": "com.lazarh.tvheadend",
+   "title": "Tvheadend TV",
+   "shortDescription": "Lightweight native LG webOS TV app for playing Tvheadend live TV channels (webOS TV 3.x / Chromium 38; verified on webOS TV Lite 3.9.3)",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.lazarh.tvheadend",
+    "version": "1.3.4",
+    "type": "web",
+    "title": "Tvheadend TV",
+    "sourceUrl": "https://github.com/lazarh/webos-tvheadend-lite",
+    "ipkUrl": "https://github.com/lazarh/webos-tvheadend-lite/releases/download/v1.3.4/com.lazarh.tvheadend_1.3.4_all.ipk",
+    "ipkHash": {
+     "sha256": "457350cc76ec7976cb648529dc80e72c1dbbead32861419d970a1e667ea2a820"
+    },
+    "ipkSize": 26252,
+    "iconUri": "icons/com.lazarh.tvheadend.png"
+   },
+   "iconUri": "icons/com.lazarh.tvheadend.png"
+  },
+  {
+   "id": "org.tvwl.terminal",
+   "title": "Terminal",
+   "shortDescription": "Native Wayland terminal emulator (Fira Code, truecolor) + launcher app + GPU example for rooted LG webOS TVs",
+   "category": "utility",
+   "manifest": {
+    "id": "org.tvwl.terminal",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Terminal",
+    "sourceUrl": "https://github.com/lazybrar/webos-terminal-emulator",
+    "ipkUrl": "https://github.com/lazybrar/webos-terminal-emulator/releases/download/v1.2.0/org.tvwl.terminal_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "99cbb35e3d6582f63371b81c1978698c58bed94711ee274ea6bdedafe5693292"
+    },
+    "ipkSize": 420710,
+    "rootRequired": true,
+    "iconUri": "icons/org.tvwl.terminal.png"
+   },
+   "iconUri": "icons/org.tvwl.terminal.png"
+  },
+  {
+   "id": "local.soundcloud.tv",
+   "title": "SoundCloud",
+   "shortDescription": "SoundCloud player for LG webOS TVs, built for the remote. Works on older sets (webOS 4, Chromium 53).",
+   "category": "multimedia",
+   "manifest": {
+    "id": "local.soundcloud.tv",
+    "version": "1.4.0",
+    "type": "web",
+    "title": "SoundCloud",
+    "sourceUrl": "https://github.com/leobbaroni/soundcloud-webos",
+    "ipkUrl": "https://github.com/leobbaroni/soundcloud-webos/releases/download/v1.4.0/local.soundcloud.tv_1.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "9e96870f9e8789c6a91ef85b6be541772ada83af3261d83634bae27cf6e744e6"
+    },
+    "ipkSize": 778054,
+    "iconUri": "icons/local.soundcloud.tv.png"
+   },
+   "iconUri": "icons/local.soundcloud.tv.png"
+  },
+  {
+   "id": "org.webos.gamepadmanager",
+   "title": "Bluetooth Gamepad Manager",
+   "shortDescription": "Pareie controles Bluetooth LE/Clássicos em TVs LG webOS (4.x a 24+ com root, testado no webOS 5.3), reconecte automaticamente no boot e use o controle como controle remoto da TV (pausa automaticamente no RetroArch).",
+   "category": "game",
+   "manifest": {
+    "id": "org.webos.gamepadmanager",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Bluetooth Gamepad Manager",
+    "sourceUrl": "https://github.com/lgeadriano-bot/webos-gamepad-manager",
+    "ipkUrl": "https://github.com/lgeadriano-bot/webos-gamepad-manager/releases/download/v1.0.0/org.webos.gamepadmanager_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "0efc5b387e3ac4c5fafcbb2d353813363eedb79bd97429a1d0da73477383a07d"
+    },
+    "ipkSize": 67798,
+    "iconUri": "icons/org.webos.gamepadmanager.png"
+   },
+   "iconUri": "icons/org.webos.gamepadmanager.png"
+  },
+  {
+   "id": "io.github.li-yifei.sshrescue",
+   "title": "SSH Rescue",
+   "shortDescription": "Emergency root SSH recovery and USB authorized_keys manager for rooted LG webOS TVs",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.li-yifei.sshrescue",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "SSH Rescue",
+    "sourceUrl": "https://github.com/li-yifei/webos-ssh-rescue",
+    "ipkUrl": "https://github.com/li-yifei/webos-ssh-rescue/releases/download/v1.0.0/io.github.li-yifei.sshrescue_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "30b74c30837f8f3fb3530087f8869b8a77ab0c7a5207534b0c09170294718263"
+    },
+    "ipkSize": 22926,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.li-yifei.sshrescue.png"
+   },
+   "iconUri": "icons/io.github.li-yifei.sshrescue.png"
+  },
+  {
+   "id": "lt.ytbereklamu.tv",
+   "title": "YT be reklamų",
+   "shortDescription": "YouTube be reklamų LG televizoriams: jūsų paskyra, 4K HDR, diegiama šalia oficialios programos. · Ad-free YouTube for LG webOS TVs.",
+   "category": "streaming",
+   "manifest": {
+    "id": "lt.ytbereklamu.tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "YT be reklamų",
+    "sourceUrl": "https://github.com/liudasbo/youtube-tv-be-reklamu",
+    "ipkUrl": "https://github.com/liudasbo/youtube-tv-be-reklamu/releases/download/v1.0.0/lt.ytbereklamu.tv_1.0.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "63b830df502958f7c13ee8b3391d5691c0d83a7c46db98caa8510c525cd95ea7"
+    },
+    "ipkSize": 14745360,
+    "iconUri": "icons/lt.ytbereklamu.tv.png"
+   },
+   "iconUri": "icons/lt.ytbereklamu.tv.png"
+  },
+  {
+   "id": "com.ljam96.tailscale",
+   "title": "Tailscale",
+   "shortDescription": "",
+   "category": "utility",
+   "manifest": {
+    "id": "com.ljam96.tailscale",
+    "version": "0.4.8",
+    "type": "web",
+    "title": "Tailscale",
+    "sourceUrl": "https://github.com/LJAM96/webos-tailscale",
+    "ipkUrl": "https://github.com/LJAM96/webos-tailscale/releases/download/tailscale-1.106.6/com.ljam96.tailscale_0.4.8_all.ipk",
+    "ipkHash": {
+     "sha256": "bd6b744fd2289b34e2c3c176b3dadf9478fdf1e7a049d8f7650637ae9e09a151"
+    },
+    "ipkSize": 36600428,
+    "iconUri": "icons/com.ljam96.tailscale.png"
+   },
+   "iconUri": "icons/com.ljam96.tailscale.png"
+  },
+  {
+   "id": "io.github.rhapsodos.ploff",
+   "title": "Ploff",
+   "shortDescription": "An offline-capable Plex client for legacy LG webOS TVs",
+   "category": "homemedia",
+   "manifest": {
+    "id": "io.github.rhapsodos.ploff",
+    "version": "1.0.8",
+    "type": "web",
+    "title": "Ploff",
+    "sourceUrl": "https://github.com/lucabravi/ploff-webos",
+    "ipkUrl": "https://github.com/lucabravi/ploff-webos/releases/download/v1.0.8/io.github.rhapsodos.ploff_1.0.8_all.ipk",
+    "ipkHash": {
+     "sha256": "4013f2d187032e6d24debaa430fabaf94b7d459b07cd4e710bd556299da723ff"
+    },
+    "ipkSize": 2606472,
+    "iconUri": "icons/io.github.rhapsodos.ploff.png"
+   },
+   "iconUri": "icons/io.github.rhapsodos.ploff.png"
+  },
+  {
+   "id": "io.github.lucianogert.quickmenu",
+   "title": "Quick Menu",
+   "shortDescription": "Fast, pure black quick menu and settings panel for rooted LG webOS TVs. Replaces LG's slow Quick Settings: gaming view with FPS and VRR, picture, sound, calibration. Made for OLED.",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.lucianogert.quickmenu",
+    "version": "1.4.1",
+    "type": "web",
+    "title": "Quick Menu",
+    "sourceUrl": "https://github.com/Luciano-Gert/webos-quick-menu",
+    "ipkUrl": "https://github.com/Luciano-Gert/webos-quick-menu/releases/download/v1.4.1/io.github.lucianogert.quickmenu_1.4.1_all.ipk",
+    "ipkHash": {
+     "sha256": "a868619fab03c306a49ecfd90d8b376ac35f4f80c0b1035102956c8720630676"
+    },
+    "ipkSize": 440512,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.lucianogert.quickmenu.png"
+   },
+   "iconUri": "icons/io.github.lucianogert.quickmenu.png"
+  },
+  {
+   "id": "tv.aurora.app",
+   "title": "Aurora",
+   "shortDescription": "A Jellyfin client for Android TV and LG webOS, made to feel like Apple TV",
+   "category": "homemedia",
+   "manifest": {
+    "id": "tv.aurora.app",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "Aurora",
+    "sourceUrl": "https://github.com/machine1104/aurora-jellyfin",
+    "ipkUrl": "https://github.com/machine1104/aurora-jellyfin/releases/download/v1.1.0/tv.aurora.app_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "bd651f5ad5cb7fc2d6b06d576518442dcda19b946a88ad6e189455f4efa22e67"
+    },
+    "ipkSize": 412310,
+    "iconUri": "icons/tv.aurora.app.png"
+   },
+   "iconUri": "icons/tv.aurora.app.png"
+  },
+  {
+   "id": "com.ny0.stbplayer",
+   "title": "STB Player",
+   "shortDescription": "A Stalker Player for Homebrew WebOS",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.ny0.stbplayer",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "STB Player",
+    "sourceUrl": "https://github.com/malokuva-debug/STB-Homebrew-WebOS-",
+    "ipkUrl": "https://github.com/malokuva-debug/STB-Homebrew-WebOS-/releases/download/1.1.0/com.ny0.stbplayer_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "4850091192cc3bb999a47a6dc1bec0a4ee1d2c97ccc078fc92f59e3ecea6890a"
+    },
+    "ipkSize": 8882,
+    "iconUri": "icons/com.ny0.stbplayer.png"
+   },
+   "iconUri": "icons/com.ny0.stbplayer.png"
+  },
+  {
+   "id": "fr.lecadre.tv",
+   "title": "LG webOS Home Screen",
+   "shortDescription": "Écran d'accueil pour TV LG webOS : l'heure sur les toits d'une ville sous le vrai ciel, météo en direct, applis favorites, veille qui ménage l'OLED. Custom home screen for LG webOS TVs.",
+   "category": "launcher",
+   "manifest": {
+    "id": "fr.lecadre.tv",
+    "version": "1.0.18",
+    "type": "web",
+    "title": "LG webOS Home Screen",
+    "sourceUrl": "https://github.com/malyza01/lg-webos-home-screen",
+    "ipkUrl": "https://github.com/malyza01/lg-webos-home-screen/releases/download/v1.0.18/fr.lecadre.tv_1.0.18_all.ipk",
+    "ipkHash": {
+     "sha256": "a5bd895fcb6a188a9120508b91390679b4eb5448d2e73b9de4b4a36e95075931"
+    },
+    "ipkSize": 168050,
+    "iconUri": "icons/fr.lecadre.tv.png"
+   },
+   "iconUri": "icons/fr.lecadre.tv.png"
+  },
+  {
+   "id": "org.webosbrew.keyreplacer",
+   "title": "Key Remapper",
+   "shortDescription": "",
+   "category": "system",
+   "manifest": {
+    "id": "org.webosbrew.keyreplacer",
+    "version": "0.9.0",
+    "type": "web",
+    "title": "Key Remapper",
+    "sourceUrl": "https://github.com/MarcelReichelt/lg-remote-branded-key-replacer",
+    "ipkUrl": "https://github.com/MarcelReichelt/lg-remote-branded-key-replacer/releases/download/latest/org.webosbrew.keyreplacer_0.9.0_all.ipk",
+    "ipkHash": {
+     "sha256": "e0ead634f11312ac3e9e3bbcfbf7c0b426a3ba20f2a1c09547033df2c9b767e0"
+    },
+    "ipkSize": 54596,
+    "iconUri": "icons/org.webosbrew.keyreplacer.png"
+   },
+   "iconUri": "icons/org.webosbrew.keyreplacer.png"
+  },
+  {
+   "id": "com.formula1.f1tv",
+   "title": "F1 TV",
+   "shortDescription": "Unofficial F1 TV app for LG Smart TVs (webOS)  ",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.formula1.f1tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "F1 TV",
+    "sourceUrl": "https://github.com/mariovalney/f1tv",
+    "ipkUrl": "https://github.com/mariovalney/f1tv/releases/download/1.0.0/com.formula1.f1tv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "bf59ead17442bee0900e7e862e08351c907ac67b58e466400c5dcefa190ceeac"
+    },
+    "ipkSize": 8234,
+    "iconUri": "icons/com.formula1.f1tv.png"
+   },
+   "iconUri": "icons/com.formula1.f1tv.png"
+  },
+  {
+   "id": "io.github.gfnwebos",
+   "title": "GFN webOS",
+   "shortDescription": "Unofficial GeForce NOW Client for LG webOS TVs",
+   "category": "game",
+   "manifest": {
+    "id": "io.github.gfnwebos",
+    "version": "1.4.3",
+    "type": "web",
+    "title": "GFN webOS",
+    "sourceUrl": "https://github.com/Maurxp/GFNwebOS",
+    "ipkUrl": "https://github.com/Maurxp/GFNwebOS/releases/download/v1.4.3/io.github.gfnwebos_1.4.3_arm.ipk",
+    "ipkHash": {
+     "sha256": "d4ae845c49f777735539d1d02ae6ff9edfbf0e4bf1899b2ffcac143a834aa6b4"
+    },
+    "ipkSize": 8772518,
+    "iconUri": "icons/io.github.gfnwebos.png"
+   },
+   "iconUri": "icons/io.github.gfnwebos.png"
+  },
+  {
+   "id": "com.mbs.cameraoverlay",
+   "title": "Camera Overlay",
+   "shortDescription": "Live camera overlays on LG webOS TVs over native apps and Apple TV HDMI playback, with a portable relay and Home Assistant blueprints",
+   "category": "utility",
+   "manifest": {
+    "id": "com.mbs.cameraoverlay",
+    "version": "1.2.2",
+    "type": "web",
+    "title": "Camera Overlay",
+    "sourceUrl": "https://github.com/mbsintegrations/LG-Camera-Overlay",
+    "ipkUrl": "https://github.com/mbsintegrations/LG-Camera-Overlay/releases/download/v1.2.2/com.mbs.cameraoverlay_1.2.2_all.ipk",
+    "ipkHash": {
+     "sha256": "c6d0fdff515dd0d3757732ae7683395f75432edda7862c21fa3bbd2748ff9496"
+    },
+    "ipkSize": 58936,
+    "iconUri": "icons/com.mbs.cameraoverlay.png"
+   },
+   "iconUri": "icons/com.mbs.cameraoverlay.png"
+  },
+  {
+   "id": "org.local.couch",
+   "title": "couch",
+   "shortDescription": "Sandboxes for agents, hosted on your rooted LG TV. One region: your living room.",
+   "category": "utility",
+   "manifest": {
+    "id": "org.local.couch",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "couch",
+    "sourceUrl": "https://github.com/mdmohsin7/couch",
+    "ipkUrl": "https://github.com/mdmohsin7/couch/releases/download/v0.3.0/org.local.couch.ipk",
+    "ipkHash": {
+     "sha256": "f70184272a54c8e71f1dea2c34c8b35a9c13d5bba9c6c63e62295673160017a1"
+    },
+    "ipkSize": 5984,
+    "rootRequired": true,
+    "iconUri": "icons/org.local.couch.png"
+   },
+   "iconUri": "icons/org.local.couch.png"
+  },
+  {
+   "id": "de.merschie.kabelboxtv",
+   "title": "KabelBox TV",
+   "shortDescription": "LG webOS-App für die TV-Streams der FRITZ!Box Cable – mit optionalem HLS-Proxy (Docker) und Programmführer aus dem Kabelsignal",
+   "category": "homemedia",
+   "manifest": {
+    "id": "de.merschie.kabelboxtv",
+    "version": "1.15.4",
+    "type": "web",
+    "title": "KabelBox TV",
+    "sourceUrl": "https://github.com/merschie/kabeltv-webos",
+    "ipkUrl": "https://github.com/merschie/kabeltv-webos/releases/download/v1.15.4/de.merschie.kabelboxtv_1.15.4_all.ipk",
+    "ipkHash": {
+     "sha256": "0980cfe098a207426e39e0d911f78162f2048aa16c0d5e1ee4db9b73ae1cf603"
+    },
+    "ipkSize": 6299020,
+    "iconUri": "icons/de.merschie.kabelboxtv.png"
+   },
+   "iconUri": "icons/de.merschie.kabelboxtv.png"
+  },
+  {
+   "id": "io.byoplayer.tv",
+   "title": "Mimo IPTV",
+   "shortDescription": "Bring-your-own-playlist IPTV player for LG webOS, Android/Android TV, Samsung Tizen and iPhone (web app). No playlists or accounts included.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.byoplayer.tv",
+    "version": "0.9.265",
+    "type": "web",
+    "title": "Mimo IPTV",
+    "sourceUrl": "https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-",
+    "ipkUrl": "https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/releases/download/v0.9.265/io.byoplayer.tv_0.9.265_all.ipk",
+    "ipkHash": {
+     "sha256": "a40b6ede17d0d7fbb27c54b818cf63cb5a4c01e75ed4e7e1be5403d51481715a"
+    },
+    "ipkSize": 10029996,
+    "iconUri": "icons/io.byoplayer.tv.png"
+   },
+   "iconUri": "icons/io.byoplayer.tv.png"
+  },
+  {
+   "id": "io.byoplayer.sirajmunir",
+   "title": "سراج منير",
+   "shortDescription": "سراج منير — a Quran app for the TV, phone and PC: the mushaf, recitation and radio.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "io.byoplayer.sirajmunir",
+    "version": "0.1.21",
+    "type": "web",
+    "title": "سراج منير",
+    "sourceUrl": "https://github.com/mhassan9021/Siraj-Munir",
+    "ipkUrl": "https://github.com/mhassan9021/Siraj-Munir/releases/download/v0.1.21/sirajmunir_0.1.21_all.ipk",
+    "ipkHash": {
+     "sha256": "ba6c1c163089b37c0a244c58de90f34eb979c0135cdc9f6f33e1c2cd3c6fdef9"
+    },
+    "ipkSize": 14659528,
+    "rootRequired": false,
+    "iconUri": "icons/io.byoplayer.sirajmunir.png"
+   },
+   "iconUri": "icons/io.byoplayer.sirajmunir.png"
+  },
+  {
+   "id": "com.swiftshelf.webos",
+   "title": "SwiftShelf",
+   "shortDescription": "webOS client for Audiobookshelf not built in Swift",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.swiftshelf.webos",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "SwiftShelf",
+    "sourceUrl": "https://github.com/michaeldvinci/swiftshelf-webos",
+    "ipkUrl": "https://github.com/michaeldvinci/swiftshelf-webos/releases/download/v0.0.1/com.swiftshelf.webos_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "12fdc7e809d97d638d0f9ec77764571f75695a53bfab161d58a9c0fff2a4b0cf"
+    },
+    "ipkSize": 15154,
+    "iconUri": "icons/com.swiftshelf.webos.png"
+   },
+   "iconUri": "icons/com.swiftshelf.webos.png"
+  },
+  {
+   "id": "org.c5dts.passthrough",
+   "title": "DTS Passthrough",
+   "shortDescription": "Kernel driver and supervisor process for enabling DTS/DTS-HD passthrough over eARC/ARC/TOSLINK on the LG C5",
+   "category": "system",
+   "manifest": {
+    "id": "org.c5dts.passthrough",
+    "version": "0.1.16",
+    "type": "web",
+    "title": "DTS Passthrough",
+    "sourceUrl": "https://github.com/mihir-io/LG-C5-DTS-Passthrough",
+    "ipkUrl": "https://github.com/mihir-io/LG-C5-DTS-Passthrough/releases/download/v0.1.16/LG-C5-DTS-Passthrough_0.1.16_arm.ipk",
+    "ipkHash": {
+     "sha256": "14ce47a9cbfc3b92b3c9f72a269a4522b00cfe651346cd78a4ec08db07ada364"
+    },
+    "ipkSize": 2098352,
+    "iconUri": "icons/org.c5dts.passthrough.png"
+   },
+   "iconUri": "icons/org.c5dts.passthrough.png"
+  },
+  {
+   "id": "io.dusktv.home",
+   "title": "Dusk TV",
+   "shortDescription": "Tela inicial limpa e personalizável para Smart TVs Samsung (Tizen), LG (webOS) e Android TV / Google TV: paisagens, logos dos apps, relógio, Wi-Fi, clima e favoritos. Sem propaganda.",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.dusktv.home",
+    "version": "2.1.0",
+    "type": "web",
+    "title": "Dusk TV",
+    "sourceUrl": "https://github.com/mkrosz/dusk-tv",
+    "ipkUrl": "https://github.com/mkrosz/dusk-tv/releases/download/v2.1.0/DuskTV-LG.ipk",
+    "ipkHash": {
+     "sha256": "3f531bc6ea2b49c37f0519e104efc1d7d79a1c04fadcee5f86e3eec4eadc49a9"
+    },
+    "ipkSize": 479212,
+    "iconUri": "icons/io.dusktv.home.png"
+   },
+   "iconUri": "icons/io.dusktv.home.png"
+  },
+  {
+   "id": "app.momotus.webos",
+   "title": "Momotus",
+   "shortDescription": "A media app for Stremio addons, on your phone, your TV and your computer, with end-to-end encrypted sync.",
+   "category": "streaming",
+   "manifest": {
+    "id": "app.momotus.webos",
+    "version": "0.18.3",
+    "type": "web",
+    "title": "Momotus",
+    "sourceUrl": "https://github.com/momotusx/momotus",
+    "ipkUrl": "https://github.com/momotusx/momotus/releases/download/v0.18.3/momotus-webos-0.18.3.ipk",
+    "ipkHash": {
+     "sha256": "4356516ad820dd01dbe7da227e07b0923e805faf0a00155ede3175e0cceaf0d9"
+    },
+    "ipkSize": 13724078,
+    "iconUri": "icons/app.momotus.webos.png"
+   },
+   "iconUri": "icons/app.momotus.webos.png"
+  },
+  {
+   "id": "app.museio.webos",
+   "title": "Museio",
+   "shortDescription": "Music app for Jellyfin hosted music",
+   "category": "multimedia",
+   "manifest": {
+    "id": "app.museio.webos",
+    "version": "0.5.2",
+    "type": "web",
+    "title": "Museio",
+    "sourceUrl": "https://github.com/Montydevil/Museio",
+    "ipkUrl": "https://github.com/Montydevil/Museio/releases/download/v0.5.2/museio-lg-webos-0.5.2.ipk",
+    "ipkHash": {
+     "sha256": "1f97d3cc108e6f92e3e5227aa2dd115ddfb6a12c23881a501ca719da2e379f5a"
+    },
+    "ipkSize": 20690,
+    "iconUri": "icons/app.museio.webos.png"
+   },
+   "iconUri": "icons/app.museio.webos.png"
+  },
+  {
+   "id": "com.mountaincastle47.alder",
+   "title": "Alder",
+   "shortDescription": "Calm, remote-friendly Stremio client for LG webOS TVs & CineBeam projectors with CORS-free Luna service, codec-safe stream ranking, and smart subtitles",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.mountaincastle47.alder",
+    "version": "2.3.2",
+    "type": "web",
+    "title": "Alder",
+    "sourceUrl": "https://github.com/mountaincastle47/Alder-webOS",
+    "ipkUrl": "https://github.com/mountaincastle47/Alder-webOS/releases/download/v2.3.2/com.mountaincastle47.alder_2.3.2_all.ipk",
+    "ipkHash": {
+     "sha256": "3421debf46464a96845222bb815abfe0558cf244bcdab035585f0f63610c0d01"
+    },
+    "ipkSize": 776518,
+    "iconUri": "icons/com.mountaincastle47.alder.png"
+   },
+   "iconUri": "icons/com.mountaincastle47.alder.png"
+  },
+  {
+   "id": "com.kickapp.unified",
+   "title": "Kick TV",
+   "shortDescription": "Unofficial Kick app for LG webOS TVs. Watch live streams and replays with your TV remote.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.kickapp.unified",
+    "version": "2.0.1",
+    "type": "web",
+    "title": "Kick TV",
+    "sourceUrl": "https://github.com/MrViPPer1/kick-tv",
+    "ipkUrl": "https://github.com/MrViPPer1/kick-tv/releases/download/v2.0.1/com.kickapp.unified_2.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "c88289522c45d3c34a64219901ed8503a3b72fec6500baff526f28e5b24a6920"
+    },
+    "ipkSize": 138606,
+    "iconUri": "icons/com.kickapp.unified.png"
+   },
+   "iconUri": "icons/com.kickapp.unified.png"
+  },
+  {
+   "id": "com.nakomis.naktv",
+   "title": "NakTV",
+   "shortDescription": "webOS launcher app for the LG TV: tabbed views, starting with the 3D printer camera feed",
+   "category": "utility",
+   "manifest": {
+    "id": "com.nakomis.naktv",
+    "version": "0.1.3",
+    "type": "web",
+    "title": "NakTV",
+    "sourceUrl": "https://github.com/nakomis/naktv",
+    "ipkUrl": "https://github.com/nakomis/naktv/releases/download/v0.1.3/com.nakomis.naktv_0.1.3_all.ipk",
+    "ipkHash": {
+     "sha256": "e0224fea41372be6dd0d7b43904e6f0a172eacb929eb33d174af17cac21ec78d"
+    },
+    "ipkSize": 103378,
+    "iconUri": "icons/com.nakomis.naktv.png"
+   },
+   "iconUri": "icons/com.nakomis.naktv.png"
+  },
+  {
+   "id": "tv.local.luch",
+   "title": "Луч",
+   "shortDescription": "Луч — независимый клиент YouTube для LG webOS. Управление пультом, семейный режим, Full HD и встроенный Xray для своего профиля.",
+   "category": "streaming",
+   "manifest": {
+    "id": "tv.local.luch",
+    "version": "0.7.1",
+    "type": "web",
+    "title": "Луч",
+    "sourceUrl": "https://github.com/neonfourx/Luch",
+    "ipkUrl": "https://github.com/neonfourx/Luch/releases/download/v0.7.1/tv.local.luch_0.7.1_all.ipk",
+    "ipkHash": {
+     "sha256": "ea5fa15405055f8fe3a94a770e1cac82f8657f7849cddd56be8c561ac4d78459"
+    },
+    "ipkSize": 13506270,
+    "iconUri": "icons/tv.local.luch.png"
+   },
+   "iconUri": "icons/tv.local.luch.png"
+  },
+  {
+   "id": "com.okano.sudoku",
+   "title": "Sudoku",
+   "shortDescription": "Tiny Sudoku app for LG webOS TVs",
+   "category": "game",
+   "manifest": {
+    "id": "com.okano.sudoku",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "Sudoku",
+    "sourceUrl": "https://github.com/nerezo/webos-sudoku",
+    "ipkUrl": "https://github.com/nerezo/webos-sudoku/releases/download/v1.1.0/com.okano.sudoku_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "c6cbaab19cec301ac34f243a08f3f9f18dfde23e8744725ff4f1e6c4e105f591"
+    },
+    "ipkSize": 8628,
+    "iconUri": "icons/com.okano.sudoku.png"
+   },
+   "iconUri": "icons/com.okano.sudoku.png"
+  },
+  {
+   "id": "dev.nikgob.music.tv",
+   "title": "music.nikgob",
+   "shortDescription": "Native local-first music player in Rust: streaming bridge, auto-curated Opus/FLAC library, on-device karaoke & multi-device mesh",
+   "category": "multimedia",
+   "manifest": {
+    "id": "dev.nikgob.music.tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "music.nikgob",
+    "sourceUrl": "https://github.com/NikGob/music.nikgob",
+    "ipkUrl": "https://github.com/NikGob/music.nikgob/releases/download/v0.2.6/music.nikgob-0.2.6-webos.ipk",
+    "ipkHash": {
+     "sha256": "15328a1616f4e451b4c32a0cc3f8573c77ece96d6141ed4c13ac3c52ece125bd"
+    },
+    "ipkSize": 73746,
+    "iconUri": "icons/dev.nikgob.music.tv.png"
+   },
+   "iconUri": "icons/dev.nikgob.music.tv.png"
+  },
+  {
+   "id": "org.webosbrew.twitchex",
+   "title": "Twitch Extended",
+   "shortDescription": "",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.webosbrew.twitchex",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Twitch Extended",
+    "sourceUrl": "https://github.com/nourlie/twitch-extended-webos",
+    "ipkUrl": "https://github.com/nourlie/twitch-extended-webos/releases/download/1.0.1/org.webosbrew.twitchex_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "437d4bd08bc809b2afe06ce963c6ca7f962163ffeb45c664f9f6d5218b8ace42"
+    },
+    "ipkSize": 30240,
+    "iconUri": "icons/org.webosbrew.twitchex.png"
+   },
+   "iconUri": "icons/org.webosbrew.twitchex.png"
+  },
+  {
+   "id": "com.qplaytv.app",
+   "title": "QPlayTV",
+   "shortDescription": "Free IPTV player for Samsung (Tizen) and LG (webOS) TVs. Xtream Codes and M3U, fast zapping with live preview, no licence, no MAC activation.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.qplaytv.app",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "QPlayTV",
+    "sourceUrl": "https://github.com/o0Zz/QPlayTV",
+    "ipkUrl": "https://github.com/o0Zz/QPlayTV/releases/download/v1.2.0/QPlayTV-1.2.0-lg.ipk",
+    "ipkHash": {
+     "sha256": "cadd8ac98b392efae200ce2e010c6b569ccbc261782d5c69e0313b343e25ef13"
+    },
+    "ipkSize": 404034,
+    "iconUri": "icons/com.qplaytv.app.png"
+   },
+   "iconUri": "icons/com.qplaytv.app.png"
+  },
+  {
+   "id": "com.bednal.plexlite",
+   "title": "Plex Lite",
+   "shortDescription": "Fast, lightweight Plex client for LG webOS TVs",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.bednal.plexlite",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "Plex Lite",
+    "sourceUrl": "https://github.com/Obednal97/plex-lite",
+    "ipkUrl": "https://github.com/Obednal97/plex-lite/releases/download/v0.1.0/com.bednal.plexlite_0.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "e9e1d2143c98259af625bd9d24077f1621ed5a65a76254f1339580ef8732bc0d"
+    },
+    "ipkSize": 148930,
+    "iconUri": "icons/com.bednal.plexlite.png"
+   },
+   "iconUri": "icons/com.bednal.plexlite.png"
+  },
+  {
+   "id": "org.ohmybahgosh.lgusb2eth0",
+   "title": "LG-USB-2-ETH0",
+   "shortDescription": "Make a USB Ethernet adapter the TV's eth0 on rooted LG webOS TVs, so settings and streaming apps use the faster wired link. POSIX sh, tested under busybox.",
+   "category": "utility",
+   "manifest": {
+    "id": "org.ohmybahgosh.lgusb2eth0",
+    "version": "2.12.2",
+    "type": "web",
+    "title": "LG-USB-2-ETH0",
+    "sourceUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0",
+    "ipkUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.12.2/org.ohmybahgosh.lgusb2eth0_2.12.2_all.ipk",
+    "ipkHash": {
+     "sha256": "4643f003ed9d3ce728e1e3a511cea53216c973a5900203d0f7be2f350ce92d47"
+    },
+    "ipkSize": 227002,
+    "rootRequired": true,
+    "iconUri": "icons/org.ohmybahgosh.lgusb2eth0.png"
+   },
+   "iconUri": "icons/org.ohmybahgosh.lgusb2eth0.png"
+  },
+  {
+   "id": "org.ohmybahgosh.entware",
+   "title": "Entware",
+   "shortDescription": "Entware for rooted LG webOS TVs: hundreds of Linux packages and a bash shell, plus one-press add-ons like Tailscale, Samba, Syncthing and Transmission.  Install, browse and remove packages from a Homebrew Channel TV app, manage passwords fr",
+   "category": "system",
+   "manifest": {
+    "id": "org.ohmybahgosh.entware",
+    "version": "2.17.7",
+    "type": "web",
+    "title": "Entware",
+    "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER",
+    "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.7/org.ohmybahgosh.entware_2.17.7_all.ipk",
+    "ipkHash": {
+     "sha256": "f2d58ad607879d91422e29384bcfc0a158633a8c148b046f241730f262e99ff8"
+    },
+    "ipkSize": 518716,
+    "rootRequired": true,
+    "iconUri": "icons/org.ohmybahgosh.entware.png"
+   },
+   "iconUri": "icons/org.ohmybahgosh.entware.png"
+  },
+  {
+   "id": "org.ohmybahgosh.fwblock",
+   "title": "FW Block",
+   "shortDescription": "Block LG firmware updates on rooted LG webOS TVs and keep root: turns off webOS's update check, blocks all 7 LG update servers, the fallback IP, LG Remote Support, phone app (ThinQ) updates and stray downloads.  A Homebrew Channel TV app wi",
+   "category": "system",
+   "manifest": {
+    "id": "org.ohmybahgosh.fwblock",
+    "version": "1.4.0",
+    "type": "web",
+    "title": "FW Block",
+    "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK",
+    "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK/releases/download/v1.4.0/org.ohmybahgosh.fwblock_1.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "85d22c79b75d77040bebfe8a2b912cc60028f8da4df908cbf2619789a2b8f1c6"
+    },
+    "ipkSize": 184850,
+    "rootRequired": true,
+    "iconUri": "icons/org.ohmybahgosh.fwblock.png"
+   },
+   "iconUri": "icons/org.ohmybahgosh.fwblock.png"
+  },
+  {
+   "id": "com.fireplace.player",
+   "title": "Fireplace",
+   "shortDescription": "A simple LG app to play a fireplace full screen. No ads, no bloat. Simple.",
+   "category": "screensaver",
+   "manifest": {
+    "id": "com.fireplace.player",
+    "version": "1.0.1",
+    "type": "web",
+    "title": "Fireplace",
+    "sourceUrl": "https://github.com/pabsi/lg-webos-fireplace",
+    "ipkUrl": "https://github.com/pabsi/lg-webos-fireplace/releases/download/v1.0.1/com.fireplace.player_1.0.1_all.ipk",
+    "ipkHash": {
+     "sha256": "4ec28a304e279fae2f6d549fee34f1d78ca682b9d17bad5eda0d52efafc68db3"
+    },
+    "ipkSize": 11870,
+    "iconUri": "icons/com.fireplace.player.png"
+   },
+   "iconUri": "icons/com.fireplace.player.png"
+  },
+  {
+   "id": "io.github.page437.exitgame",
+   "title": "Exit-Game",
+   "shortDescription": "Exit-Games für LG webOS (Homebrew), Handys als Controller – created by page437 with claude.ai",
+   "category": "game",
+   "manifest": {
+    "id": "io.github.page437.exitgame",
+    "version": "0.5.0",
+    "type": "web",
+    "title": "Exit-Game",
+    "sourceUrl": "https://github.com/page437/webos-exit-game",
+    "ipkUrl": "https://github.com/page437/webos-exit-game/releases/download/v0.5.0/io.github.page437.exitgame_0.5.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ae6b1e9aafd18e07f799cc92a2fbc3d576663f697019834523cffdc886bfdf8f"
+    },
+    "ipkSize": 68016,
+    "iconUri": "icons/io.github.page437.exitgame.png"
+   },
+   "iconUri": "icons/io.github.page437.exitgame.png"
+  },
+  {
+   "id": "io.github.page437.webradio",
+   "title": "Webradio",
+   "shortDescription": "Webradio für LG webOS (Homebrew): Genres, Suche, Favoriten, Zufallssender, Bildschirm aus – created by page437 with claude.ai",
+   "category": "multimedia",
+   "manifest": {
+    "id": "io.github.page437.webradio",
+    "version": "1.7.1",
+    "type": "web",
+    "title": "Webradio",
+    "sourceUrl": "https://github.com/page437/webos-webradio",
+    "ipkUrl": "https://github.com/page437/webos-webradio/releases/download/v1.7.1/io.github.page437.webradio_1.7.1_all.ipk",
+    "ipkHash": {
+     "sha256": "864bedbc4037579e7c5698193528fc91ddcb792cf9511935fd40413219ccba48"
+    },
+    "ipkSize": 29826,
+    "iconUri": "icons/io.github.page437.webradio.png"
+   },
+   "iconUri": "icons/io.github.page437.webradio.png"
+  },
+  {
+   "id": "com.doom.launcher",
+   "title": "webOS Doom",
+   "shortDescription": "",
+   "category": "game",
+   "manifest": {
+    "id": "com.doom.launcher",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "webOS Doom",
+    "sourceUrl": "https://github.com/pajretX/webos-doom-launcher",
+    "ipkUrl": "https://github.com/pajretX/webos-doom-launcher/releases/download/v1.0.0/com.doom.launcher_1.0.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "02476ae91814423758805b215c91384cf9aef5409eedcc2b53e167cb44bff3b0"
+    },
+    "ipkSize": 34921726,
+    "iconUri": "icons/com.doom.launcher.png"
+   },
+   "iconUri": "icons/com.doom.launcher.png"
+  },
+  {
+   "id": "io.github.patelthakkar.linuxdesktop",
+   "title": "Linux Desktop",
+   "shortDescription": "A Linux desktop environment for LG webOS TVs.",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.patelthakkar.linuxdesktop",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Linux Desktop",
+    "sourceUrl": "https://github.com/patelthakkar/webos-linux-desktop",
+    "ipkUrl": "https://github.com/patelthakkar/webos-linux-desktop/releases/download/v1.2.0/io.github.patelthakkar.linuxdesktop_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "cf38cd70b31b0e5cc3e86b3196de03cfdce73cd8c1e421ad2a4fcd16d6c02cec"
+    },
+    "ipkSize": 45162,
+    "iconUri": "icons/io.github.patelthakkar.linuxdesktop.png"
+   },
+   "iconUri": "icons/io.github.patelthakkar.linuxdesktop.png"
+  },
+  {
+   "id": "de.lumenhome.leiste",
+   "title": "Lumen Leiste",
+   "shortDescription": "Eigenes Hauptmenü, Source-Leiste und Schnelleinstellungen für gerootete LG webOS-Fernseher – mit Windows-Installer",
+   "category": "launcher",
+   "manifest": {
+    "id": "de.lumenhome.leiste",
+    "version": "1.3.1",
+    "type": "web",
+    "title": "Lumen Leiste",
+    "sourceUrl": "https://github.com/patrickpatr22/lumen-webos",
+    "ipkUrl": "https://github.com/patrickpatr22/lumen-webos/releases/download/1.14.0/lumen-leiste.ipk",
+    "ipkHash": {
+     "sha256": "635877b5dec7e168b63e42b0713d450210c434b51f4e9ebe00c143e6cc17212e"
+    },
+    "ipkSize": 100128,
+    "rootRequired": true,
+    "iconUri": "icons/de.lumenhome.leiste.png"
+   },
+   "iconUri": "icons/de.lumenhome.leiste.png"
+  },
+  {
+   "id": "com.omarchytv.home",
+   "title": "OmarchyTV",
+   "shortDescription": "Omarchy-styled tiling launcher ecosystem for Android TV, Google TV, LG webOS, Android Mobile & Linux/macOS/Omarchy PCs",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.omarchytv.home",
+    "version": "2.26.0",
+    "type": "web",
+    "title": "OmarchyTV",
+    "sourceUrl": "https://github.com/piermark/omarchytv",
+    "ipkUrl": "https://github.com/piermark/omarchytv/releases/download/v2.26.0/omarchytv-webos-2.26.0-testing.ipk",
+    "ipkHash": {
+     "sha256": "864e716786421204cfbeb91d2285f8db31d0637cb77dc8ac68757cb86c6fc925"
+    },
+    "ipkSize": 19644612,
+    "rootRequired": false,
+    "iconUri": "icons/com.omarchytv.home.png"
+   },
+   "iconUri": "icons/com.omarchytv.home.png"
+  },
+  {
+   "id": "io.github.pixelhush.unbadge",
+   "title": "Unbadge",
+   "shortDescription": "Unofficial community tool for LG webOS TVs: hides the Asli 4K badge and corner logo in the JioHotstar TV app. Not affiliated with JioStar or LG.",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.pixelhush.unbadge",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Unbadge",
+    "sourceUrl": "https://github.com/pixelhush/unbadge-webos",
+    "ipkUrl": "https://github.com/pixelhush/unbadge-webos/releases/download/v1.2.0/io.github.pixelhush.unbadge_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "e64915c320edc45fc9689a556e4d730d43eabfb0b04c7366a45c5c42140a234a"
+    },
+    "ipkSize": 25328,
+    "iconUri": "icons/io.github.pixelhush.unbadge.png"
+   },
+   "iconUri": "icons/io.github.pixelhush.unbadge.png"
+  },
+  {
+   "id": "com.crunchyroll.webos.native",
+   "title": "Crunchy",
+   "shortDescription": "Unofficial native Crunchyroll client for LG webOS TVs. Rust + OpenGL ES, no browser engine: starts 7x faster and uses about a third of the memory of a web app.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.crunchyroll.webos.native",
+    "version": "1.0.4",
+    "type": "web",
+    "title": "Crunchy",
+    "sourceUrl": "https://github.com/powky/crunchyroll-native-rust",
+    "ipkUrl": "https://github.com/powky/crunchyroll-native-rust/releases/download/v1.0.4/com.crunchyroll.webos.native_1.0.4_arm.ipk",
+    "ipkHash": {
+     "sha256": "9b8751b81c1ed8ceaaa17631d0cb5a995ac1e5b20eb6990210f8fc9314ff74e2"
+    },
+    "ipkSize": 4777208,
+    "iconUri": "icons/com.crunchyroll.webos.native.png"
+   },
+   "iconUri": "icons/com.crunchyroll.webos.native.png"
+  },
+  {
+   "id": "org.minimal.home",
+   "title": "Minimal Home",
+   "shortDescription": "A minimal, ad-free home screen replacement for rooted LG webOS TVs, with live app and input discovery, remote-friendly navigation, search, and customizable settings.",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.minimal.home",
+    "version": "1.7.0",
+    "type": "web",
+    "title": "Minimal Home",
+    "sourceUrl": "https://github.com/Pragalbha-Patil/webos-minimal-home",
+    "ipkUrl": "https://github.com/Pragalbha-Patil/webos-minimal-home/releases/download/v1.7.0/org.minimal.home_1.7.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ac6bbbc35191481ad0547bb5031cb5e519bd7e619d9ce68b88d4aaded8bd0eaa"
+    },
+    "ipkSize": 32122,
+    "rootRequired": true,
+    "iconUri": "icons/org.minimal.home.png"
+   },
+   "iconUri": "icons/org.minimal.home.png"
+  },
+  {
+   "id": "com.github.rafelis1997.stremiogpui",
+   "title": "Stremio GPUI",
+   "shortDescription": "Cliente Stremio em Rust e GPUI para TVs LG webOS ARMv7, com OpenGL ES e player Starfish.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.github.rafelis1997.stremiogpui",
+    "version": "0.1.1",
+    "type": "web",
+    "title": "Stremio GPUI",
+    "sourceUrl": "https://github.com/rafelis1997/stremio-gpui",
+    "ipkUrl": "https://github.com/rafelis1997/stremio-gpui/releases/download/v0.1.1/com.github.rafelis1997.stremiogpui_0.1.1_arm.ipk",
+    "ipkHash": {
+     "sha256": "0244d2ca597cc0363a20c541607dbf4b1cc41804715af5844798e8715f89e0f8"
+    },
+    "ipkSize": 10386528,
+    "iconUri": "icons/com.github.rafelis1997.stremiogpui.png"
+   },
+   "iconUri": "icons/com.github.rafelis1997.stremiogpui.png"
+  },
+  {
+   "id": "com.github.rafelis1997.stremionative",
+   "title": "Stremio Native",
+   "shortDescription": "Native 60fps C++17 Stremio client for LG webOS TVs",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.github.rafelis1997.stremionative",
+    "version": "1.3.1",
+    "type": "web",
+    "title": "Stremio Native",
+    "sourceUrl": "https://github.com/rafelis1997/stremio-webos-native",
+    "ipkUrl": "https://github.com/rafelis1997/stremio-webos-native/releases/download/v1.3.1/com.github.rafelis1997.stremionative_1.3.1_arm.ipk",
+    "ipkHash": {
+     "sha256": "f205a10000295b6d422a5ab5d1f094068d1c6dbe2e9ed89d9b3b0eee467d8051"
+    },
+    "ipkSize": 3101108,
+    "iconUri": "icons/com.github.rafelis1997.stremionative.png"
+   },
+   "iconUri": "icons/com.github.rafelis1997.stremionative.png"
+  },
+  {
+   "id": "com.butterpollo.nightjar",
+   "title": "Nightjar",
+   "shortDescription": "Play your PC games, or work on your PC, from your phone, handheld, TV or computer. Free and open source, no accounts, no ads: low latency, HDR, any controller, one library for all your stores. Works with Rubylight, Sunshine, Apollo, Vibepol",
+   "category": "game",
+   "manifest": {
+    "id": "com.butterpollo.nightjar",
+    "version": "8.1.5",
+    "type": "web",
+    "title": "Nightjar",
+    "sourceUrl": "https://github.com/RamazanKara/nightjar",
+    "ipkUrl": "https://github.com/RamazanKara/nightjar/releases/download/v8.1.5/com.butterpollo.nightjar_8.1.5_arm.ipk",
+    "ipkHash": {
+     "sha256": "2ccc62e52349aa435330e8c3c605be87c365d4fc9638bc1eb392626380873f31"
+    },
+    "ipkSize": 14001222,
+    "iconUri": "icons/com.butterpollo.nightjar.png"
+   },
+   "iconUri": "icons/com.butterpollo.nightjar.png"
+  },
+  {
+   "id": "app.telalivre.tv",
+   "title": "TelaLivre",
+   "shortDescription": "Player IPTV livre (GPL-3.0) para Smart TVs Samsung (Tizen) e LG (webOS). Não fornece conteúdo: use a sua própria lista. | Free IPTV player (GPL-3.0) for Samsung (Tizen) and LG (webOS) Smart TVs. Provides no content: bring your own list.",
+   "category": "streaming",
+   "manifest": {
+    "id": "app.telalivre.tv",
+    "version": "0.1.1",
+    "type": "web",
+    "title": "TelaLivre",
+    "sourceUrl": "https://github.com/raphmsc/telalivre",
+    "ipkUrl": "https://github.com/raphmsc/telalivre/releases/download/v0.1.1/TelaLivre-lgos-0.1.1.ipk",
+    "ipkHash": {
+     "sha256": "699a964e2a8bcaaf20293dd29de610f4eb9e1c274da7141608367747a7244b57"
+    },
+    "ipkSize": 46896,
+    "iconUri": "icons/app.telalivre.tv.png"
+   },
+   "iconUri": "icons/app.telalivre.tv.png"
+  },
+  {
+   "id": "com.ravboni.raceweekend",
+   "title": "Race Weekend",
+   "shortDescription": "Race Weekend - unofficial F1 TV app for LG webOS",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.ravboni.raceweekend",
+    "version": "0.2.1",
+    "type": "web",
+    "title": "Race Weekend",
+    "sourceUrl": "https://github.com/Ravboni/race-weekend",
+    "ipkUrl": "https://github.com/Ravboni/race-weekend/releases/download/v0.2.1/com.ravboni.raceweekend_0.2.1_all.ipk",
+    "ipkHash": {
+     "sha256": "8bb934bd1ed544e0858bd524d12e2dfeaffd739790f1fa1995fcd5b0c9302131"
+    },
+    "ipkSize": 584254,
+    "iconUri": "icons/com.ravboni.raceweekend.png"
+   },
+   "iconUri": "icons/com.ravboni.raceweekend.png"
+  },
+  {
+   "id": "com.gathin.tvhome",
+   "title": "Home",
+   "shortDescription": "A clean home screen for LG webOS. No root. No always-on computer. On-TV Home-button helper, a customizable app grid and dock, and a way back to LG Home.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.gathin.tvhome",
+    "version": "1.27.0",
+    "type": "web",
+    "title": "Home",
+    "sourceUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos",
+    "ipkUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos/releases/download/v1.37.0/com.gathin.tvhome_1.27.0_all.ipk",
+    "ipkHash": {
+     "sha256": "773221e643e4d4fcad380b190d4c6ef28332df47d2698ad5b4ef80c649ee30db"
+    },
+    "ipkSize": 32804440,
+    "rootRequired": false,
+    "iconUri": "icons/com.gathin.tvhome.png"
+   },
+   "iconUri": "icons/com.gathin.tvhome.png"
+  },
+  {
+   "id": "org.cleantv.home",
+   "title": "Clean TV Home",
+   "shortDescription": "Clean, Swiss-editorial 1080p home screen launcher for Samsung Tizen Smart TVs - 5 layouts, live terrestrial TV tuner, ad-free YouTube and Movy integration (MIT)",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.cleantv.home",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Clean TV Home",
+    "sourceUrl": "https://github.com/Realwaan/clean-tv-home",
+    "ipkUrl": "https://github.com/Realwaan/clean-tv-home/releases/download/v1.1.0/org.cleantv.home_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ae4d427fd698bc12d068c030bcb2e9733ec945d216fe6c4d36177527b5d8b792"
+    },
+    "ipkSize": 2832168,
+    "iconUri": "icons/org.cleantv.home.png"
+   },
+   "iconUri": "icons/org.cleantv.home.png"
+  },
+  {
+   "id": "com.community.heroherotv",
+   "title": "Herohero TV",
+   "shortDescription": "Unofficial Herohero player for LG webOS TVs with English and Czech installers and simulator support.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.community.heroherotv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Herohero TV",
+    "sourceUrl": "https://github.com/rebrma/herohero-webos",
+    "ipkUrl": "https://github.com/rebrma/herohero-webos/releases/download/v1.0.0/com.community.heroherotv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "c8222af42b3f08b3b0762fcefcd5f5455300f1c94dac241873e3b0ed2d0ed402"
+    },
+    "ipkSize": 231700,
+    "iconUri": "icons/com.community.heroherotv.png"
+   },
+   "iconUri": "icons/com.community.heroherotv.png"
+  },
+  {
+   "id": "dev.housecontrol.webos",
+   "title": "House Control",
+   "shortDescription": "Standalone 3D Home Assistant controller for LG webOS TVs, based on House Control TV",
+   "category": "utility",
+   "manifest": {
+    "id": "dev.housecontrol.webos",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "House Control",
+    "sourceUrl": "https://github.com/repparw/house-control-webos",
+    "ipkUrl": "https://github.com/repparw/house-control-webos/releases/download/v1.1.0/dev.housecontrol.webos_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "245f7227999c10c42a3537071278c337a790ce56e4df1c6605e2ce78243ac3cc"
+    },
+    "ipkSize": 305624,
+    "iconUri": "icons/dev.housecontrol.webos.png"
+   },
+   "iconUri": "icons/dev.housecontrol.webos.png"
+  },
+  {
+   "id": "com.github.rf1705.bluetoothhidfix",
+   "title": "Bluetooth HID Fix",
+   "shortDescription": "",
+   "category": "system",
+   "manifest": {
+    "id": "com.github.rf1705.bluetoothhidfix",
+    "version": "0.1.1",
+    "type": "web",
+    "title": "Bluetooth HID Fix",
+    "sourceUrl": "https://github.com/RF1705/Bluetooth-HID-Fix",
+    "ipkUrl": "https://github.com/RF1705/Bluetooth-HID-Fix/releases/download/v0.1.1/com.github.rf1705.bluetoothhidfix_0.1.1_all.ipk",
+    "ipkHash": {
+     "sha256": "10faee01ccc731d125b33fb084f6923759bbffc9c14f43e98533300f25715257"
+    },
+    "ipkSize": 352386,
+    "iconUri": "icons/com.github.rf1705.bluetoothhidfix.png"
+   },
+   "iconUri": "icons/com.github.rf1705.bluetoothhidfix.png"
+  },
+  {
+   "id": "com.ribin.lumenplay",
+   "title": "LumenPlay",
+   "shortDescription": "One player for Plex, Jellyfin & Emby on Android TV: a single merged Home, a version picker for titles on several servers, online subtitles and a fast, fluid player. LG webOS & Samsung Tizen app in progress.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.ribin.lumenplay",
+    "version": "0.5.9",
+    "type": "web",
+    "title": "LumenPlay",
+    "sourceUrl": "https://github.com/ribinroy/lumenPlay",
+    "ipkUrl": "https://github.com/ribinroy/lumenPlay/releases/download/v0.5.9/lumenplay-0.5.9-lg-webos.ipk",
+    "ipkHash": {
+     "sha256": "3d085cfe57f1e02d63ef6e43e2e5aebab29bccc09a696229d447a3f0bd9d2961"
+    },
+    "ipkSize": 311102,
+    "iconUri": "icons/com.ribin.lumenplay.png"
+   },
+   "iconUri": "icons/com.ribin.lumenplay.png"
+  },
+  {
+   "id": "com.rogger.paperplane",
+   "title": "Paper Plane",
+   "shortDescription": "Calm free-flight paper plane for LG webOS TVs, steered by tilting the Magic Remote (three.js)",
+   "category": "game",
+   "manifest": {
+    "id": "com.rogger.paperplane",
+    "version": "0.9.7",
+    "type": "web",
+    "title": "Paper Plane",
+    "sourceUrl": "https://github.com/RoggerFabri/paper-plane",
+    "ipkUrl": "https://github.com/RoggerFabri/paper-plane/releases/download/v0.9.7/com.rogger.paperplane_0.9.7_all.ipk",
+    "ipkHash": {
+     "sha256": "90c55f63b0437f2985572745ef26f366bd67c6c039d4217e595466f14e6dbb7f"
+    },
+    "ipkSize": 218376,
+    "iconUri": "icons/com.rogger.paperplane.png"
+   },
+   "iconUri": "icons/com.rogger.paperplane.png"
+  },
+  {
+   "id": "com.lgvpn.app",
+   "title": "LG VPN",
+   "shortDescription": "LG VPN for LG LJ594V (webOS 3.9.3): VLESS+Reality, sing-box, subscription manager, Russian UI, auto-update",
+   "category": "utility",
+   "manifest": {
+    "id": "com.lgvpn.app",
+    "version": "0.3.0",
+    "type": "web",
+    "title": "LG VPN",
+    "sourceUrl": "https://github.com/rwarx/lg-vpn",
+    "ipkUrl": "https://github.com/rwarx/lg-vpn/releases/download/v0.3.0/LG-VPN.ipk",
+    "ipkHash": {
+     "sha256": "013ae7ade285a85073353287670b8bf9234d7eeb9a76976c409ae7461e2284be"
+    },
+    "ipkSize": 59990,
+    "iconUri": "icons/com.lgvpn.app.png"
+   },
+   "iconUri": "icons/com.lgvpn.app.png"
+  },
+  {
+   "id": "de.federfieber.tv",
+   "title": "Federfieber",
+   "shortDescription": "eine Art Moorhuhn für LG Smart TV",
+   "category": "game",
+   "manifest": {
+    "id": "de.federfieber.tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Federfieber",
+    "sourceUrl": "https://github.com/Sam4000der2/Federfieber_on_LG",
+    "ipkUrl": "https://github.com/Sam4000der2/Federfieber_on_LG/releases/download/v2026.12.22-1552/de.federfieber.tv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "313bba1ce21890b187f054a54bb12cde77cb285489f5159ecbffc58d250eee9c"
+    },
+    "ipkSize": 18890,
+    "iconUri": "icons/de.federfieber.tv.png"
+   },
+   "iconUri": "icons/de.federfieber.tv.png"
+  },
+  {
+   "id": "de.stkclassic.tv",
+   "title": "SuperTuxKart Classic TV",
+   "shortDescription": "A SuperTux Kart vibe code Migrationen for LG Smart TV",
+   "category": "game",
+   "manifest": {
+    "id": "de.stkclassic.tv",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "SuperTuxKart Classic TV",
+    "sourceUrl": "https://github.com/Sam4000der2/SuperTux_Kart_on_LG",
+    "ipkUrl": "https://github.com/Sam4000der2/SuperTux_Kart_on_LG/releases/download/v1.3.0.zip/de.stkclassic.tv_0.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "feda7ae27517abcffb03395701e31daa5fc903b9a6244d61d210f9fab828d7dc"
+    },
+    "ipkSize": 8846252,
+    "iconUri": "icons/de.stkclassic.tv.png"
+   },
+   "iconUri": "icons/de.stkclassic.tv.png"
+  },
+  {
+   "id": "de.local.supertux",
+   "title": "SuperTux TV",
+   "shortDescription": "A SuperTux vibe code Migrationen for LG Smart TV",
+   "category": "game",
+   "manifest": {
+    "id": "de.local.supertux",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "SuperTux TV",
+    "sourceUrl": "https://github.com/Sam4000der2/SuperTux_on_LG",
+    "ipkUrl": "https://github.com/Sam4000der2/SuperTux_on_LG/releases/download/v2.2.0/de.local.supertux_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "2d4901983730f49210bb99999d244012e7241a8e45f43675c97bd1e9b8956834"
+    },
+    "ipkSize": 7397342,
+    "iconUri": "icons/de.local.supertux.png"
+   },
+   "iconUri": "icons/de.local.supertux.png"
+  },
+  {
+   "id": "io.github.samyn92.aerialhome",
+   "title": "Aerial Home",
+   "shortDescription": "Ad-free home screen for rooted LG webOS TVs: aerial video behind a clean glass dock",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.samyn92.aerialhome",
+    "version": "1.7.0",
+    "type": "web",
+    "title": "Aerial Home",
+    "sourceUrl": "https://github.com/samyn92/aerial-home",
+    "ipkUrl": "https://github.com/samyn92/aerial-home/releases/download/v1.7.0/io.github.samyn92.aerialhome_1.7.0_all.ipk",
+    "ipkHash": {
+     "sha256": "7ae973fb4b917f00e73224a53eeedf2478c12e202d57a79f5fea61b295430a4d"
+    },
+    "ipkSize": 168466,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.samyn92.aerialhome.png"
+   },
+   "iconUri": "icons/io.github.samyn92.aerialhome.png"
+  },
+  {
+   "id": "com.sancho.cleaner",
+   "title": "Очистка ТВ",
+   "shortDescription": "Приложение и фоновый Node.js-демон для очистки памяти, кэшей и управления приложениями/службами и автозапуском на телевизорах LG webOS",
+   "category": "system",
+   "manifest": {
+    "id": "com.sancho.cleaner",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "Очистка ТВ",
+    "sourceUrl": "https://github.com/sanchousmutant/cleaner_webos",
+    "ipkUrl": "https://github.com/sanchousmutant/cleaner_webos/releases/download/v1.2.0/com.sancho.cleaner_1.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "0cb6139d91f937de27b205b2f6164bb709b9fd28bb25b761d8c4f5667b1641fb"
+    },
+    "ipkSize": 64690,
+    "iconUri": "icons/com.sancho.cleaner.png"
+   },
+   "iconUri": "icons/com.sancho.cleaner.png"
+  },
+  {
+   "id": "com.tvnavigator.webos",
+   "title": "TV Navigator",
+   "shortDescription": "An optimized, full-featured IPTV player designed specifically for **LG webOS Smart TVs** (compatible with older webOS 3.x+ versions as well as modern versions).  This app allows you to stream and organize Live TV channels, Movies, and Serie",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.tvnavigator.webos",
+    "version": "1.0.81",
+    "type": "web",
+    "title": "TV Navigator",
+    "sourceUrl": "https://github.com/saqlainraza14/IPTV-webOS-Player",
+    "ipkUrl": "https://github.com/saqlainraza14/IPTV-webOS-Player/releases/download/IPTV/com.tvnavigator.webos_1.0.81_all.ipk",
+    "ipkHash": {
+     "sha256": "e14b7b21d2eb91ec7ceea6bcfd50bcd18a08e0f5b4560cda9189ff77bfc28fe3"
+    },
+    "ipkSize": 4006914,
+    "iconUri": "icons/com.tvnavigator.webos.png"
+   },
+   "iconUri": "icons/com.tvnavigator.webos.png"
+  },
+  {
+   "id": "io.github.scratcheverywhere",
+   "title": "Scratch Everywhere!",
+   "shortDescription": "Custom Scratch Runtime made in C++!",
+   "category": "game",
+   "manifest": {
+    "id": "io.github.scratcheverywhere",
+    "version": "1.3.0",
+    "type": "web",
+    "title": "Scratch Everywhere!",
+    "sourceUrl": "https://github.com/ScratchEverywhere/ScratchEverywhere",
+    "ipkUrl": "https://github.com/ScratchEverywhere/ScratchEverywhere/releases/download/1.3/scratch-webos.ipk",
+    "ipkHash": {
+     "sha256": "e4ffbcbb874c3a0cbc751d0d764287d4519193994974e49922a7a0d95ce9828e"
+    },
+    "ipkSize": 10772686,
+    "iconUri": "icons/io.github.scratcheverywhere.png"
+   },
+   "iconUri": "icons/io.github.scratcheverywhere.png"
+  },
+  {
+   "id": "com.screentinker.player",
+   "title": "ScreenTinker",
+   "shortDescription": "Open-source digital signage management software. Control content on TVs, displays, and kiosks from anywhere.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.screentinker.player",
+    "version": "3.5.0",
+    "type": "web",
+    "title": "ScreenTinker",
+    "sourceUrl": "https://github.com/screentinker/screentinker",
+    "ipkUrl": "https://github.com/screentinker/screentinker/releases/download/v3.5.0/ScreenTinker.ipk",
+    "ipkHash": {
+     "sha256": "ca3221a7fb5931a083f3676276ce1649e23ce47adf2f0c6cc5b862747f18d1dc"
+    },
+    "ipkSize": 16684,
+    "iconUri": "icons/com.screentinker.player.png"
+   },
+   "iconUri": "icons/com.screentinker.player.png"
+  },
+  {
+   "id": "com.zidlas.iptv",
+   "title": "Zıdlas IPTV",
+   "shortDescription": "Zıdlas IPTV — Modern, açık kaynaklı (GPLv3) çoklu platform IPTV oynatıcı: Windows 64-Bit, Android TV / Google TV, Fire TV, iOS, Samsung Tizen & LG webOS (tvOS Cam Tema, Çift Motor ExoPlayer+libmpv, 14 Günlük EPG, Spor Merkezi, Çoklu İzleme)",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.zidlas.iptv",
+    "version": "1.6.11",
+    "type": "web",
+    "title": "Zıdlas IPTV",
+    "sourceUrl": "https://github.com/secretgol/ZidlasIPTV",
+    "ipkUrl": "https://github.com/secretgol/ZidlasIPTV/releases/download/v1.6.11/ZidlasIPTV-LG-webOS-1.6.11.ipk",
+    "ipkHash": {
+     "sha256": "f0d1a22a0f2b6d2fa973a76ec46961091ff6aa925b1dd249e1a779b316996c06"
+    },
+    "ipkSize": 163940,
+    "iconUri": "icons/com.zidlas.iptv.png"
+   },
+   "iconUri": "icons/com.zidlas.iptv.png"
+  },
+  {
+   "id": "com.bestiptv.tv",
+   "title": "Best IPTV",
+   "shortDescription": "Best IPTV player: M3U playlists + XMLTV guide for Windows and LG webOS",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.bestiptv.tv",
+    "version": "1.5.3",
+    "type": "web",
+    "title": "Best IPTV",
+    "sourceUrl": "https://github.com/shakhid/BestIPTV-player",
+    "ipkUrl": "https://github.com/shakhid/BestIPTV-player/releases/download/v1.2.1/BestIPTV-webOS-1.5.3.ipk",
+    "ipkHash": {
+     "sha256": "00e14e41de59e9e90e85c74c0797bd148c504a34e1ad489fc507d2ff8b2c0ac1"
+    },
+    "ipkSize": 426724,
+    "iconUri": "icons/com.bestiptv.tv.png"
+   },
+   "iconUri": "icons/com.bestiptv.tv.png"
+  },
+  {
+   "id": "com.homebrew.loginkeeper",
+   "title": "Login Keeper",
+   "shortDescription": "Backs up and restores app logins (YouTube, Hotstar and other web apps) on rooted LG webOS TVs",
+   "category": "utility",
+   "manifest": {
+    "id": "com.homebrew.loginkeeper",
+    "version": "1.0.3",
+    "type": "web",
+    "title": "Login Keeper",
+    "sourceUrl": "https://github.com/Shantil-K/LoginKeeper",
+    "ipkUrl": "https://github.com/Shantil-K/LoginKeeper/releases/download/v1.0.3/com.homebrew.loginkeeper_1.0.3_all.ipk",
+    "ipkHash": {
+     "sha256": "6d0a0679befb34cee9b73a4c9ef06219cda3624104a3078f43982f5c18a617cb"
+    },
+    "ipkSize": 46282,
+    "rootRequired": true,
+    "iconUri": "icons/com.homebrew.loginkeeper.png"
+   },
+   "iconUri": "icons/com.homebrew.loginkeeper.png"
+  },
+  {
+   "id": "org.jellyfin.webos.fast",
+   "title": "Jellyfin Fast",
+   "shortDescription": "Lightweight Jellyfin client for LG webOS, Android TV and Google TV with SyncPlay, viewer profiles and optional Seerr integration.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "org.jellyfin.webos.fast",
+    "version": "1.6.1",
+    "type": "web",
+    "title": "Jellyfin Fast",
+    "sourceUrl": "https://github.com/shehatesdenis/jellyfin-fast",
+    "ipkUrl": "https://github.com/shehatesdenis/jellyfin-fast/releases/download/v1.6.1/org.jellyfin.webos.fast_1.6.1_all.ipk",
+    "ipkHash": {
+     "sha256": "24369d6dddd2701aeefaa2c7b412566c3e6478c14f8c77b1939412fa1c033395"
+    },
+    "ipkSize": 220332,
+    "iconUri": "icons/org.jellyfin.webos.fast.png"
+   },
+   "iconUri": "icons/org.jellyfin.webos.fast.png"
+  },
+  {
+   "id": "com.tobevpn.app",
+   "title": "ToBeVPN",
+   "shortDescription": "ToBeVPN Android TV — VLESS/XRay client",
+   "category": "utility",
+   "manifest": {
+    "id": "com.tobevpn.app",
+    "version": "1.0.43",
+    "type": "web",
+    "title": "ToBeVPN",
+    "sourceUrl": "https://github.com/Shoolife/ToBeVPN-TV",
+    "ipkUrl": "https://github.com/Shoolife/ToBeVPN-TV/releases/download/v1.0.43-tv/ToBeVPN-TV-1.0.43-tv-webos.ipk",
+    "ipkHash": {
+     "sha256": "e6dfa9242b7b6222881e9ceebdb4156168e8b0f3d460e961ad1e915d26782896"
+    },
+    "ipkSize": 21433234,
+    "iconUri": "icons/com.tobevpn.app.png"
+   },
+   "iconUri": "icons/com.tobevpn.app.png"
+  },
+  {
+   "id": "co.mivibra.tv",
+   "title": "MiVibra TV",
+   "shortDescription": "MiVibra TV: reproductor para Android TV, celular y tablet. Tus listas (M3U, Xtream, Portal/MAC), Jellyfin/Plex, YouTube, Twitch, Kick y juegos clásicos estilo consola.",
+   "category": "streaming",
+   "manifest": {
+    "id": "co.mivibra.tv",
+    "version": "1.0.719",
+    "type": "web",
+    "title": "MiVibra TV",
+    "sourceUrl": "https://github.com/simank19/mivibra-tv",
+    "ipkUrl": "https://github.com/simank19/mivibra-tv/releases/download/build-719/MiVibraTV-LG.ipk",
+    "ipkHash": {
+     "sha256": "3cf5351d6ed57087da2866198607e517ed4a4c414dd646da498b685cfe64145a"
+    },
+    "ipkSize": 2838940,
+    "rootRequired": false,
+    "iconUri": "icons/co.mivibra.tv.png"
+   },
+   "iconUri": "icons/co.mivibra.tv.png"
+  },
+  {
+   "id": "com.sinan.litestream",
+   "title": "LiteStream",
+   "shortDescription": "Lightweight Stremio-addon client for old LG webOS TVs (webOS 3.x/4.x)",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.sinan.litestream",
+    "version": "1.2.0",
+    "type": "web",
+    "title": "LiteStream",
+    "sourceUrl": "https://github.com/SinanKulen/webos-legacy-stremio",
+    "ipkUrl": "https://github.com/SinanKulen/webos-legacy-stremio/releases/download/v1.2.0/litestream-1.2.0-release-nokeys.ipk",
+    "ipkHash": {
+     "sha256": "a46aeab9c4bd886f635ae017b03cb086cb9a1dc46f762517587bbb6d5d56dbdf"
+    },
+    "ipkSize": 24428,
+    "iconUri": "icons/com.sinan.litestream.png"
+   },
+   "iconUri": "icons/com.sinan.litestream.png"
+  },
+  {
+   "id": "de.skrworks.ledremote",
+   "title": "LED Remote",
+   "shortDescription": "Brightness panel and live LED status for HyperHDR on rooted LG webOS TVs",
+   "category": "amblight",
+   "manifest": {
+    "id": "de.skrworks.ledremote",
+    "version": "1.4.0",
+    "type": "web",
+    "title": "LED Remote",
+    "sourceUrl": "https://github.com/SKrissel/webos-led-remote",
+    "ipkUrl": "https://github.com/SKrissel/webos-led-remote/releases/download/v1.4.0/de.skrworks.ledremote_1.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "a3643b47dc7424ca1554e829b49e9cb7fc44429df5144bf8238ae161c4e70df5"
+    },
+    "ipkSize": 28368,
+    "rootRequired": true,
+    "iconUri": "icons/de.skrworks.ledremote.png"
+   },
+   "iconUri": "icons/de.skrworks.ledremote.png"
+  },
+  {
+   "id": "de.skrworks.truehd",
+   "title": "TrueHD Passthrough",
+   "shortDescription": "Dolby TrueHD and Atmos from Jellyfin over eARC on rooted LG webOS TVs",
+   "category": "system",
+   "manifest": {
+    "id": "de.skrworks.truehd",
+    "version": "1.1.0",
+    "type": "web",
+    "title": "TrueHD Passthrough",
+    "sourceUrl": "https://github.com/SKrissel/webos-truehd-passthrough",
+    "ipkUrl": "https://github.com/SKrissel/webos-truehd-passthrough/releases/download/v1.1.0/de.skrworks.truehd_1.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "d0977bca8a44dd8a7d069acc9729d6ef1ea697b2ed87e4f9af03d66e77dff2d6"
+    },
+    "ipkSize": 48666,
+    "rootRequired": true,
+    "iconUri": "icons/de.skrworks.truehd.png"
+   },
+   "iconUri": "icons/de.skrworks.truehd.png"
+  },
+  {
+   "id": "com.soar.tv.launcher",
+   "title": "Casa",
+   "shortDescription": "Launcher limpo para LG webOS TV, com favoritos, catálogo nativo e central de controle.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.soar.tv.launcher",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Casa",
+    "sourceUrl": "https://github.com/SmookeyDev/casa-webos-launcher",
+    "ipkUrl": "https://github.com/SmookeyDev/casa-webos-launcher/releases/download/v0.2.0/com.soar.tv.launcher_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "032ac08a270595be9a67305fc112f43004657df016724494f99762b41c1ef624"
+    },
+    "ipkSize": 1691142,
+    "iconUri": "icons/com.soar.tv.launcher.png"
+   },
+   "iconUri": "icons/com.soar.tv.launcher.png"
+  },
+  {
+   "id": "com.sostk.reactfin",
+   "title": "React Fin",
+   "shortDescription": "Jellyfin client for LG webOS TVs, in React Native",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.sostk.reactfin",
+    "version": "0.1.4",
+    "type": "web",
+    "title": "React Fin",
+    "sourceUrl": "https://github.com/sostk/reactfin",
+    "ipkUrl": "https://github.com/sostk/reactfin/releases/download/v0.1.4/com.sostk.reactfin_0.1.4_arm.ipk",
+    "ipkHash": {
+     "sha256": "1316d09b8f880cd6f3deedcafd1a8728107d25eab3d3487046e60eb4d625318a"
+    },
+    "ipkSize": 11071194,
+    "iconUri": "icons/com.sostk.reactfin.png"
+   },
+   "iconUri": "icons/com.sostk.reactfin.png"
+  },
+  {
+   "id": "com.family.ringtv.bar",
+   "title": "Ring doorbell bar",
+   "shortDescription": "Unofficial Ring camera app for LG webOS TVs. MIT-licensed source and downloadable IPK packages.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.family.ringtv.bar",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Ring doorbell bar",
+    "sourceUrl": "https://github.com/SpY-1337/LG-webOS-TV-Ring-app",
+    "ipkUrl": "https://github.com/SpY-1337/LG-webOS-TV-Ring-app/releases/download/v1.0.0/com.family.ringtv.bar_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f7ac63fa35ca67f21a417cbd7b29aa636b5435e7c5d2b101de0620208149245d"
+    },
+    "ipkSize": 328144,
+    "iconUri": "icons/com.family.ringtv.bar.png"
+   },
+   "iconUri": "icons/com.family.ringtv.bar.png"
+  },
+  {
+   "id": "org.webosbrew.vkvideo.adfree",
+   "title": "VK Video AdFree 4K",
+   "shortDescription": "Ultra-fast 4K AdFree VK Video Client for LG webOS TV (10-Foot UI, Hero Showcase, Magic Remote)",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.webosbrew.vkvideo.adfree",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "VK Video AdFree 4K",
+    "sourceUrl": "https://github.com/st0rer/vkvideo-webos-adfree",
+    "ipkUrl": "https://github.com/st0rer/vkvideo-webos-adfree/releases/download/v1.0.0/org.webosbrew.vkvideo.adfree_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "ef99d24612e0ce598e457ee3d208f5cd6408032e76b0e4c83dcd6ecb45e573c8"
+    },
+    "ipkSize": 422360,
+    "iconUri": "icons/org.webosbrew.vkvideo.adfree.png"
+   },
+   "iconUri": "icons/org.webosbrew.vkvideo.adfree.png"
+  },
+  {
+   "id": "com.starkillervv.qcradio",
+   "title": "QC Radio",
+   "shortDescription": "Québec radio player for webOS TVs — 43 stations, logo grid, black-screen listening, fireplace with music",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.starkillervv.qcradio",
+    "version": "1.4.4",
+    "type": "web",
+    "title": "QC Radio",
+    "sourceUrl": "https://github.com/StarkillerVv/qc-radio",
+    "ipkUrl": "https://github.com/StarkillerVv/qc-radio/releases/download/v1.4.4/com.starkillervv.qcradio_1.4.4_all.ipk",
+    "ipkHash": {
+     "sha256": "36472d502e65c17fdb7f20207c0de1e4aecac98cace3fd3cc102366828798d78"
+    },
+    "ipkSize": 2380832,
+    "iconUri": "icons/com.starkillervv.qcradio.png"
+   },
+   "iconUri": "icons/com.starkillervv.qcradio.png"
+  },
+  {
+   "id": "com.inputbay.app",
+   "title": "InputBay",
+   "shortDescription": "",
+   "category": "system",
+   "manifest": {
+    "id": "com.inputbay.app",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "InputBay",
+    "sourceUrl": "https://github.com/stratis-myritzis/webos-InputBay",
+    "ipkUrl": "https://github.com/stratis-myritzis/webos-InputBay/releases/download/v0.1.0/InputBay-0.1.0.ipk",
+    "ipkHash": {
+     "sha256": "ee717a63fbe230e8be53d22ac87c7c393307ee5e1a961cd02dffc3baa2bca296"
+    },
+    "ipkSize": 543368,
+    "iconUri": "icons/com.inputbay.app.png"
+   },
+   "iconUri": "icons/com.inputbay.app.png"
+  },
+  {
+   "id": "io.github.alexesmm.legacytv",
+   "title": "StremCompat",
+   "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.alexesmm.legacytv",
+    "version": "4.9.3",
+    "type": "web",
+    "title": "StremCompat",
+    "sourceUrl": "https://github.com/StremCompat/webos",
+    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.9.3/StremCompat-v4.9.3-1080p.ipk",
+    "ipkHash": {
+     "sha256": "cbb2857fb9b109ae8e52a5a3dcd460e53bbfac93d6305358337433b202a37bba"
+    },
+    "ipkSize": 7073448,
+    "iconUri": "icons/io.github.alexesmm.legacytv.png"
+   },
+   "iconUri": "icons/io.github.alexesmm.legacytv.png"
+  },
+  {
+   "id": "com.sunplay.player",
+   "title": "SunPlay",
+   "shortDescription": "High-performance media player and streamer for LG webOS TV with hardware decoding, 4K HDR support, embedded & OpenSubtitles, and phone QR sharing.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.sunplay.player",
+    "version": "1.0.11",
+    "type": "web",
+    "title": "SunPlay",
+    "sourceUrl": "https://github.com/Sundeeppazhoor/SunPlay",
+    "ipkUrl": "https://github.com/Sundeeppazhoor/SunPlay/releases/download/v1.0.11/com.sunplay.player_1.0.11_all.ipk",
+    "ipkHash": {
+     "sha256": "38089f0d0694c64ea08bc64d614851f42ddfa44ef4967d42701a2640138bf705"
+    },
+    "ipkSize": 95258,
+    "iconUri": "icons/com.sunplay.player.png"
+   },
+   "iconUri": "icons/com.sunplay.player.png"
+  },
+  {
+   "id": "com.home.parentcameras.player",
+   "title": "Home Cameras",
+   "shortDescription": "LG webOS TV app for Hikvision DVR live views, recording playback and event navigation over a local network.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.home.parentcameras.player",
+    "version": "2.6.4",
+    "type": "web",
+    "title": "Home Cameras",
+    "sourceUrl": "https://github.com/Suresh-inbit/HikPlayer",
+    "ipkUrl": "https://github.com/Suresh-inbit/HikPlayer/releases/download/v2.6.4/com.home.parentcameras.player_2.6.4_all.ipk",
+    "ipkHash": {
+     "sha256": "370bdf394f8188676fa5e989e917395d872479b4780a798a8ba354bd28cc61fe"
+    },
+    "ipkSize": 46438,
+    "iconUri": "icons/com.home.parentcameras.player.png"
+   },
+   "iconUri": "icons/com.home.parentcameras.player.png"
+  },
+  {
+   "id": "uz.skmate.iptv",
+   "title": "SkMate IPTV",
+   "shortDescription": "SkMate IPTV — free, open-source IPTV player without ads for Android TV, Google TV, Fire TV, LG webOS and Samsung Tizen smart TVs. M3U, Xtream Codes, Stalker portal, EPG/XMLTV guide, catch-up archive, TMDB posters. Бесплатный IPTV-плеер для ",
+   "category": "streaming",
+   "manifest": {
+    "id": "uz.skmate.iptv",
+    "version": "2.9.21",
+    "type": "web",
+    "title": "SkMate IPTV",
+    "sourceUrl": "https://github.com/swensi17/skmate-iptv",
+    "ipkUrl": "https://github.com/swensi17/skmate-iptv/releases/download/v2.9.21/SkMate-IPTV-webos-v2.9.21.ipk",
+    "ipkHash": {
+     "sha256": "6849cb9574a1255c10e2f91f51202af541440e333676b7626d0cbf2ad9914dd0"
+    },
+    "ipkSize": 4951072,
+    "iconUri": "icons/uz.skmate.iptv.png"
+   },
+   "iconUri": "icons/uz.skmate.iptv.png"
+  },
+  {
+   "id": "io.github.swenz.bootinputswitcher",
+   "title": "Boot Input Switcher",
+   "shortDescription": "webOS homebrew app: switch an LG TV to a fixed input or app every time it turns on",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.swenz.bootinputswitcher",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Boot Input Switcher",
+    "sourceUrl": "https://github.com/swenz/boot-input-switcher",
+    "ipkUrl": "https://github.com/swenz/boot-input-switcher/releases/download/v1.0.0/io.github.swenz.bootinputswitcher_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "668f21814a9b0a02c7f0319f2b545ac852750a335e002cad69ee71b953ba4e52"
+    },
+    "ipkSize": 15906,
+    "iconUri": "icons/io.github.swenz.bootinputswitcher.png"
+   },
+   "iconUri": "icons/io.github.swenz.bootinputswitcher.png"
+  },
+  {
+   "id": "com.syntaxsaboteur.sisutv",
+   "title": "Sisu TV",
+   "shortDescription": "A Finnish front door for an Asia-locked LG C2 (webOS 22): launcher, TV diagnostics and region research, no root required.",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.syntaxsaboteur.sisutv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Sisu TV",
+    "sourceUrl": "https://github.com/SyntaxSaboteur/sisu-tv",
+    "ipkUrl": "https://github.com/SyntaxSaboteur/sisu-tv/releases/download/v1.0.0/com.syntaxsaboteur.sisutv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "bfd42b1363557e97f5006a1474d0347660a8988726caf46b372352f28eca9cce"
+    },
+    "ipkSize": 37564,
+    "rootRequired": false,
+    "iconUri": "icons/com.syntaxsaboteur.sisutv.png"
+   },
+   "iconUri": "icons/com.syntaxsaboteur.sisutv.png"
+  },
+  {
+   "id": "org.homebrew.chiaki",
+   "title": "Chiaki-lg",
+   "shortDescription": "Port of Chiaki-ng to WebOS",
+   "category": "game",
+   "manifest": {
+    "id": "org.homebrew.chiaki",
+    "version": "0.1.2",
+    "type": "web",
+    "title": "Chiaki-lg",
+    "sourceUrl": "https://github.com/TacticalBill/chiaki-lg",
+    "ipkUrl": "https://github.com/TacticalBill/chiaki-lg/releases/download/v0.1.2/org.homebrew.chiaki_0.1.2_arm.ipk",
+    "ipkHash": {
+     "sha256": "a495b24bb2627a0c77a38c7e1018f5c3ae1f8b6196208a158983fa5eaf339a4f"
+    },
+    "ipkSize": 2430732,
+    "iconUri": "icons/org.homebrew.chiaki.png"
+   },
+   "iconUri": "icons/org.homebrew.chiaki.png"
+  },
+  {
+   "id": "com.example.aerialtv",
+   "title": "Aerial TV",
+   "shortDescription": "Turn your idle LG TV into a window - a 4K aerial screensaver for webOS",
+   "category": "screensaver",
+   "manifest": {
+    "id": "com.example.aerialtv",
+    "version": "8.0.0",
+    "type": "web",
+    "title": "Aerial TV",
+    "sourceUrl": "https://github.com/taljeri/aerial-tv",
+    "ipkUrl": "https://github.com/taljeri/aerial-tv/releases/download/v8.0.0/com.example.aerialtv_8.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "cf447e2ad17fa57a706db8e6f4e702265eb1f52062aa3aa702743d441750a973"
+    },
+    "ipkSize": 44066,
+    "iconUri": "icons/com.example.aerialtv.png"
+   },
+   "iconUri": "icons/com.example.aerialtv.png"
+  },
+  {
+   "id": "com.tarik.dadoplayer.lg",
+   "title": "Dado Player",
+   "shortDescription": "IPTV-Player für eigene M3U-Playlists und Xtream-Codes. Live-TV, Filme, Serien und Multiview auf Windows, Android, iOS, Google TV, Samsung und LG.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.tarik.dadoplayer.lg",
+    "version": "1.0.3",
+    "type": "web",
+    "title": "Dado Player",
+    "sourceUrl": "https://github.com/tariktech7/dado-player",
+    "ipkUrl": "https://github.com/tariktech7/dado-player/releases/download/v1.0.3/Dado-Player-LG-TV.ipk",
+    "ipkHash": {
+     "sha256": "07f3045b33af0ea8eab61651dccc7d6d5749b8d9f8377265264e905d780d318c"
+    },
+    "ipkSize": 1064582,
+    "iconUri": "icons/com.tarik.dadoplayer.lg.png"
+   },
+   "iconUri": "icons/com.tarik.dadoplayer.lg.png"
+  },
+  {
+   "id": "tv.sparrow.app",
+   "title": "Sparrow TV",
+   "shortDescription": "Sparrow TV v0.17.0 — נגן מדיה חופשי ונקי, בלי ערוצים מובנים. טוענים M3U/Xtream ו־EPG, גולשים בערוצים ובמדריך תוך כדי צפייה במיני־נגן, עיצוב פרימיום, סרטים/סדרות/לייב בנפרד. התקנה ל-Android, Windows, macOS (Apple Silicon), Linux, LG webOS ו-",
+   "category": "streaming",
+   "manifest": {
+    "id": "tv.sparrow.app",
+    "version": "0.17.0",
+    "type": "web",
+    "title": "Sparrow TV",
+    "sourceUrl": "https://github.com/Technix-il/sparrow-tv",
+    "ipkUrl": "https://github.com/Technix-il/sparrow-tv/releases/download/v0.17.0/tv.sparrow.app_0.17.0_all.ipk",
+    "ipkHash": {
+     "sha256": "6289d9665b878a634d1623b73810a389ddb1900ffc1f553d43f544df715b6211"
+    },
+    "ipkSize": 1921258,
+    "iconUri": "icons/tv.sparrow.app.png"
+   },
+   "iconUri": "icons/tv.sparrow.app.png"
+  },
+  {
+   "id": "io.github.tellyteam.telly",
+   "title": "telly",
+   "shortDescription": "telly for LG smart TVs (webOS): a small, fast IPTV player for your own provider, driven by the remote.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.github.tellyteam.telly",
+    "version": "1.4.0",
+    "type": "web",
+    "title": "telly",
+    "sourceUrl": "https://github.com/tellyteam/telly-lg",
+    "ipkUrl": "https://github.com/tellyteam/telly-lg/releases/download/v1.4.0/io.github.tellyteam.telly_1.4.0_all.ipk",
+    "ipkHash": {
+     "sha256": "aa4ebd299ab70f963c6803686c1288ac9a900db05b1169eb93d823921a21b4fb"
+    },
+    "ipkSize": 367384,
+    "iconUri": "icons/io.github.tellyteam.telly.png"
+   },
+   "iconUri": "icons/io.github.tellyteam.telly.png"
+  },
+  {
+   "id": "io.github.thazzr.chute",
+   "title": "Chute",
+   "shortDescription": "A client for Silo on LG webOS TVs, made for the remote control. Not an official Silo project.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "io.github.thazzr.chute",
+    "version": "0.10.0",
+    "type": "web",
+    "title": "Chute",
+    "sourceUrl": "https://github.com/Thazzr/chute",
+    "ipkUrl": "https://github.com/Thazzr/chute/releases/download/v0.10.0/io.github.thazzr.chute_0.10.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f26ef51f8034f81450d619a3e4a9d8d2108c15958c7a4f3088bf994d43f63033"
+    },
+    "ipkSize": 960182,
+    "iconUri": "icons/io.github.thazzr.chute.png"
+   },
+   "iconUri": "icons/io.github.thazzr.chute.png"
+  },
+  {
+   "id": "tv.spelunkr.app",
+   "title": "Spelunkr",
+   "shortDescription": "Remote-friendly LG webOS and Roku apps for spelunkr.tv (unofficial)",
+   "category": "streaming",
+   "manifest": {
+    "id": "tv.spelunkr.app",
+    "version": "2.5.0",
+    "type": "web",
+    "title": "Spelunkr",
+    "sourceUrl": "https://github.com/thegaryleonard/spelunkr-tv",
+    "ipkUrl": "https://github.com/thegaryleonard/spelunkr-tv/releases/download/lg-v2.5.0/spelunkr-lg_2.5.0.ipk",
+    "ipkHash": {
+     "sha256": "faa4ef9c9dcea37dc93604be31585be5ab111867e6590af124c24b697a75db50"
+    },
+    "ipkSize": 61406,
+    "iconUri": "icons/tv.spelunkr.app.png"
+   },
+   "iconUri": "icons/tv.spelunkr.app.png"
+  },
+  {
+   "id": "io.github.theogal.lgaccount",
+   "title": "LG Account",
+   "shortDescription": "Add app icons in LG webOS for various LG functions",
+   "category": "system",
+   "manifest": {
+    "id": "io.github.theogal.lgaccount",
+    "version": "1.0.5",
+    "type": "web",
+    "title": "LG Account",
+    "sourceUrl": "https://github.com/TheoGal/lg-shortcuts",
+    "ipkUrl": "https://github.com/TheoGal/lg-shortcuts/releases/download/v1.0.5/io.github.theogal.lgaccount_1.0.5_arm.ipk",
+    "ipkHash": {
+     "sha256": "ee462714a781d76d1633d28eedf6713c0b3f8dda3f58d51d46679108357db2f7"
+    },
+    "ipkSize": 29778,
+    "iconUri": "icons/io.github.theogal.lgaccount.png"
+   },
+   "iconUri": "icons/io.github.theogal.lgaccount.png"
+  },
+  {
+   "id": "io.github.tiper.homenative",
+   "title": "Home Native",
+   "shortDescription": "A fast, native home screen for rooted LG webOS TVs, in C on SDL2 and OpenGL ES 2. LG's own look, a fraction of the memory.",
+   "category": "launcher",
+   "manifest": {
+    "id": "io.github.tiper.homenative",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "Home Native",
+    "sourceUrl": "https://github.com/tiper/webos-homenative",
+    "ipkUrl": "https://github.com/tiper/webos-homenative/releases/download/v0.1.0/io.github.tiper.homenative_0.1.0_arm.ipk",
+    "ipkHash": {
+     "sha256": "127c654209ee1b78939ddf743cd773da54e11055af4ecc3115acb7eeee9b39cb"
+    },
+    "ipkSize": 1516996,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.tiper.homenative.png"
+   },
+   "iconUri": "icons/io.github.tiper.homenative.png"
+  },
+  {
+   "id": "org.axotube.tv",
+   "title": "AxoTube",
+   "shortDescription": "advanced youtube tv client for samsung and android tvs with many utility features",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.axotube.tv",
+    "version": "1.93.0",
+    "type": "web",
+    "title": "AxoTube",
+    "sourceUrl": "https://github.com/TizenDroid/axotube",
+    "ipkUrl": "https://github.com/TizenDroid/axotube/releases/download/v1.93.0/AxoTube-webOS-1.93.0.ipk",
+    "ipkHash": {
+     "sha256": "e296239878bb20ac93e181781d95ba31d047f584f31818bd3b9b6fdb192eed46"
+    },
+    "ipkSize": 643860,
+    "iconUri": "icons/org.axotube.tv.png"
+   },
+   "iconUri": "icons/org.axotube.tv.png"
+  },
+  {
+   "id": "com.tk.awesomewebos",
+   "title": "Awesome webOS",
+   "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.tk.awesomewebos",
+    "version": "0.3.1",
+    "type": "web",
+    "title": "Awesome webOS",
+    "sourceUrl": "https://github.com/tolgakurtuluss/awesome-webos",
+    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v0.3.1/com.tk.awesomewebos_0.3.1_all.ipk",
+    "ipkHash": {
+     "sha256": "a6263d17364974e06dba6c5547bf2f7125e0d845611df7928a71108b44039469"
+    },
+    "ipkSize": 48056,
+    "iconUri": "icons/com.tk.awesomewebos.png"
+   },
+   "iconUri": "icons/com.tk.awesomewebos.png"
+  },
+  {
+   "id": "com.tk.srb2",
+   "title": "Sonic Robo Blast 2",
+   "shortDescription": "Sonic Robo Blast 2 (SRB2), the free 3D Sonic fan game by Sonic Team Junior, running natively on LG webOS TVs.",
+   "category": "game",
+   "manifest": {
+    "id": "com.tk.srb2",
+    "version": "0.1.2",
+    "type": "web",
+    "title": "Sonic Robo Blast 2",
+    "sourceUrl": "https://github.com/tolgakurtuluss/srb2-webos",
+    "ipkUrl": "https://github.com/tolgakurtuluss/srb2-webos/releases/download/v0.1.2/com.tk.srb2_0.1.2_arm.ipk",
+    "ipkHash": {
+     "sha256": "2000707315d2a76654fa23f910c1038a101d9f90ccf6b804c445fb6b5789f4c1"
+    },
+    "ipkSize": 172340878,
+    "iconUri": "icons/com.tk.srb2.png"
+   },
+   "iconUri": "icons/com.tk.srb2.png"
+  },
+  {
+   "id": "com.truebest.lgnome.native",
+   "title": "lgnome",
+   "shortDescription": "Native multi-session RDP client (KVM-style) for LG webOS TVs.",
+   "category": "utility",
+   "manifest": {
+    "id": "com.truebest.lgnome.native",
+    "version": "0.5.8",
+    "type": "web",
+    "title": "lgnome",
+    "sourceUrl": "https://github.com/truebest/lgnome",
+    "ipkUrl": "https://github.com/truebest/lgnome/releases/download/v0.5.8/com.truebest.lgnome.native_0.5.8_arm.ipk",
+    "ipkHash": {
+     "sha256": "2ef0b5e73fc573c887de5a9155b8086f7fb5e1c0fabab430fcef0929f42c8f6d"
+    },
+    "ipkSize": 5370664,
+    "iconUri": "icons/com.truebest.lgnome.native.png"
+   },
+   "iconUri": "icons/com.truebest.lgnome.native.png"
+  },
+  {
+   "id": "io.github.tuvalo.bluoscompanion",
+   "title": "TV Companion for BluOS",
+   "shortDescription": "Zero-dependency 4K OLED TV companion app for BluOS & LG webOS with synced lyrics, grounded AI music stories, and ListenBrainz integration.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "io.github.tuvalo.bluoscompanion",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "TV Companion for BluOS",
+    "sourceUrl": "https://github.com/tuvalo/tv-companion-for-bluos",
+    "ipkUrl": "https://github.com/tuvalo/tv-companion-for-bluos/releases/download/v1.0.1/io.github.tuvalo.bluoscompanion_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "f23906782f6b2b979523fa04ad59bc9310d6fa22b7c1be9e9289ae8609561e83"
+    },
+    "ipkSize": 472482,
+    "iconUri": "icons/io.github.tuvalo.bluoscompanion.png"
+   },
+   "iconUri": "icons/io.github.tuvalo.bluoscompanion.png"
+  },
+  {
+   "id": "com.ubhits.hacontrol",
+   "title": "Home Assistant",
+   "shortDescription": "Standalone LG webOS TV controller for Home Assistant with OAuth2 QR/TV login, live cameras, and Magic Remote support",
+   "category": "utility",
+   "manifest": {
+    "id": "com.ubhits.hacontrol",
+    "version": "2.9.1",
+    "type": "web",
+    "title": "Home Assistant",
+    "sourceUrl": "https://github.com/UbhiTS/lg-ha-control",
+    "ipkUrl": "https://github.com/UbhiTS/lg-ha-control/releases/download/v2.9.1/com.ubhits.hacontrol_2.9.1_all.ipk",
+    "ipkHash": {
+     "sha256": "63258e7edaf1ed9975c74fd6e25f50750839f7f06b2095872ffed43323ae52bf"
+    },
+    "ipkSize": 1363728,
+    "iconUri": "icons/com.ubhits.hacontrol.png"
+   },
+   "iconUri": "icons/com.ubhits.hacontrol.png"
+  },
+  {
+   "id": "com.ublaze.quranflipboardtv",
+   "title": "Quran FlipBoard",
+   "shortDescription": "Quran verses on a retro split-flap board for LG webOS TVs — an ambient display that runs on its own.",
+   "category": "multimedia",
+   "manifest": {
+    "id": "com.ublaze.quranflipboardtv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "Quran FlipBoard",
+    "sourceUrl": "https://github.com/Ublaze/Quran-FlipBoard-TV",
+    "ipkUrl": "https://github.com/Ublaze/Quran-FlipBoard-TV/releases/download/v1.0.0/com.ublaze.quranflipboardtv_1.0.0_all.ipk",
+    "ipkHash": {
+     "sha256": "5fe8152580238c19fadfba6894f92106054d52d90f24574ec709a360f3de5580"
+    },
+    "ipkSize": 1207454,
+    "iconUri": "icons/com.ublaze.quranflipboardtv.png"
+   },
+   "iconUri": "icons/com.ublaze.quranflipboardtv.png"
+  },
+  {
+   "id": "com.viptv.app",
+   "title": "VIPTV WebOS",
+   "shortDescription": "IPTV player for LG webOS TVs (webOS 4.0+): Xtream Codes and M3U playlists, TV guide, catch-up, movies and series, built for the remote control.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.viptv.app",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "VIPTV WebOS",
+    "sourceUrl": "https://github.com/ushouldknoww/VIPTV-WebOS",
+    "ipkUrl": "https://github.com/ushouldknoww/VIPTV-WebOS/releases/download/v1.0.0/VIPTV-WebOS-1.0.ipk",
+    "ipkHash": {
+     "sha256": "fb34c7c3933ec9039d0942d783f45aab7034a256b8848abd2a52dc4f3a6c8be1"
+    },
+    "ipkSize": 307144,
+    "iconUri": "icons/com.viptv.app.png"
+   },
+   "iconUri": "icons/com.viptv.app.png"
+  },
+  {
+   "id": "io.v0l.tvbench",
+   "title": "tvbench",
+   "shortDescription": "Ad free media centre app for Linux, Android, TV boxes and smart TVs: Jellyfin, Emby, DLNA, live TV, radio and your own files on one home screen",
+   "category": "multimedia",
+   "manifest": {
+    "id": "io.v0l.tvbench",
+    "version": "0.1.3",
+    "type": "web",
+    "title": "tvbench",
+    "sourceUrl": "https://github.com/v0l/tvbench",
+    "ipkUrl": "https://github.com/v0l/tvbench/releases/download/v0.1.3/tvbench-v0.1.3-webos-armv7.ipk",
+    "ipkHash": {
+     "sha256": "b5f228f0c2c29fa206b7863253a12c4ec29dd8a4f0d256062480feae8b96bf3e"
+    },
+    "ipkSize": 26391494,
+    "iconUri": "icons/io.v0l.tvbench.png"
+   },
+   "iconUri": "icons/io.v0l.tvbench.png"
+  },
+  {
+   "id": "io.github.vaerik24.vpnplus",
+   "title": "VPN+",
+   "shortDescription": "OpenVPN client for rooted LG webOS TVs, made for the remote control. Based on lgtv-vpn by sekrell.",
+   "category": "utility",
+   "manifest": {
+    "id": "io.github.vaerik24.vpnplus",
+    "version": "0.0.5",
+    "type": "web",
+    "title": "VPN+",
+    "sourceUrl": "https://github.com/Vaerik24/lgtv-vpn-plus",
+    "ipkUrl": "https://github.com/Vaerik24/lgtv-vpn-plus/releases/download/v0.0.5/io.github.vaerik24.vpnplus_0.0.5_all.ipk",
+    "ipkHash": {
+     "sha256": "4388b46ea83ef476c1483ed046201e06e1992dda312b23ccf1b36b99197aad4c"
+    },
+    "ipkSize": 1875092,
+    "rootRequired": true,
+    "iconUri": "icons/io.github.vaerik24.vpnplus.png"
+   },
+   "iconUri": "icons/io.github.vaerik24.vpnplus.png"
+  },
+  {
+   "id": "org.tvlauncher.app",
+   "title": "TV Launcher",
+   "shortDescription": "Fast, customizable home screen replacement for rooted LG webOS TVs: app bar with original icons, HDMI device names, clock & weather, tile designs, 3D effects and 4K backgrounds.",
+   "category": "launcher",
+   "manifest": {
+    "id": "org.tvlauncher.app",
+    "version": "2.1.0",
+    "type": "web",
+    "title": "TV Launcher",
+    "sourceUrl": "https://github.com/vbleich-lab/TV-Launcher",
+    "ipkUrl": "https://github.com/vbleich-lab/TV-Launcher/releases/download/v2.1.0/org.tvlauncher.app_2.1.0_all.ipk",
+    "ipkHash": {
+     "sha256": "b95149ab1bc44a3d833d21998a046426035e5b43459ea9ea2b2bc02bb2d30f3b"
+    },
+    "ipkSize": 2062766,
+    "rootRequired": true,
+    "iconUri": "icons/org.tvlauncher.app.png"
+   },
+   "iconUri": "icons/org.tvlauncher.app.png"
+  },
+  {
+   "id": "com.anyonetv.player",
+   "title": "Anyone TV",
+   "shortDescription": "Unofficial One TV player for LG webOS TVs",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.anyonetv.player",
+    "version": "0.1.7",
+    "type": "web",
+    "title": "Anyone TV",
+    "sourceUrl": "https://github.com/venity/AnyoneTv",
+    "ipkUrl": "https://github.com/venity/AnyoneTv/releases/download/0.1.7/AnyoneTV_0.1.7.ipk",
+    "ipkHash": {
+     "sha256": "e21e4fcd25502e7b5873894507ab1bd2431d4cfecda6d91c8d201fd438a42acd"
+    },
+    "ipkSize": 498258,
+    "rootRequired": false,
+    "iconUri": "icons/com.anyonetv.player.png"
+   },
+   "iconUri": "icons/com.anyonetv.player.png"
+  },
+  {
+   "id": "tv.prism.app",
+   "title": "Prism TV",
+   "shortDescription": "Fast, clean IPTV player for Android TV — Stalker/MAG portals, Xtream and M3U. A modern alternative to STB Emu.",
+   "category": "streaming",
+   "manifest": {
+    "id": "tv.prism.app",
+    "version": "0.5.2",
+    "type": "web",
+    "title": "Prism TV",
+    "sourceUrl": "https://github.com/vichu259/prism-tv",
+    "ipkUrl": "https://github.com/vichu259/prism-tv/releases/download/v0.5.2/tv.prism.app_0.5.2_all.ipk",
+    "ipkHash": {
+     "sha256": "894da8022be1d290c739260cdf21f0eea844d771f12691bf18f99a86104315a1"
+    },
+    "ipkSize": 180966,
+    "iconUri": "icons/tv.prism.app.png"
+   },
+   "iconUri": "icons/tv.prism.app.png"
+  },
+  {
+   "id": "com.volnalabs.iptv",
+   "title": "IPTV",
+   "shortDescription": "Простой IPTV-плеер: Android TV, телефоны, Samsung, LG, Windows, macOS, Linux. Телепрограмма, записи передач, поиск, плагины.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.volnalabs.iptv",
+    "version": "1.0.28",
+    "type": "web",
+    "title": "IPTV",
+    "sourceUrl": "https://github.com/volnalabs/IPTV",
+    "ipkUrl": "https://github.com/volnalabs/IPTV/releases/download/v1.0.28/iptv-lg.ipk",
+    "ipkHash": {
+     "sha256": "182d711773be027733ff4ba4ae41982ece351017150820b4f8c162b3ff9e958d"
+    },
+    "ipkSize": 432946,
+    "iconUri": "icons/com.volnalabs.iptv.png"
+   },
+   "iconUri": "icons/com.volnalabs.iptv.png"
+  },
+  {
+   "id": "app.nox.launcher",
+   "title": "Nox",
+   "shortDescription": "Nox: a quiet, true-black home screen for LG OLED TVs. No root, installs via Developer Mode. Agent-friendly setup.",
+   "category": "launcher",
+   "manifest": {
+    "id": "app.nox.launcher",
+    "version": "0.2.0",
+    "type": "web",
+    "title": "Nox",
+    "sourceUrl": "https://github.com/vrarora/nox",
+    "ipkUrl": "https://github.com/vrarora/nox/releases/download/v0.2.0/app.nox.launcher_0.2.0_all.ipk",
+    "ipkHash": {
+     "sha256": "6b42089a8c8e79c36f8588f8864b9228c895b51ba637e1ec228e32e7e5b0b4df"
+    },
+    "ipkSize": 135376,
+    "rootRequired": false,
+    "iconUri": "icons/app.nox.launcher.png"
+   },
+   "iconUri": "icons/app.nox.launcher.png"
+  },
+  {
+   "id": "media.watchmy.client",
+   "title": "WatchMyMedia",
+   "shortDescription": "Free, open-source, self-hosted media server and DVR for movies, TV shows and live TV, with apps for Apple TV, Android TV, iPhone, iPad and Android. An alternative to Plex, Jellyfin and Emby.",
+   "category": "homemedia",
+   "manifest": {
+    "id": "media.watchmy.client",
+    "version": "3.5.1",
+    "type": "web",
+    "title": "WatchMyMedia",
+    "sourceUrl": "https://github.com/WatchMyMedia/watchmymedia",
+    "ipkUrl": "https://github.com/WatchMyMedia/watchmymedia/releases/download/v3.5.1/WatchMyMedia-3.5.1-lg-tv.ipk",
+    "ipkHash": {
+     "sha256": "88f11d15052061079b26015cf53f26b87f90f4cae3526145a31de1739c1562f9"
+    },
+    "ipkSize": 530184,
+    "iconUri": "icons/media.watchmy.client.png"
+   },
+   "iconUri": "icons/media.watchmy.client.png"
+  },
+  {
+   "id": "com.sostk.jellyfintv",
+   "title": "Jellyfin TV",
+   "shortDescription": "Jellyfin client for LG webOS TVs in Flutter (flutter-webos legacy, webOS 6 first)",
+   "category": "homemedia",
+   "manifest": {
+    "id": "com.sostk.jellyfintv",
+    "version": "0.1.0",
+    "type": "web",
+    "title": "Jellyfin TV",
+    "sourceUrl": "https://github.com/Webos-Flutter-Legacy-TV/jellyfin-flutter",
+    "ipkUrl": "https://github.com/Webos-Flutter-Legacy-TV/jellyfin-flutter/releases/download/v0.1.0/com.sostk.jellyfintv_0.1.0_webos26.ipk",
+    "ipkHash": {
+     "sha256": "bf1b33e9e650a12cc85424382af59f1bfedf0e36bb4493c40be3a1ff9b36d98d"
+    },
+    "ipkSize": 17644282,
+    "iconUri": "icons/com.sostk.jellyfintv.png"
+   },
+   "iconUri": "icons/com.sostk.jellyfintv.png"
+  },
+  {
+   "id": "org.websterwh.local-screensaver-webos",
+   "title": "Local Screensaver",
+   "shortDescription": "Local Screensaver: webOS homebrew screensaver that shows a web page of your own (dashboard, Grafana, calendar) full-screen",
+   "category": "screensaver",
+   "manifest": {
+    "id": "org.websterwh.local-screensaver-webos",
+    "version": "1.0.3",
+    "type": "web",
+    "title": "Local Screensaver",
+    "sourceUrl": "https://github.com/websterwh/local-screensaver-webos",
+    "ipkUrl": "https://github.com/websterwh/local-screensaver-webos/releases/download/v1.0.3/org.websterwh.local-screensaver-webos_1.0.3_all.ipk",
+    "ipkHash": {
+     "sha256": "43d3e82340c46eec0bf9c87c6a36044e146c43b84ba943bba0e544c21cb585d7"
+    },
+    "ipkSize": 18034,
+    "iconUri": "icons/org.websterwh.local-screensaver-webos.png"
+   },
+   "iconUri": "icons/org.websterwh.local-screensaver-webos.png"
+  },
+  {
+   "id": "com.teledashpro.dashboard",
+   "title": "TeleDash Pro",
+   "shortDescription": "A home-screen dashboard for rooted LG webOS TVs, set up from your phone by QR code",
+   "category": "launcher",
+   "manifest": {
+    "id": "com.teledashpro.dashboard",
+    "version": "1.3.8",
+    "type": "web",
+    "title": "TeleDash Pro",
+    "sourceUrl": "https://github.com/WMSDev1/TeleDash-Pro",
+    "ipkUrl": "https://github.com/WMSDev1/TeleDash-Pro/releases/download/v1.3.8/com.teledashpro.dashboard_1.3.8_all.ipk",
+    "ipkHash": {
+     "sha256": "83e368cb3bc6b17defbb41b98a40511b02f2bc1903caadf8488ce73042e0ab01"
+    },
+    "ipkSize": 137070,
+    "rootRequired": true,
+    "iconUri": "icons/com.teledashpro.dashboard.png"
+   },
+   "iconUri": "icons/com.teledashpro.dashboard.png"
+  },
+  {
+   "id": "org.local.spectrumtv",
+   "title": "Spectrum TV",
+   "shortDescription": "Unofficial homebrew app that runs Spectrum TV's web player on 2019 LG TVs with webOS 4 (Homebrew Channel)",
+   "category": "streaming",
+   "manifest": {
+    "id": "org.local.spectrumtv",
+    "version": "0.1.20",
+    "type": "web",
+    "title": "Spectrum TV",
+    "sourceUrl": "https://github.com/WR3CKINGBALL/spectrum-tv-webos",
+    "ipkUrl": "https://github.com/WR3CKINGBALL/spectrum-tv-webos/releases/download/v0.1.20/org.local.spectrumtv_0.1.20_all.ipk",
+    "ipkHash": {
+     "sha256": "2ad8f2f685ca029fe687ded7ad434f6a38ede3db1455b04452041437e9e96eaf"
+    },
+    "ipkSize": 4566292,
+    "iconUri": "icons/org.local.spectrumtv.png"
+   },
+   "iconUri": "icons/org.local.spectrumtv.png"
+  },
+  {
+   "id": "app.gamesub.tv",
+   "title": "GameSub TV",
+   "shortDescription": "Show GameSub's live game translations on your TV: Android TV, LG and Samsung apps.",
+   "category": "game",
+   "manifest": {
+    "id": "app.gamesub.tv",
+    "version": "1.0.0",
+    "type": "web",
+    "title": "GameSub TV",
+    "sourceUrl": "https://github.com/X901/GameSub-TV",
+    "ipkUrl": "https://github.com/X901/GameSub-TV/releases/download/v1.0.1/GameSub-TV-LG.ipk",
+    "ipkHash": {
+     "sha256": "bb5d7694cb4780294d7d1701c42fd2401f229b1b1bdd328db256855d49d39328"
+    },
+    "ipkSize": 133134,
+    "iconUri": "icons/app.gamesub.tv.png"
+   },
+   "iconUri": "icons/app.gamesub.tv.png"
+  },
+  {
+   "id": "org.hermes.reticle.overlay",
+   "title": "Reticle overlay",
+   "shortDescription": "Crosshair/reticle overlay for rooted LG webOS TVs (HDMI passthrough kept: Game Mode, ALLM, HDR, VRR)",
+   "category": "game",
+   "manifest": {
+    "id": "org.hermes.reticle.overlay",
+    "version": "0.7.1",
+    "type": "web",
+    "title": "Reticle overlay",
+    "sourceUrl": "https://github.com/XerxeS2K1/webos-reticle",
+    "ipkUrl": "https://github.com/XerxeS2K1/webos-reticle/releases/download/v0.7.1/org.hermes.reticle_0.7.1_all.ipk",
+    "ipkHash": {
+     "sha256": "efe39079f011e7b83274e1a7fe4999b86758e6d74eb9f551332ed561f5027f16"
+    },
+    "ipkSize": 206200,
+    "rootRequired": true,
+    "iconUri": "icons/org.hermes.reticle.overlay.png"
+   },
+   "iconUri": "icons/org.hermes.reticle.overlay.png"
+  },
+  {
+   "id": "com.xtivio.iptv",
+   "title": "Xtivio",
+   "shortDescription": "Xtivio is a free IPTV player for Android and Android TV, Windows, LG webOS and Samsung Tizen TVs. It plays the playlists you already have. Xtream Codes, M3U and Stalker/MAG portals, with live TV, an EPG, movies, series and catch-up.",
+   "category": "streaming",
+   "manifest": {
+    "id": "com.xtivio.iptv",
+    "version": "1.0.15",
+    "type": "web",
+    "title": "Xtivio",
+    "sourceUrl": "https://github.com/xtivio/xtivio-iptv",
+    "ipkUrl": "https://github.com/xtivio/xtivio-iptv/releases/download/v1.0.15/xtivio-1.0.15-1080.ipk",
+    "ipkHash": {
+     "sha256": "e092f06ed4f929883ebfb59cced3de2867b5883fddfdd3936149c408a4a6149b"
+    },
+    "ipkSize": 2361650,
+    "iconUri": "icons/com.xtivio.iptv.png"
+   },
+   "iconUri": "icons/com.xtivio.iptv.png"
+  },
+  {
+   "id": "org.nyamiko.launcher",
+   "title": "Nyamiko",
+   "shortDescription": "VPN client for rooted LG webOS TVs: sing-box + TUN, a black-and-white TV-first panel, per-node latency test, auto-pick and failover.",
+   "category": "utility",
+   "manifest": {
+    "id": "org.nyamiko.launcher",
+    "version": "0.5.3",
+    "type": "web",
+    "title": "Nyamiko",
+    "sourceUrl": "https://github.com/yanineko77/nyamiko",
+    "ipkUrl": "https://github.com/yanineko77/nyamiko/releases/download/v0.5.3/org.nyamiko.launcher_0.5.3_all.ipk",
+    "ipkHash": {
+     "sha256": "b60f5faeb4f75c99b5c6beac94ae56405c5c0b9da28085ad5fef7f609d3b53db"
+    },
+    "ipkSize": 19524,
+    "rootRequired": true,
+    "iconUri": "icons/org.nyamiko.launcher.png"
+   },
+   "iconUri": "icons/org.nyamiko.launcher.png"
+  },
+  {
+   "id": "io.yash.meetube.tv",
+   "title": "MeeTube TV",
+   "shortDescription": "MeeTube TV : An Aesthetic YouTube TV Client. Clear glass, no ads, Shorts done right, and videos that start the moment you press OK. For Android TV, Google TV and Fire TV.",
+   "category": "streaming",
+   "manifest": {
+    "id": "io.yash.meetube.tv",
+    "version": "2.1.6",
+    "type": "web",
+    "title": "MeeTube TV",
+    "sourceUrl": "https://github.com/yashoncode/meetube-tv",
+    "ipkUrl": "https://github.com/yashoncode/meetube-tv/releases/download/tv-v2.1.6/MeeTubeTV_2.1.6_webos.ipk",
+    "ipkHash": {
+     "sha256": "b71c49878b6a006781078688d284d35235b814a2be3a1eb928074514e9a45980"
+    },
+    "ipkSize": 5863826,
+    "iconUri": "icons/io.yash.meetube.tv.png"
+   },
+   "iconUri": "icons/io.yash.meetube.tv.png"
+  },
+  {
+   "id": "com.couchsubs.tv",
+   "title": "CouchSubs",
+   "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
+   "category": "game",
+   "manifest": {
+    "id": "com.couchsubs.tv",
+    "version": "0.9.150",
+    "type": "web",
+    "title": "CouchSubs",
+    "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.135/com.couchsubs.tv_0.9.150_all.ipk",
+    "ipkHash": {
+     "sha256": "89c6084cb0c41e3323a8b968ff5ab290e1dce3fc92ebc28388690274ff6c91b3"
+    },
+    "ipkSize": 237302,
+    "iconUri": "icons/com.couchsubs.tv.png"
+   },
+   "iconUri": "icons/com.couchsubs.tv.png"
+  },
+  {
+   "id": "io.github.zachcurry13.signalhop",
+   "title": "SignalHop",
+   "shortDescription": "Browser live-TV player for HDHomeRun tuners: ffmpeg to HLS in one small container",
+   "category": "homemedia",
+   "manifest": {
+    "id": "io.github.zachcurry13.signalhop",
+    "version": "1.17.0",
+    "type": "web",
+    "title": "SignalHop",
+    "sourceUrl": "https://github.com/ZachCurry13/SignalHop",
+    "ipkUrl": "https://github.com/ZachCurry13/SignalHop/releases/download/v1.17.0/signalhop_1.17.0_all.ipk",
+    "ipkHash": {
+     "sha256": "9600e2354b3862f6562dc96e439aaa4396e9e6292ce772adc22038812a834c94"
+    },
+    "ipkSize": 16512,
+    "iconUri": "icons/io.github.zachcurry13.signalhop.png"
+   },
+   "iconUri": "icons/io.github.zachcurry13.signalhop.png"
+  }
+ ]
+}
