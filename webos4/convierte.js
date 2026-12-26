@@ -1,7 +1,8 @@
-// Convierte una copia del servicio para webOS 4.x (Node.js 0.12, ES5). Uso: node convierte.js <carpeta servicio>
+// Convierte una copia de la app y del servicio para webOS 4.x. Uso: node convierte.js <carpeta app> <carpeta servicio>
+// Interfaz → Chromium 53. Servicio → Node.js 0.12 (ES5).
 const fs = require('fs'), path = require('path'), tls = require('tls'), { X509Certificate } = require('crypto');
-const babel = require('@babel/core'), esbuild = require('esbuild');
-const serv = process.argv[2], aqui = __dirname;
+const babel = require('@babel/core'), esbuild = require('esbuild'), postcss = require('postcss');
+const [app, serv] = process.argv.slice(2), aqui = __dirname;
 const lee = (f) => fs.readFileSync(f, 'utf8');
 function cambia(f, l) { let t = lee(f); for (const [a, b] of l) { if (t.split(a).length !== 2) throw new Error(`${path.basename(f)}: «${a.slice(0, 60)}» debe aparecer una sola vez`); t = t.replace(a, () => b); } fs.writeFileSync(f, t); }
 function traduce(f, targets) {
@@ -37,3 +38,49 @@ junta('entrada-nodo.js', path.join(serv, 'compat.js'), { platform: 'node', forma
 const viejas = JSON.parse(lee(path.join(aqui, 'raices-cruzadas.json'))), ahora = Date.now();
 const raices = [...new Set(tls.rootCertificates.concat(viejas).map((c) => c.trim()))].filter((c) => Date.parse(new X509Certificate(c).validTo) > ahora);
 fs.writeFileSync(path.join(serv, 'raices.json'), JSON.stringify(raices));
+
+// ---------- Interfaz
+for (const f of fs.readdirSync(app).filter((x) => x.endsWith('.js'))) traduce(path.join(app, f), { chrome: '53' });
+junta('entrada-tele.js', path.join(app, 'compat.js'), { format: 'iife' });
+cambia(path.join(app, 'index.html'), [['<script src="letra.js"></script>', '<script src="compat.js"></script>\n<script src="letra.js"></script>'], ["font-src 'self' file:", "font-src 'self' file: data:"]]);
+
+const color = (v) => v
+  .replace(/#([0-9a-f]{8}|[0-9a-f]{4})\b/gi, (_, h) => { if (h.length === 4) h = [...h].map((c) => c + c).join(''); const n = [0, 2, 4, 6].map((i) => parseInt(h.slice(i, i + 2), 16)); return `rgba(${n[0]}, ${n[1]}, ${n[2]}, ${+(n[3] / 255).toFixed(3)})`; })
+  .replace(/hsl\((var\([^()]*\)|[\d.]+) ([\d.]+%) ([\d.]+%)\)/g, 'hsl($1, $2, $3)');
+const css = postcss.parse(lee(path.join(app, 'tele.css')));
+css.walkDecls((d) => {
+  const pon = (p, v) => d.cloneBefore({ prop: p, value: v }), v = d.value = color(d.value);
+  if (d.prop === 'inset') { const l = v.split(' '); ['top', 'right', 'bottom', 'left'].forEach((p, i) => pon(p, l[i] || l[i - 2] || l[0])); d.remove(); }
+  else if (d.prop === 'overflow' && v.includes(' ')) { const [x, y] = v.split(' '); pon('overflow-x', x); pon('overflow-y', y); d.remove(); }
+  else if (d.prop === 'overflow-wrap') { d.prop = 'word-wrap'; d.value = 'break-word'; }
+  else if (d.prop === 'font-weight' || d.prop === 'font') d.value = v.replace(/^650\b/, '700').replace(/^550\b/, '500');
+  else if (d.prop === 'align-self' && v === 'end') d.value = 'flex-end';
+  else if (d.prop === 'place-items') { d.parent.walkDecls('display', (x) => { x.value = 'flex'; }); pon('align-items', v.startsWith('start') ? 'flex-start' : 'center'); pon('justify-content', 'center'); d.remove(); }
+  else if (['overscroll-behavior', 'aspect-ratio', 'scrollbar-width'].includes(d.prop)) d.remove();
+});
+// «gap» entre hermanos → margen. Las rejillas y las filas que saltan de línea van a mano en webos4.css
+const A_MANO = /^\.(rejilla|filas|tu-tele|cols|acciones|eleccion)$/;
+css.walkRules((r) => {
+  r.selectors = r.selectors.map((s) => s.replace(/:focus-within/g, '.foco-dentro').replace('.dialogo:has(.ancha)', '.dialogo.con-ancha'));
+  r.walkDecls('display', (d) => { if (d.value === 'grid') d.value = 'flex'; }); r.walkDecls(/^grid-/, (d) => { d.remove(); });
+  let g = null; r.walkDecls('gap', (d) => { g = d.value; d.remove(); }); if (!g || r.selectors.some((s) => A_MANO.test(s))) return;
+  let col = false; r.walkDecls('flex-direction', (d) => { col = d.value === 'column'; }); if (r.selector === '#p-ajustes .der') col = true;
+  r.after(postcss.rule({ selectors: r.selectors.map((s) => s + ' > * + *'), nodes: [postcss.decl({ prop: col ? 'margin-top' : 'margin-left', value: g })] }));
+});
+const texto = css.toString() + '\n' + lee(path.join(aqui, 'webos4.css'));
+for (const mal of [/[;{\s]gap:/, /inset:/, /display: ?(inline-)?grid/, /:has\(/, /focus-within/]) if (mal.test(texto.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('Queda CSS que webOS 4 no entiende: ' + mal);
+// Chromium 53 rechaza la tipografía entera si algún glifo lleva la marca «overlap simple» (bit 6 de su primer punto): se quita, el dibujo no cambia
+function sinSolape(b) {
+  const tablas = {}; for (let i = 0; i < b.readUInt16BE(4); i++) { const p = 12 + i * 16; tablas[b.toString('latin1', p, p + 4)] = { p, ini: b.readUInt32BE(p + 8), n: b.readUInt32BE(p + 12) }; }
+  const { glyf, loca, head, maxp } = tablas, largo = b.readUInt16BE(head.ini + 50) === 1, sitio = (i) => (largo ? b.readUInt32BE(loca.ini + i * 4) : b.readUInt16BE(loca.ini + i * 2) * 2);
+  for (let i = 0; i < b.readUInt16BE(maxp.ini + 4); i++) {
+    const a = glyf.ini + sitio(i); if (sitio(i) === sitio(i + 1)) continue;
+    const c = b.readInt16BE(a); if (c <= 0) continue;
+    const f = a + 10 + c * 2, m = f + 2 + b.readUInt16BE(f); b[m] &= ~0x40;
+  }
+  let s = 0; for (let i = 0; i < glyf.n; i += 4) s = (s + b.readUInt32BE(glyf.ini + i)) >>> 0; b.writeUInt32BE(s, glyf.p + 4); return b;
+}
+// La tipografía va dentro del CSS: desde file:// este Chromium puede negarse a leerla como archivo aparte
+const fuente = path.join(app, 'Exo2.ttf'), conFuente = texto.replace("url('Exo2.ttf')", () => `url(data:font/ttf;base64,${sinSolape(fs.readFileSync(fuente)).toString('base64')})`);
+if (conFuente === texto) throw new Error('No se encontró la tipografía en tele.css');
+fs.unlinkSync(fuente); fs.writeFileSync(path.join(app, 'tele.css'), conFuente);
