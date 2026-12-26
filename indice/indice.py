@@ -54,18 +54,18 @@ def guarda(f, d):
     f.write_text(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
 
-def abre_ipk(b):
+def abre_ipk(b, preferida=""):
     """Devuelve (appinfo, icono, servicios) de un IPK sin ejecutar ni escribir nada de lo que trae.
     Un IPK mal hecho da siempre Fallo, nunca otra excepción: así un solo proyecto no puede parar la pasada."""
     try:
-        return _abre_ipk(b)
+        return _abre_ipk(b, preferida)
     except Fallo:
         raise
     except Exception as e:  # tar roto, JSON absurdo, recursión, tipos inesperados...
         raise Fallo("IPK dañado: " + type(e).__name__)
 
 
-def _abre_ipk(b):
+def _abre_ipk(b, preferida=""):
     if b[:8] != b"!<arch>\n":
         raise Fallo("no es un IPK")
     p, datos = 8, None
@@ -78,7 +78,7 @@ def _abre_ipk(b):
         p += 60 + n + n % 2
     if datos is None:
         raise Fallo("el IPK no trae datos")
-    info, icono, servicios, pngs, usado = None, b"", set(), {}, 0
+    icono, servicios, pngs, usado, infos, principal = b"", set(), {}, 0, {}, ""
     with tarfile.open(fileobj=io.BytesIO(datos)) as t:
         for x in t:
             usado += x.size
@@ -88,6 +88,9 @@ def _abre_ipk(b):
             m = re.match(r"usr/palm/services/([^/]+)/", n)
             if m:
                 servicios.add(m[1])
+            if re.fullmatch(r"usr/palm/packages/[^/]+/packageinfo\.json", n) and x.isfile() and x.size < 200_000:
+                d = json.loads(t.extractfile(x).read().decode("utf-8-sig"))
+                principal = str(d.get("app") or d.get("id") or "") if isinstance(d, dict) else ""
             m = re.match(r"usr/palm/applications/([^/]+)/(.+)$", n)
             if m and x.isfile() and m[2] == "appinfo.json" and x.size < 200_000:
                 info = json.loads(t.extractfile(x).read().decode("utf-8-sig"))
@@ -95,12 +98,15 @@ def _abre_ipk(b):
                     raise Fallo("appinfo.json no es un objeto")
                 if info.get("id") != m[1]:
                     raise Fallo("el identificador no coincide con su carpeta")
+                infos[m[1]] = info
             elif m and x.isfile() and m[2].lower().endswith(".png") and x.size < 400_000 and usado < MAX_IPK and len(pngs) < 200:
-                pngs[m[2]] = t.extractfile(x).read()
+                pngs[m[1], m[2]] = t.extractfile(x).read()
+    # un IPK puede traer varias apps: vale la ya aprobada; si no, la que el paquete da como principal
+    info = infos.get(preferida) or infos.get(principal) or (list(infos.values())[-1] if infos else None)
     if not info or not ID.fullmatch(str(info.get("id", ""))) or not re.fullmatch(r"\d+(\.\d+){0,3}", str(info.get("version", ""))):
         raise Fallo("appinfo.json falta o no es válido")
     for c in ("largeIcon", "icon"):
-        icono = icono or pngs.get(str(info.get(c, "")).lstrip("./"), b"")
+        icono = icono or pngs.get((info["id"], str(info.get(c, "")).lstrip("./")), b"")
     return info, icono if icono[:8] == b"\x89PNG\r\n\x1a\n" else b"", sorted(servicios)
 
 
@@ -113,7 +119,7 @@ def elige(archivos, patron=""):
     return sorted(l, key=peso)[0]
 
 
-def mira(proyecto, patron="", previa=None):
+def mira(proyecto, patron="", previa=None, preferida=""):
     """Lo que publica hoy un proyecto. Si el archivo no ha cambiado se aprovecha lo que ya se sabía."""
     if not PROYECTO.fullmatch(proyecto):
         raise Fallo("nombre de proyecto no válido")
@@ -134,7 +140,7 @@ def mira(proyecto, patron="", previa=None):
     real = hashlib.sha256(b).hexdigest()
     if sha and sha != real:
         raise Fallo("la huella no coincide con la de GitHub")
-    info, icono, servicios = abre_ipk(b)
+    info, icono, servicios = abre_ipk(b, preferida)
     extra = {}
     try:  # archivo opcional del autor con lo que un IPK no dice
         extra = json.loads(pide(f"https://raw.githubusercontent.com/{r['full_name']}/{urllib.parse.quote(r['default_branch'])}/bazar-tv.json", tope=20_000))
@@ -166,7 +172,7 @@ def aprobar():
         try:
             if not isinstance(a, dict) or not PROYECTO.fullmatch(str(a.get("proyecto"))) or a.get("cat") not in CATEGORIAS:
                 raise Fallo("petición no válida")
-            x, _ = mira(a["proyecto"])
+            x, _ = mira(a["proyecto"], preferida=str(a.get("id")))
             if x["num"] != a.get("num") or x["id"] != a.get("id"):
                 raise Fallo("no es el proyecto o la app que se aprobó")
             if motivo := aprueba(x, cat=a["cat"]):
@@ -212,7 +218,7 @@ def construir(carpeta):
     previas = lee(destino / "estado.json", {})
     for proyecto, regla in sorted(lee(APPS, {}).items(), key=lambda t: t[0].lower()):
         try:
-            x, icono = mira(proyecto, regla.get("archivo", ""), previas.get(proyecto))
+            x, icono = mira(proyecto, regla.get("archivo", ""), previas.get(proyecto), regla["id"])
             if x["num"] != regla["num"]:
                 raise Fallo("el proyecto ya no es el mismo que se aprobó")
             if x["id"] != regla["id"]:
