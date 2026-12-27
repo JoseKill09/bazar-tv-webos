@@ -15,6 +15,8 @@ const Foco = (() => {
     const c = capa(), p = activa();
     return (c ? $$('[data-f]', c) : [...$$('[data-f]', $('#barra')), ...(p ? $$('[data-f]', p) : [])]).filter(seVe);
   }
+  // ¿Se puede enfocar ahora? Lo mismo que todos().includes(e), sin medir los cientos de elementos de la pantalla.
+  const alcanza = (e) => { const c = capa(), p = activa(); return (c ? c.contains(e) : $('#barra').contains(e) || (!!p && p.contains(e))) && seVe(e); };
   // Si el contenido pasa por debajo de la barra y del pie, esa parte no cuenta como visible.
   const tapa = (c) => (c.classList.contains('pantalla') ? Extra.tapa() : [0, 0]);
   // ¿El centro está a la vista dentro de sus contenedores con desplazamiento?
@@ -28,12 +30,17 @@ const Foco = (() => {
   }
 
   // ---------- Desplazamiento
+  // scrollend existe desde Chromium 114. Sin él, el destino se da por terminado cuando el contenedor lleva 200 ms sin moverse (solo un temporizador, sin medir nada).
+  const SIN_FIN = !('onscrollend' in window);
+  const acaba = (c) => { c._destx = c._desty = undefined; };
+  function espera(c) { clearTimeout(c._finScroll); c._finScroll = setTimeout(() => acaba(c), 200); }
   function lleva(c, eje, destino) {
     const max = eje === 'x' ? c.scrollWidth - c.clientWidth : c.scrollHeight - c.clientHeight, v = Math.round(Math.max(0, Math.min(max, destino)));
     const clave = '_dest' + eje, ahora = eje === 'x' ? c.scrollLeft : c.scrollTop;
     if (Math.abs(ahora - v) < 1) { c[clave] = undefined; if (Math.abs((eje === 'x' ? c.scrollLeft : c.scrollTop) - v) > 0.01) c.scrollTo({ [eje === 'x' ? 'left' : 'top']: v, behavior: 'instant' }); return; }
     c[clave] = v;
-    if (!c._oye) { c._oye = true; c.addEventListener('scrollend', () => { c._destx = c._desty = undefined; }); }
+    if (!c._oye) { c._oye = true; c.addEventListener(SIN_FIN ? 'scroll' : 'scrollend', SIN_FIN ? () => espera(c) : () => acaba(c)); }
+    if (SIN_FIN) espera(c);
     c.scrollTo({ [eje === 'x' ? 'left' : 'top']: v, behavior: rapido || lento.matches ? 'instant' : 'smooth' });
     if (rapido || lento.matches) c[clave] = undefined;
   }
@@ -81,7 +88,7 @@ const Foco = (() => {
   function asegura() {
     const a = document.activeElement;
     if (a && a.tagName === 'INPUT' && a.isConnected) return;
-    const e = actual(); if (!e || !todos().includes(e)) recupera();
+    const e = actual(); if (!e || !alcanza(e)) recupera();
   }
 
   // ---------- Movimiento
@@ -180,13 +187,13 @@ const Foco = (() => {
     ratonX = ev.clientX; ratonY = ev.clientY;
     if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
     const e = ev.target.closest && ev.target.closest('[data-f]');
-    if (e && e !== actual() && todos().includes(e)) enfoca(e, true);
+    if (e && e !== actual() && alcanza(e)) enfoca(e, true);
   });
   document.addEventListener('mousedown', (ev) => { if (ev.target.tagName !== 'INPUT') ev.preventDefault(); });
   document.addEventListener('click', (ev) => {
     const e = ev.target.closest('[data-f],[data-raton]'); if (!e) return;
     if (e.dataset.raton !== undefined) return e._raton && e._raton();
-    if (todos().includes(e)) activa_(e);
+    if (alcanza(e)) activa_(e);
   });
   document.addEventListener('wheel', () => { rueda = true; for (const c of $$('[data-sx],[data-sy]')) c._destx = c._desty = undefined; }, { passive: true });
   document.addEventListener('contextmenu', (ev) => ev.preventDefault());

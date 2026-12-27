@@ -14,7 +14,7 @@ def ruta(r):
     q = r.request; u = q.url.split("?")[0]
     if "/api/" in q.url:
         c, d = f.responde(q.method, q.url, q.post_data, q.headers.get("authorization")); return r.fulfill(status=c, json=d)
-    n = u.split("/")[-1] or "index.html"; ar = "/bazar/fuente/comun/idiomas.js" if n == "idiomas.js" else "/bazar/fuente/servicio/web/" + n
+    n = u.split("/")[-1] or "index.html"; ar = "/bazar/fuente/comun/" + n if n in ("idiomas.js", "relevancia.js") else "/bazar/fuente/servicio/web/" + n
     try: r.fulfill(status=200, body=open(ar, "rb").read(), content_type=mimetypes.guess_type(n)[0] or "text/html")
     except OSError: r.fulfill(status=404)
 with sync_playwright() as pw:

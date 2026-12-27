@@ -64,6 +64,8 @@ import tv.bazar.android.tienda.Tono
 import tv.bazar.android.tienda.muelleSuave
 
 const val CODIGO_FUENTE = "https://github.com/JoseKill09/bazar-tv-webos"
+/** El aviso legal completo (en inglés y en español) vive en el repositorio. */
+const val AVISO_LEGAL = "$CODIGO_FUENTE/blob/main/DISCLAIMER.md"
 
 internal enum class Sub { REPOS, IPK, ACERCA, CREDITOS, AVISOS, HISTORIAL, ASPECTO }
 
@@ -191,6 +193,13 @@ private fun Acerca(margen: PaddingValues, buscarActualizacion: @Composable () ->
             }
         }
         Boton(stringResource(R.string.mar_ver_codigo), Modifier.fillMaxWidth(), Tono.SUAVE) { abreHttps(contexto, CODIGO_FUENTE) }
+        Tarjeta(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.mar_legal_titulo), Modifier.semantics { heading() }, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.mar_legal_resumen), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Boton(stringResource(R.string.mar_legal_completo), Modifier.fillMaxWidth(), Tono.SUAVE) { abreHttps(contexto, AVISO_LEGAL) }
         Boton(stringResource(R.string.mar_creditos_titulo), Modifier.fillMaxWidth(), Tono.NEUTRO, al = alCreditos)
         Text(stringResource(R.string.mar_creditos), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(4.dp))

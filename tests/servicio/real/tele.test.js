@@ -11,6 +11,25 @@ test('tele.js: líneas partidas, ruido, rechazo, fallo, corte y final sin salto'
   caso('sinsalto'); await T.instala('org.x', IPK); caso('rechaza'); await A.rejects(T.instala('org.x', IPK), /Denied/); caso('falla'); await A.rejects(T.quita('org.x'), /FAILED_IPKG_INSTALL/); caso('corta'); await A.rejects(T.quita('org.x'), /cortó/); caso('');
   await espera(200); A.equal(cp.execSync('grep -l luna-send-pu[b] /proc/[0-9]*/cmdline 2>/dev/null | grep -v self | wc -l', { shell: '/bin/sh' }).toString().trim(), '0', 'quedan procesos luna vivos');
 });
+// tele.js con el node de la versión probada (NODE_SERVICIO): lo que ve la persona cuando la herramienta no está, no se puede ejecutar o falla
+const HERRAMIENTA = '/usr/bin/luna-send-pub', SIN = 'Esta tele no permite instalar apps desde Bazar TV';
+const conNodo = (que) => new Promise((si) => cp.execFile(process.env.NODE_SERVICIO || process.execPath, [path.join(__dirname, 'tele-nodo.js'), que, IPK], { timeout: 30000 }, (e, o) => si(JSON.parse(o.trim().split('\n').pop() || '{"ok":false,"error":"sin salida"}'))));
+test('tele.js: sin luna-send-pub (ENOENT) o sin permiso (EACCES) se dice claramente; otros fallos no cambian', async () => {
+  caso(''); fs.renameSync(HERRAMIENTA, HERRAMIENTA + '.ausente');
+  try { for (const q of ['lista', 'instala']) A.deepEqual(await conNodo(q), { ok: false, error: SIN }, 'ENOENT ' + q); } finally { fs.renameSync(HERRAMIENTA + '.ausente', HERRAMIENTA); }
+  fs.chmodSync(HERRAMIENTA, 0o644);
+  try { for (const q of ['lista', 'instala']) A.deepEqual(await conNodo(q), { ok: false, error: SIN }, 'EACCES ' + q); } finally { fs.chmodSync(HERRAMIENTA, 0o755); }
+  caso('sale1'); A.deepEqual(await conNodo('lista'), { ok: false, error: 'La tele no responde' }); // existe pero falla: el mensaje de siempre
+  caso('rechaza'); A.deepEqual(await conNodo('instala'), { ok: false, error: 'Denied method call' }); caso('corta'); A.deepEqual(await conNodo('instala'), { ok: false, error: 'La tele cortó la operación' });
+  caso(''); A.deepEqual(await conNodo('lista'), { ok: true });
+});
+test('tele.js: instalar acaba bien con «installed» exacto o con un estado que empiece por SUCCESS (sin mayúsculas); «not installed» no', async () => {
+  for (const [c, ok] of [['', true], ['exito', true], ['exitominus', true], ['noinst', false], ['parcial', false]]) {
+    caso(c); const x = await conNodo('instala');
+    A.equal(x.ok, ok, `caso «${c}»: ${JSON.stringify(x)}`); if (!ok) A.match(x.error, /cortó/);
+  }
+  caso('');
+});
 test('tele.raiz: solo root:true cuenta; sin Homebrew Channel, denegado o ilegible es sin root', async () => {
   const T = require('/tmp/servicio/tele.js');
   for (const [c, v] of [['raiz', true], ['sinraiz', false], ['raizmal', false], ['raizbasura', false], ['', false]]) { caso(c); A.strictEqual(await T.raiz(), v, 'caso «' + c + '»'); }
@@ -18,7 +37,7 @@ test('tele.raiz: solo root:true cuenta; sin Homebrew Channel, denegado o ilegibl
 });
 test('el servicio real ignora el modo simulado, exige https y se retira al reinstalarse', async () => {
   const env = Object.assign({}, process.env, { NODE_TEST_CONTEXT: '', NODE_PATH: path.join(__dirname, 'modulos'), BAZAR_SIMULADO: '1', BAZAR_TELE: '/no/existe.js', BAZAR_DATOS: '/tmp/no-usar', BAZAR_REPOS: '[]', TMPDIR: '/tmp/otra' });
-  const nace = () => { const h = cp.fork('/tmp/servicio/service.js', { env, silent: true }); h.err = ''; h.stderr.on('data', (d) => { h.err += d; }); let n = 0; h.sesion = (app = 'tv.bazar.app') => new Promise((si, no) => { const k = ++n, f = (m) => { if (m.n === k) { h.off('message', f); si(m.r); } }; h.on('message', f); h.on('exit', () => no(new Error('murió: ' + h.err))); h.send({ n: k, metodo: 'sesion', app }); }); return h; };
+  const nace = () => { const h = cp.fork('/tmp/servicio/service.js', { env, silent: true, execArgv: [], execPath: process.env.NODE_SERVICIO || process.execPath }); h.err = ''; h.stderr.on('data', (d) => { h.err += d; }); let n = 0; h.sesion = (app = 'tv.bazar.app') => new Promise((si, no) => { const k = ++n, f = (m) => { if (m.n === k) { h.off('message', f); si(m.r); } }; h.on('message', f); h.on('exit', () => no(new Error('murió: ' + h.err))); h.send({ n: k, metodo: 'sesion', app }); }); return h; };
   const a = nace(), s = await a.sesion(); A.equal(s.returnValue, true); A.equal(s.puerto, 8787); A.ok(!fs.existsSync('/tmp/no-usar')); A.ok(fs.existsSync('/media/internal/.bazar-tv')); A.equal(fs.statSync('/media/internal/.bazar-tv').mode & 0o777, 0o700);
   for (const ajena of ['', 'com.otra.app', 'tv.bazar.app.falsa']) { const x = await a.sesion(ajena); A.equal(x.returnValue, false, 'sesión para «' + ajena + '»'); A.equal(x.token, undefined); }
   const u = `http://127.0.0.1:${s.puerto}/api/`, h = { Authorization: 'Bearer ' + s.token };

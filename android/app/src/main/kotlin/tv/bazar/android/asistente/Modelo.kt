@@ -16,6 +16,7 @@ import tv.bazar.android.tele.Avance
 import tv.bazar.android.tele.Fallo
 import tv.bazar.android.tele.Fase
 import tv.bazar.android.tele.Instalador
+import tv.bazar.android.tele.VeredictoWebos
 import tv.bazar.android.tienda.FalloTienda
 
 enum class Paso { TIENES_BAZAR, TIENES_MODO, CUENTA, TIENDA, ACTIVAR, VOLVER, KEY_SERVER, CLAVE, ELEGIR, INSTALANDO, LISTO }
@@ -72,6 +73,8 @@ class Modelo(private val instalador: Instalador, private val memoria: SharedPref
     // Paso 9
     var avance by mutableStateOf<Avance.Paso?>(null); private set
     var completa by mutableStateOf(false); private set
+    /** Aviso de la versión de webOS (sin probar o ilegible); null si no hay nada que decir. */
+    var nota by mutableStateOf<VeredictoWebos?>(null); private set
     var pideParar by mutableStateOf(false); private set
     private var error by mutableStateOf<Vista?>(null)
 
@@ -116,7 +119,7 @@ class Modelo(private val instalador: Instalador, private val memoria: SharedPref
     fun tieneModo(si: Boolean) { largo = !si; ve(if (si) Paso.KEY_SERVER else Paso.CUENTA) }
 
     /** El asistente ha terminado: la próxima vez empieza por el principio. */
-    fun termina() { largo = false; clave = ""; objetivo = Objetivo.ELEGIR; ipFija = null; conectando = false; sale = false; soloListo = false; trabajo?.cancel(); encontrada = null; ve(Paso.TIENES_BAZAR) }
+    fun termina() { largo = false; nota = null; clave = ""; objetivo = Objetivo.ELEGIR; ipFija = null; conectando = false; sale = false; soloListo = false; trabajo?.cancel(); encontrada = null; ve(Paso.TIENES_BAZAR) }
 
     /** Recorrido corto desde «Más»: la tele ya se conoce, solo falta la clave. Sin efecto si ya está así. */
     fun prepara(nuevo: Objetivo, ip: String?) {
@@ -210,13 +213,13 @@ class Modelo(private val instalador: Instalador, private val memoria: SharedPref
         val secreto = clave
         if (secreto.length != LARGO_CLAVE) return ve(Paso.CLAVE)
         if (paso == Paso.INSTALANDO && error == null) return
-        avance = null; completa = false; pideParar = false
+        avance = null; completa = false; pideParar = false; nota = null
         ve(Paso.INSTALANDO)
         trabajo?.cancel()
         trabajo = viewModelScope.launch {
             var fin: Avance = Avance.Error(Fallo.ENVIO)
             try {
-                instalador.instala(tele, secreto).transformWhile { emit(it); it is Avance.Paso }.collect { if (it is Avance.Paso) avance = it else fin = it }
+                instalador.instala(tele, secreto).transformWhile { emit(it); it is Avance.Paso || it is Avance.Nota }.collect { when (it) { is Avance.Paso -> avance = it; is Avance.Nota -> nota = it.veredicto; else -> fin = it } }
             } catch (e: CancellationException) { throw e } catch (e: Exception) { fin = Avance.Error(Fallo.ENVIO, "${e.javaClass.simpleName}: ${e.message}") }
             pideParar = false
             when (val f = fin) {
@@ -234,6 +237,7 @@ class Modelo(private val instalador: Instalador, private val memoria: SharedPref
         Fallo.CLAVE_INCORRECTA -> ve(Paso.CLAVE)
         Fallo.SIN_INTERNET, Fallo.SERVIDOR, Fallo.HUELLA -> instala()
         Fallo.SIN_RESPUESTA, Fallo.ENVIO, Fallo.RECHAZADA -> ve(Paso.KEY_SERVER)
+        Fallo.TELE_ANTIGUA, Fallo.SIN_VERSION -> soloMovil()
     }
 
     companion object { const val PASO = "paso"; const val LARGO = "largo"; const val MEMORIA = "asistente" }

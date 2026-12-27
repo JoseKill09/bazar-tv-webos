@@ -71,7 +71,9 @@ private const val TOPE_SVG = 512L * 1024
 private const val TOPE_DATA_CAPTURA = 6_000_000
 
 /** Solo https o data:image/…; las demás direcciones (http, file, content…) no se piden nunca. */
-internal fun urlSegura(url: String, topeData: Int = TOPE_DATA) = url.startsWith("https://", true) && url.length <= 2048 || url.startsWith("data:image/", true) && url.length <= topeData
+internal fun urlSegura(url: String, topeData: Int = TOPE_DATA) = url.startsWith("https://", true) && url.length <= 2048 && !haciaRedPrivada(url) || url.startsWith("data:image/", true) && url.length <= topeData
+/** La dirección es una IP de casa, de loopback o reservada, con la forma que sea (los nombres se comprueban al conectar, en el cargador de imágenes). */
+private fun haciaRedPrivada(url: String): Boolean = tv.bazar.android.nucleo.Url.parse(url)?.let { tv.bazar.android.nucleo.Destinos.privada(it.hostname) } ?: true
 internal fun urlCaptura(url: String) = urlSegura(url, TOPE_DATA_CAPTURA)
 
 /** Los textos de los repositorios son ajenos: sin caracteres de control ni de dirección y con tope. */
@@ -108,7 +110,8 @@ private class DatosFetcher(private val uri: android.net.Uri, private val opcione
 
 private var cargador: ImageLoader? = null
 internal fun cargadorDe(c: Context): ImageLoader = cargador ?: ImageLoader.Builder(c.applicationContext.also { com.caverock.androidsvg.SVG.setInternalEntitiesEnabled(false) })
-    .okHttpClient(OkHttpClient.Builder().addNetworkInterceptor(Interceptor { cadena ->
+    // Sin direcciones privadas ni en la dirección ni en las redirecciones ni tras resolver el nombre; sin proxy, que resolvería el nombre fuera
+    .okHttpClient(OkHttpClient.Builder().socketFactory(tv.bazar.android.nucleo.Destinos.Sockets()).proxy(java.net.Proxy.NO_PROXY).addNetworkInterceptor(Interceptor { cadena ->
         val p = cadena.request(); if (!p.isHttps) throw IOException("solo https")
         val r = cadena.proceed(p); val cuerpo = r.body ?: return@Interceptor r
         if (cuerpo.contentLength() > (if (cuerpo.contentType()?.subtype?.contains("svg", true) == true) TOPE_SVG else TOPE_BYTES)) { r.close(); throw IOException("imagen demasiado grande") }

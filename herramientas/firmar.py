@@ -16,6 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CUENTA = "JoseKill09/bazar-tv-webos"
 ID_TELE, ID_ANDROID = "tv.bazar.app", "tv.bazar.android"
 LLAVES_EN_IPK = "usr/palm/services/tv.bazar.app.service/catalogo.js"
+CANAL_EN_IPK = "usr/palm/services/tv.bazar.app.service/repos.js"
 IMAGEN_JAVA = "eclipse-temurin:17-jdk"
 PREFIJO_SPKI = bytes.fromhex("3059301306072a8648ce3d020106082a8648ce3d03010703420004")  # ECDSA P-256 sin comprimir
 
@@ -29,8 +30,18 @@ class ErrorClave(ErrorFirma):
 
 
 # ---------- Textos que se firman ----------
-def texto_tele(version, sha):
-    return f"{ID_TELE}\n{version}\n{sha}"
+CANALES = ("", "webos5", "webos4")  # "" = moderno (webOS 22-26); lista permitida
+ARCHIVO_CANAL = {"": "bazar-tv.ipk", "webos5": "bazar-tv-webos5.ipk", "webos4": "bazar-tv-webos4.ipk"}  # nombre en la release y en el intercambio
+INDICE_CANAL = {"": "r.json", "webos5": "r-webos5.json", "webos4": "r-webos4.json"}
+MANIFIESTO_CANAL = {"": "tv.bazar.app.manifest.json", "webos5": "tv.bazar.app.manifest-webos5.json", "webos4": "tv.bazar.app.manifest-webos4.json"}
+PARA_TELES = {"": "teles modernas (webOS 22 a 26)", "webos5": "teles webOS 5 y 6", "webos4": "teles webOS 4 (beta)"}
+
+
+def texto_tele(version, sha, canal=""):
+    """Moderno (canal vacío): sin cambios. Los demás canales añaden una línea con el canal."""
+    if canal not in CANALES:
+        raise ErrorFirma(f"canal no permitido: {canal!r}")
+    return f"{ID_TELE}\n{version}\n{sha}" + (f"\n{canal}" if canal else "")
 
 
 def texto_android(version_code, sha):
@@ -170,23 +181,43 @@ def _miembros_ar(b):
         p += 60 + n + n % 2
 
 
+def canal_de_repos(js):
+    """Canal de la única línea `const|var|let CANAL = '…';` (comillas simples o dobles). Sin línea: moderno de la 1.0."""
+    f = re.findall(r"^[ \t]*(?:const|var|let)[ \t]+CANAL[ \t]*=[ \t]*('[^'\n]*'|\"[^\"\n]*\")[ \t]*;?[ \t]*(?://.*)?$", js, re.M)
+    if len(f) > 1 or len(re.findall(r"\b(?:const|var|let)\s+CANAL\b", js)) != len(f):
+        raise ErrorFirma("el IPK no tiene la línea CANAL de repos.js una sola vez, con un texto fijo")
+    canal = f[0][1:-1] if f else ""
+    if canal not in CANALES:
+        raise ErrorFirma(f"el IPK trae un canal desconocido: {canal!r} (permitidos: {', '.join(repr(c) for c in CANALES)})")
+    return canal
+
+
 def ipk_info(ruta):
-    """(versión, llaves incrustadas o None, marcado_como_prueba)"""
-    version, llaves, prueba = None, None, False
+    """(versión, llaves incrustadas o None, marcado_como_prueba, canal). Acepta el ar de ares-package (nombres sin «./», var en vez de const)."""
+    version, llaves, prueba, canal, repos = None, None, False, "", 0
     for nombre, datos in _miembros_ar(Path(ruta).read_bytes()):
         if nombre == "control.tar.gz":
-            ctl = tarfile.open(fileobj=io.BytesIO(datos)).extractfile("./control").read().decode()
-            version = re.search(r"^Version: (.+)$", ctl, re.M).group(1).strip()
+            t = tarfile.open(fileobj=io.BytesIO(datos))
+            m = next((x for x in t.getmembers() if x.isfile() and x.name.lstrip("./") == "control"), None)
+            if not m: raise ErrorFirma("el IPK no trae el archivo control")
+            v = re.search(r"^Version: (.+)$", t.extractfile(m).read().decode(), re.M)
+            version = v.group(1).strip() if v else None
         elif nombre == "data.tar.gz":
             t = tarfile.open(fileobj=io.BytesIO(datos))
             for m in t.getmembers():
-                if m.name.lstrip("./") == LLAVES_EN_IPK:
-                    f = re.findall(r"^const INCRUSTADAS = (.*?);( /\*prueba\*/)?$", t.extractfile(m).read().decode(), re.M)
+                n = m.name[2:] if m.name.startswith("./") else m.name
+                if n == LLAVES_EN_IPK:
+                    f = re.findall(r"^(?:const|var|let) INCRUSTADAS = (.*?);( /\*prueba\*/)?$", t.extractfile(m).read().decode(), re.M)
                     if len(f) != 1: raise ErrorFirma("el IPK no tiene la línea de llaves incrustadas de catalogo.js (una sola vez)")
-                    llaves, prueba = json.loads(f[0][0]), bool(f[0][1])
+                    try: llaves = json.loads(f[0][0])
+                    except ValueError: raise ErrorFirma("las llaves incrustadas del IPK no se pueden leer")
+                    prueba = bool(f[0][1])
+                elif n == CANAL_EN_IPK:
+                    canal, repos = canal_de_repos(t.extractfile(m).read().decode()), repos + 1
     if not version:
         raise ErrorFirma("el IPK no trae versión")
-    return version, llaves, prueba
+    if repos > 1: raise ErrorFirma("el IPK trae repos.js más de una vez")
+    return version, llaves, prueba, canal
 
 
 # ---------- Leer un APK (AndroidManifest.xml binario) ----------
@@ -293,14 +324,14 @@ def firmar_apk_android(entrada, salida, jks, clave):
 
 
 # ---------- Publicar la firma ----------
-def anadir_firma_r(docs, firma):
-    """Pone «firma» en el objeto manifest de docs/r.json (y en el manifiesto suelto, si está)."""
+def anadir_firma_r(docs, firma, canal=""):
+    """Pone «firma» en el objeto manifest del índice del canal (r.json, r-webos4.json…) y en su manifiesto suelto, si está."""
     docs = Path(docs)
-    r = docs / "r.json"
+    r = docs / INDICE_CANAL[canal]
     j = json.loads(r.read_text())
     j["packages"][0]["manifest"]["firma"] = firma
     r.write_text(json.dumps(j, indent=2) + "\n")
-    m = docs / "tv.bazar.app.manifest.json"
+    m = docs / MANIFIESTO_CANAL[canal]
     if m.exists():
         j = json.loads(m.read_text())
         j["firma"] = firma
@@ -378,23 +409,23 @@ def main(argv=None):
         if a.cmd == "verificar":
             ruta = Path(a.archivo)
             sha = hashlib.sha256(ruta.read_bytes()).hexdigest()
-            texto = texto_tele(ipk_info(ruta)[0], sha) if ruta.suffix == ".ipk" else texto_android(apk_info(ruta)[0], sha)
+            texto = texto_tele(ipk_info(ruta)[0], sha, ipk_info(ruta)[3]) if ruta.suffix == ".ipk" else texto_android(apk_info(ruta)[0], sha)
             ok = verificar(texto, a.firma, cargar_publicas(a.publicas))
             print("firma válida" if ok else "firma NO válida")
             return 0 if ok else 1
         if a.cmd == "ipk":
-            version, incrustadas, prueba = ipk_info(a.archivo)
+            version, incrustadas, prueba, canal = ipk_info(a.archivo)
             if prueba:
                 raise ErrorFirma("este IPK está marcado como de prueba: no se firma")
-            exigir_mayor(version, leer_anterior(a.anterior or Path(a.docs) / "r.json", "r"), "IPK")
+            exigir_mayor(version, leer_anterior(a.anterior or Path(a.docs) / INDICE_CANAL[canal], "r"), "IPK")
             publicas = cargar_publicas(a.publicas)
             if incrustadas != publicas:
                 raise ErrorFirma("las llaves públicas del IPK no son las del proyecto: reconstrúyelo con construir.py")
             sha = hashlib.sha256(Path(a.archivo).read_bytes()).hexdigest()
-            firma = firmar_texto(texto_tele(version, sha), ruta_llave(a.llave), publicas)
-            if (Path(a.docs) / "r.json").exists():
-                anadir_firma_r(a.docs, firma)
-                print(f"Firma añadida a {Path(a.docs) / 'r.json'}")
+            firma = firmar_texto(texto_tele(version, sha, canal), ruta_llave(a.llave), publicas)
+            if (Path(a.docs) / INDICE_CANAL[canal]).exists():
+                anadir_firma_r(a.docs, firma, canal)
+                print(f"Firma añadida a {Path(a.docs) / INDICE_CANAL[canal]}")
             else:
                 print("firma:", firma)
         else:

@@ -1,13 +1,13 @@
 """Prueba de la interfaz de la tele: solo teclado (y un caso con puntero), con el servicio inventado.
 Uso: tests/ui/lanzar.sh prueba_ui.py [principal|fichas|estados|raton|grande|letra|servicio]"""
-import io, random, re, shutil, sys, time
+import io, os, random, re, shutil, sys, time
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, "/bazar/tests/ui")
 from PIL import Image
 from datos import Falso, svg_icono, svg_captura
 
-CAP = "/bazar/tests/ui/capturas/"
-shutil.copytree("/bazar/fuente/tele", "/tmp/tele"); shutil.copy("/bazar/fuente/comun/Exo2.ttf", "/tmp/tele"); shutil.copy("/bazar/fuente/comun/idiomas.js", "/tmp/tele")
+CAP = os.environ.get("BAZAR_CAP", "/bazar/tests/ui/capturas/")  # BAZAR_CAP: otra carpeta (debe existir y ser escribible)
+shutil.copytree("/bazar/fuente/tele", "/tmp/tele"); shutil.copy("/bazar/fuente/comun/Exo2.ttf", "/tmp/tele"); shutil.copy("/bazar/fuente/comun/idiomas.js", "/tmp/tele"); shutil.copy("/bazar/fuente/comun/relevancia.js", "/tmp/tele")
 URL = "file:///tmp/tele/index.html"   # como en la tele: archivo local, origen «null»
 bien, mal = 0, []
 try: import extra_local as EXTRA  # pruebas de añadidos locales; no siempre están
@@ -22,7 +22,7 @@ def ok(cond, que):
 
 REVISA = r"""() => {
   const f = [], v = e => { const r = e.getBoundingClientRect(); return r.width && r.height && getComputedStyle(e).visibility !== 'hidden' && r.bottom > 0 && r.top < 1080 && r.right > 0 && r.left < 1920 };
-  if (document.documentElement.scrollWidth > 1920 || document.documentElement.scrollHeight > 1080 || scrollX || scrollY) f.push('la página se desborda');
+  if (document.documentElement.scrollWidth > 1920 || document.documentElement.scrollHeight > 1080 || scrollX || scrollY) f.push('la página se desborda (' + document.documentElement.scrollWidth + 'x' + document.documentElement.scrollHeight + ', desplazada ' + scrollX + ',' + scrollY + ')');
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.data.trim() || e.closest('script,style') || !v(e)) continue;
     const s = getComputedStyle(e), t = w.currentNode.data.trim().slice(0, 40);
@@ -116,6 +116,9 @@ class Tele:
         self.quieto(); self.p.wait_for_timeout(1300 if VARIANTE else 500); self.p.screenshot(path=CAP + PRE + n + ".png"); c = contraste(self); ok(not c, f"contraste {n}: {c[:8]}")
     def cierra(self, que): ok(not self.errores, f"{que}: consola {self.errores[:4]}"); ok(self.p.evaluate("window.XSS === undefined"), que + ": inyección ejecutada"); self.c.close()
 
+def versiones(t, abre=True): # «Mostrar más versiones»: la lista de orígenes y forks sale plegada; abre o pliega con el mando
+    ok(t.en("or:mas"), "hay «Mostrar más versiones»"); t.tecla("ok"); t.quieto(); ok(t.foco() == "or:mas" and t.p.evaluate("!!S.ficha.masVersiones") == abre, f"«Mostrar más versiones» {'despliega' if abre else 'pliega'} y conserva el foco: {t.foco()}")
+
 def paseo(t, que, n, semilla=1): # paseo al azar solo con flechas: el foco nunca se pierde
     z = random.Random(semilla); fallos = []; vistos = set()
     for i in range(n):
@@ -177,11 +180,12 @@ def principal(nav):
 def fichas(nav):
     t = Tele(nav); p = t.p; t.espera("S.listo && S.apps.length"); i = lambda n: f"org.ejemplo.app{n:03d}"
     t.ficha(i(2)); t.revisa("ficha con orígenes"); t.foto("20-ficha"); ok(t.foco() == "instalar", "el foco empieza en Instalar"); faltan = p.evaluate(ALCANCE); ok(not faltan, f"ficha: inalcanzables {faltan}"); paseo(t, "ficha", 60, 6); t.ficha(i(2))
+    ok(p.locator("#p-ficha [data-k='or:c2c']").count() == 0, "los orígenes de más versiones salen plegados"); versiones(t); ok(p.locator("#p-ficha [data-k='or:c2c']").count() == 1, "y al desplegar salen todos")
     for c, x in (("c2c", "no pide root: puedes elegirlo"), ("c2d", "No es compatible"), ("c2b", "Archivo sin huella")): t.en("or:" + c); t.tecla("ok"); ok(x in p.inner_text("#p-ficha") and t.foco() == "or:" + c, f"origen {c}"); t.revisa("origen " + c)
     t.en("instalar"); t.tecla("ok"); ok(t.espera("document.querySelector('.dialogo')"), "409 pide confirmar"); t.foto("21-sin-huella"); t.tecla("at"); ok(not t.f.tareas and t.foco() == "instalar", "Atrás no instala"); t.f.avanza = False; t.tecla("ok"); t.espera("document.querySelector('.dialogo')"); t.tecla("de", "ok"); ok(t.espera("document.querySelector('.progreso')"), "instala tras confirmar"); ok(t.f.posts[-1] == ("instalar", dict(id=i(2), origen="c2b", sinHuella=True)), f"con el origen elegido {t.f.posts[-1]}")
     ok(t.foco() == "cancelar", "el foco pasa a Cancelar"); t.f.tareas[0].update(estado="descargando", pct=45); ok(t.espera("document.querySelector('.cifra').textContent === '45 %'"), "progreso real"); t.revisa("descargando"); t.foto("22-descargando"); t.tecla("ok"); t.f.avanza = True; ok(t.aviso("cancelada"), "cancelar"); ok(t.foco() == "instalar", "vuelve a Instalar: " + str(t.foco()))
-    t.f.falla[i(2)] = "El archivo no coincide con la huella del repositorio. No se ha instalado."; t.en("or:c2a"); t.tecla("ok"); t.en("instalar"); t.tecla("ok"); ok(t.aviso("No se pudo instalar"), "avisa del error"); ok("no coincide" in p.inner_text(".acciones"), "y queda escrito en la ficha"); t.revisa("ficha con error"); t.foto("23-ficha-error")
-    t.f.falla.clear(); t.tecla("ok"); t.espera("document.querySelector('.progreso')"); t.f.avanza = False; t.f.tareas[-1].update(estado="instalando"); t.espera("document.querySelector('.acciones .boton[aria-disabled]')"); ok(t.foco() == "cancelar", "instalando: el foco se queda"); t.tecla("ok"); ok(t.aviso("ahora no se puede cancelar"), "explica que ya no se cancela"); t.f.avanza = True; ok(t.aviso("lista para usar"), "instalada"); ok(t.espera("document.querySelector('[data-k=abrir]')"), "aparece Abrir"); ok(t.foco() is not None, "con foco"); t.revisa("instalada"); t.foto("24-ficha-instalada")
+    t.f.falla[i(2)] = "El archivo no coincide con la huella del repositorio. No se ha instalado."; t.en("or:c2a"); t.tecla("ok"); versiones(t, False); t.en("instalar"); t.tecla("ok"); ok(t.aviso("No se pudo instalar"), "avisa del error"); ok("no coincide" in p.inner_text(".acciones"), "y queda escrito en la ficha"); t.revisa("ficha con error"); t.foto("23-ficha-error")
+    t.f.falla.clear(); t.tecla("ok"); t.espera("document.querySelector('.progreso')"); t.f.avanza = False; t.f.tareas[-1].update(estado="instalando"); t.espera("document.querySelector('.acciones .boton[aria-disabled]')"); ok(t.foco() == "cancelar", "instalando: el foco se queda"); t.tecla("ok"); ok(t.aviso("ahora no se puede cancelar"), "explica que ya no se cancela"); t.f.avanza = True; ok(t.aviso("lista para usar"), "instalada"); ok(t.espera("document.querySelector('[data-k=abrir]')"), "aparece Abrir"); ok(t.foco() is not None, "con foco"); ok(t.espera("!document.querySelector('.aviso')", 12000), "los avisos acaban solos"); t.revisa("instalada"); t.foto("24-ficha-instalada")  # sin avisos encima: tapan el texto y falsean el contraste
     t.en("abrir"); t.tecla("ok"); p.wait_for_timeout(200); ok(t.f.posts[-1][0] == "abrir", "abre"); t.f.falla[i(2)] = "x"; t.tecla("ok"); ok(t.aviso("no quiso abrir"), "error al abrir"); t.f.falla.clear(); t.tecla("de", "ok", "de", "ok"); ok(t.aviso("se ha desinstalado"), "desinstala desde la ficha"); ok(t.espera("document.querySelector('.acciones [data-k=instalar]')"), "vuelve Instalar"); t.revisa("tras desinstalar")
     t.en("cap:1"); t.tecla("ok"); ok(p.locator(".visor img").count() == 1, "amplía la captura"); a = p.get_attribute(".visor img", "src"); t.tecla("de"); ok(p.get_attribute(".visor img", "src") != a, "cambia de captura"); t.revisa("visor"); t.foto("25-visor"); t.tecla("at"); ok(t.foco() == "cap:1" and p.evaluate("!!S.ficha"), "Atrás cierra solo la captura")
     t.en("seg:nov"); t.tecla("ok"); ok(t.espera("document.querySelectorAll('#p-ficha .entrada').length === 10") and t.foco() == "seg:nov", "novedades en la ficha"); t.revisa("ficha con novedades"); t.foto("32-ficha-novedades"); t.en("or:c2b"); t.tecla("ok"); ok("sin revisar" in p.inner_text("#p-ficha .der"), "origen de la comunidad"); t.en("or:c2a"); t.tecla("ok"); t.en("seg:desc"); t.tecla("ok"); p.wait_for_timeout(100)
@@ -191,7 +195,7 @@ def fichas(nav):
         t.ficha(i(n)); ok(x.lower() in p.inner_text("#p-ficha").lower(), f"ficha {n}: falta «{x}»"); t.revisa(f"ficha {n}"); f = p.evaluate(ALCANCE); ok(not f, f"ficha {n}: inalcanzables {f}")
         if foto: t.en("instalar"); t.foto(foto)
     t.ficha(i(0)); ok("No necesita root" in p.inner_text(".aviso-root.no"), "root=false: línea breve"); ok(p.locator(".aviso-root.si, .aviso-root.duda").count() == 0, "y sin alarma")
-    t.ficha(i(2)); t.en("or:c2c"); t.tecla("ok"); ok(p.locator(".aviso-root.si").count() == 1 and p.get_attribute("#p-ficha [data-k=instalar]", "aria-disabled") is None, "origen con root: aviso y botón activo"); ok("Puedes instalarla, pero podría no funcionar" in p.inner_text(".aviso-root.si"), "el aviso no dice que no se pueda"); t.revisa("origen con root"); t.foto("31-origen-con-root"); t.en("or:c2a"); t.tecla("ok"); ok(p.locator(".aviso-root.no").count() == 1, "al volver al otro origen se quita")
+    t.ficha(i(2)); versiones(t); t.en("or:c2c"); t.tecla("ok"); ok(p.locator(".aviso-root.si").count() == 1 and p.get_attribute("#p-ficha [data-k=instalar]", "aria-disabled") is None, "origen con root: aviso y botón activo"); ok("Puedes instalarla, pero podría no funcionar" in p.inner_text(".aviso-root.si"), "el aviso no dice que no se pueda"); t.revisa("origen con root"); t.foto("31-origen-con-root"); t.en("or:c2a"); t.tecla("ok"); ok(p.locator(".aviso-root.no").count() == 1, "al volver al otro origen se quita")
     t.tecla("at"); t.seccion("catalogo"); ok(p.locator("#p-catalogo .marca.root").count() == 1, "etiqueta Root en la rejilla"); t.seccion("buscar"); t.tecla("ok"); p.keyboard.type("panel domotico"); ok(p.locator("#p-buscar .marca.root").count() == 1, "y en la búsqueda"); t.tecla("at"); t.seccion("inicio"); ok(p.locator("#p-inicio .pista .marca.root").count() >= 1, "y en los carruseles")
     # Root: el botón funciona y pide confirmación con los diálogos de siempre
     t.f.avanza = False; t.ficha(i(6)); ok(t.foco() == "instalar" and p.get_attribute("*:focus", "aria-disabled") is None, "ficha 6 (root): botón activo"); ok("Pide root y tu tele no lo tiene" in p.inner_text("#p-ficha"), "y avisa en la ficha"); ok("no se puede instalar" not in p.inner_text("#p-ficha").lower(), "sin textos de «no se puede»")
@@ -321,7 +325,7 @@ def raton(nav):
 def nuevos(nav): # forks, sin mantenimiento, root ámbar, origen único y catálogo viejo
     t = Tele(nav); p = t.p; t.espera("S.listo && S.apps.length"); i = lambda n: f"org.ejemplo.app{n:03d}"
     t.ficha(i(40)); tx = p.inner_text("#p-ficha"); ok("Es un fork de" in tx and p.locator("#p-ficha [data-k=ver-original]").count() == 1, "fork: línea y botón"); ok("Se instala desde" in tx and p.locator("#p-ficha .origen").count() == 0, "origen único sin selector"); t.revisa("ficha de fork"); t.foto("40-ficha-fork")
-    t.en("ver-original"); t.tecla("ok"); ok(t.espera("S.ficha.id === '%s' && S.ficha.datos" % i(41)), "abre la original"); ok(p.locator("#p-ficha [data-k='fk:%s']" % i(40)).count() == 1, "la original lista sus forks"); t.revisa("original con forks")
+    t.en("ver-original"); t.tecla("ok"); ok(t.espera("S.ficha.id === '%s' && S.ficha.datos" % i(41)), "abre la original"); ok(p.locator("#p-ficha [data-k='fk:%s']" % i(40)).count() == 0, "los forks salen plegados"); versiones(t); ok(p.locator("#p-ficha [data-k='fk:%s']" % i(40)).count() == 1, "la original lista sus forks al desplegar"); t.revisa("original con forks")
     t.en("fk:" + i(40)); t.tecla("ok"); t.espera("S.ficha.id === '%s'" % i(40)); t.tecla("at"); ok(p.evaluate("S.ficha && S.ficha.id") == i(41) and t.espera("S.ficha.datos"), "atrás vuelve a la ficha anterior"); ok(t.foco() != "", "foco tras volver"); t.tecla("at"); ok(p.evaluate("S.ficha && S.ficha.id") == i(40), "atrás de nuevo"); t.tecla("at"); ok(p.evaluate("!S.ficha"), "y luego sale")
     t.ficha(i(43)); t.en("ver-original"); t.tecla("ok"); ok(t.aviso("github.com/autor/fuera-del-catalogo"), "fuera del catálogo: enseña la dirección")
     t.ficha(i(55)); ok("Sin mantenimiento" in p.inner_text("#p-ficha") and "Archivada" in p.inner_text("#p-ficha"), "sin mantenimiento (archivada)"); t.ficha(i(56)); ok("Sin cambios desde 2020" in p.inner_text("#p-ficha"), "sin mantenimiento (frase con año)"); t.revisa("ficha sin mantenimiento"); t.foto("41-ficha-sin-mant")
@@ -337,6 +341,26 @@ def grande(nav):
     for _ in range(50): p.keyboard.down("ArrowDown"); p.wait_for_timeout(25)
     p.keyboard.up("ArrowDown"); p.wait_for_timeout(300); l = p.evaluate("L"); print("  300 apps, procesador 6 veces más lento, tareas largas (ms):", l); ok(max(l + [0]) < 250, f"tareas largas {l}")
     ok(p.locator("#p-catalogo .tarjeta").count() > 280, "se llega al final: %d" % p.locator("#p-catalogo .tarjeta").count()); t.revisa("final de la rejilla"); t.cierra("300 apps")
+
+def buscador(nav): # T3: el orden por relevancia no puede encarecer cada pulsación (700 apps, procesador 6 veces más lento)
+    t = Tele(nav, Falso(700)); p = t.p; t.espera("document.querySelector('.portada')"); t.seccion("buscar"); p.wait_for_timeout(300)
+    ok(p.evaluate("typeof Relevancia === 'object'"), "relevancia.js está cargado en la tele")
+    s = p.context.new_cdp_session(p); s.send("Emulation.setCPUThrottlingRate", dict(rate=6))
+    medir = """(con) => { const R = window.Relevancia; if (!con) window.Relevancia = undefined; const m = [], base = S.texto;
+      for (const q of ['a', 'ap', 'app', 'app0', 'app05', 'app052', 'aplicacion', 'aplicacio', 'panel dom']) { S.texto = q; const t0 = performance.now(); pinta(); m.push(Math.round(performance.now() - t0)); }
+      window.Relevancia = R; S.texto = base; return m; }"""
+    p.evaluate("S.texto = 'zz'; pinta()")  # arranque en frío (las cachés de texto se hacen aquí, una vez por catálogo)
+    frio = p.evaluate("() => { const t0 = performance.now(); Relevancia.ordena(S.apps, 'ap', false, Date.now()); return Math.round(performance.now() - t0); }")
+    con = p.evaluate(medir, True); sin = p.evaluate(medir, False)
+    print("  700 apps x6: primera búsqueda (cachés)", frio, "ms; con relevancia", con, "; sin", sin)
+    ok(max(con) < 250, f"cada pulsación tarda menos de 250 ms con relevancia: {con}")
+    ok(sorted(con)[len(con) // 2] - sorted(sin)[len(sin) // 2] < 60, f"relevancia añade poco por pulsación: {con} frente a {sin}")
+    ok(frio < 500, f"la primera búsqueda no se nota: {frio} ms")
+    s.send("Emulation.setCPUThrottlingRate", dict(rate=1))
+    # orden y alcance: lo de siempre sigue encontrándose y ahora hay errata y nombre exacto primero
+    r = p.evaluate("""() => { const v = S.apps.filter(a => !a.oculta), ids = (q) => Relevancia.ordena(v, q, false, Date.now()).slice(0, 3).map(a => a.titulo); return { exacto: ids(S.apps[5].titulo), n: Relevancia.ordena(v, S.apps[9].titulo.slice(0, 6) + 'x', false, Date.now()).length }; }""")
+    ok(r["exacto"][0] == p.evaluate("S.apps[5].titulo"), "el nombre exacto sale el primero: " + str(r["exacto"]))
+    p.evaluate("S.texto = ''; pinta()"); t.cierra("buscador 700")
 
 def letra(nav): # tamaño del texto: se cambia con el mando, se recuerda y nada se corta ni se sale
     t = Tele(nav); p = t.p; t.espera("document.querySelector('.portada')")
@@ -378,8 +402,8 @@ def servicio(nav): # contra el servicio de verdad (tests/sim/lanzar.py), en la m
     ok(not t.errores, f"real: consola {t.errores[:3]}"); c.close()
 
 with sync_playwright() as pw:
-    nav = pw.chromium.launch(); pedidas = [x for x in sys.argv[1:] if x not in (VARIANTE, "")]
-    for f in (principal, fichas, refresco, estados, secciones, huecos, idiomas, respaldo, raton, nuevos, grande, letra, *(EXTRA.PRUEBAS if EXTRA else []), servicio):
+    nav = pw.chromium.launch(executable_path=os.environ.get("BAZAR_CHROME") or None); print("navegador:", nav.version); pedidas = [x for x in sys.argv[1:] if x not in (VARIANTE, "")]
+    for f in (principal, fichas, refresco, estados, secciones, huecos, idiomas, respaldo, raton, nuevos, grande, buscador, letra, *(EXTRA.PRUEBAS if EXTRA else []), servicio):
         if f.__name__ not in pedidas if pedidas else f is servicio: continue
         t0 = time.time(); print(f.__name__, VARIANTE)
         try: f(nav)

@@ -69,7 +69,9 @@ const logo = () => svg({ viewBox: '0 0 48 48', class: 'logo' },
 // ---------- Textos
 const CATS = { herramientas: tr('Herramientas'), multimedia: tr('Multimedia'), streaming: tr('Streaming'), juegos: tr('Juegos'), servidor: tr('Servidor en casa'), lanzadores: tr('Lanzadores'), personalizacion: tr('Personalización'), sistema: tr('Sistema'), otras: tr('Otras') };
 const nombreCat = (c) => (Object.prototype.hasOwnProperty.call(CATS, c) ? CATS[c] : tr('Otras'));
-const num = (n) => Number(n || 0).toLocaleString(LOCALE, { useGrouping: 'always' });
+// useGrouping: 'always' existe desde Chromium 106; antes se lee como true y el español no agrupa los miles de 4 cifras ("1234"): se inserta el separador a mano.
+const FMT_NUM = new Intl.NumberFormat(LOCALE, { useGrouping: 'always' }), SEP_MIL = FMT_NUM.format(1234).length === 4 ? FMT_NUM.format(12345).replace(/\d/g, '').charAt(0) : '';
+const num = (n) => { const v = Number(n || 0), s = FMT_NUM.format(v); return SEP_MIL && Math.abs(v) >= 1000 && Math.abs(v) < 10000 ? s.replace(/(\d)(\d{3})(?!\d)/, '$1' + SEP_MIL) : s; };
 const cuantas = (n, uno, varios) => num(n) + ' ' + (n === 1 ? uno : varios);
 function tam(b) {
   if (!(b > 0)) return '';
@@ -127,28 +129,41 @@ function pideSesion() {
       base.url = 'http://127.0.0.1:' + (Number(r.puerto) || 8787); base.token = String(r.token);
     } else {
       const u = (new URLSearchParams(location.search).get('api') || 'http://127.0.0.1:8787').replace(/\/$/, '');
-      const r = await fetch(u + '/api/sim-sesion', { signal: AbortSignal.timeout(8000) });
-      if (!r.ok) throw new Error(tr('El servicio respondió con un error') + ' (' + r.status + ')');
-      base.url = u; base.token = String((await r.json()).token);
+      await conPlazo(8000, async (signal) => {
+        const r = await fetch(u + '/api/sim-sesion', { signal });
+        if (!r.ok) throw new Error(tr('El servicio respondió con un error') + ' (' + r.status + ')');
+        base.url = u; base.token = String((await r.json()).token);
+      });
     }
   })().finally(() => { base.pidiendo = null; });
   return base.pidiendo;
 }
+// AbortSignal.timeout no existe antes de Chromium 103: controlador + temporizador. El plazo cubre también la lectura del cuerpo;
+// si vence, el error se distingue por e.name === 'TimeoutError' (abort(motivo) tampoco existe en Chromium 87) y el temporizador siempre se limpia.
+async function conPlazo(ms, f) {
+  const ctl = new AbortController(); let vencido = false; const reloj = setTimeout(() => { vencido = true; ctl.abort(); }, ms);
+  try { return await f(ctl.signal); }
+  catch (e) { throw vencido && e && e.name === 'AbortError' ? new DOMException('Plazo vencido', 'TimeoutError') : e; }
+  finally { clearTimeout(reloj); }
+}
 // Un POST solo se repite tras un 401 (no llegó a ejecutarse); un GET, también tras un corte.
 async function api(metodo, ruta, datos, ms) {
   for (let intento = 0; ; intento++) {
-    let r;
+    let r, d = null;
     try {
       if (!base.token) await pideSesion();
       const post = metodo === 'POST';
-      r = await fetch(base.url + '/api/' + ruta, { method: metodo, headers: Object.assign({ Authorization: 'Bearer ' + base.token }, post ? { 'Content-Type': 'application/json' } : {}), body: post ? JSON.stringify(datos || {}) : undefined, signal: AbortSignal.timeout(ms || 20000) });
+      await conPlazo(ms || 20000, async (signal) => {
+        r = await fetch(base.url + '/api/' + ruta, { method: metodo, headers: Object.assign({ Authorization: 'Bearer ' + base.token }, post ? { 'Content-Type': 'application/json' } : {}), body: post ? JSON.stringify(datos || {}) : undefined, signal });
+        if (r.status === 401 && !intento) return;
+        try { d = await r.json(); } catch (e) {}
+      });
     } catch (e) {
       base.token = '';
       if (metodo === 'GET' && !intento && e.name !== 'TimeoutError') continue;
       throw Object.assign(new Error(e.name === 'TimeoutError' ? tr('El servicio tardó demasiado en contestar') : tr('No hay conexión con el servicio de la tienda')), { red: true });
     }
     if (r.status === 401 && !intento) { base.token = ''; continue; }
-    let d = null; try { d = await r.json(); } catch (e) {}
     if (!r.ok) throw Object.assign(new Error((d && typeof d.error === 'string' && tr(d.error)) || 'Error ' + r.status), { codigo: r.status, motivo: d && typeof d.codigo === 'string' ? d.codigo : '', desde: d && d.desde, hacia: d && d.hacia });
     return d || {};
   }

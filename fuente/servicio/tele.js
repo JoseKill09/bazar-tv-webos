@@ -1,10 +1,12 @@
 // Acceso a webOS. La llamada directa a /dev/install está denegada a las apps en modo
 // desarrollador; la herramienta pública luna-send-pub sí la tiene permitida (probado en webOS SDK 11.2).
 const cp = require('child_process'), LUNA = '/usr/bin/luna-send-pub';
+// Sin la herramienta (ENOENT) o sin permiso para ejecutarla (EACCES/EPERM) esa tele no deja instalar desde la tienda
+const SIN_HERRAMIENTA = 'Esta tele no permite instalar apps desde Bazar TV', noHay = (e) => !!e && (e.code === 'ENOENT' || e.code === 'EACCES' || e.code === 'EPERM');
 const AM = 'luna://com.webos.applicationManager/', AI = 'luna://com.webos.appInstallService/dev/';
 function una(uri, params) {
   return new Promise((si, no) => cp.execFile(LUNA, ['-n', '1', uri, JSON.stringify(params || {})], { timeout: 15000, maxBuffer: 8e6 }, (e, out) => {
-    if (e) return no(new Error('La tele no responde'));
+    if (e) return no(new Error(noHay(e) ? SIN_HERRAMIENTA : 'La tele no responde'));
     let r; try { r = JSON.parse(out); } catch (x) { return no(new Error('Respuesta ilegible de la tele')); }
     if (!r || typeof r !== 'object') return no(new Error('Respuesta ilegible de la tele'));
     r.returnValue === false ? no(new Error(r.errorText || 'La tele rechazó la orden')) : si(r);
@@ -17,11 +19,11 @@ function sigue(uri, params, fin, limite) {
     const t = setTimeout(() => acaba(new Error('La tele no confirmó el final a tiempo')), limite);
     const mira = (s) => { let p; try { p = JSON.parse(s); } catch (e) { return; } if (!p || typeof p !== 'object') return; const x = p.details || {};
       if (p.returnValue === false) acaba(new Error(p.errorText || 'Orden rechazada'));
-      else if (x.state === fin) acaba();
+      else if (typeof x.state === 'string' && (x.state === fin || /^SUCCESS/i.test(x.state))) acaba(); // «SUCCESS…» es lo que admite ares-cli; «not installed» no cuenta
       else if (x.errorCode || /fail/i.test(x.state || '')) acaba(new Error(x.reason || ('Error ' + (x.errorCode || x.state)))); };
     h.stdout.setEncoding('utf8'); h.stderr.resume(); h.stdin.on('error', () => {});
     h.stdout.on('data', (d) => { buf += d; const l = buf.split('\n'); buf = l.pop(); l.forEach(mira); });
-    h.on('error', () => acaba(new Error('No se pudo hablar con la tele')));
+    h.on('error', (e) => acaba(new Error(noHay(e) ? SIN_HERRAMIENTA : 'No se pudo hablar con la tele')));
     h.on('close', () => { mira(buf); acaba(new Error('La tele cortó la operación')); });
   });
 }

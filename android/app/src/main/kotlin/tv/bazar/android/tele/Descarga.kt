@@ -12,8 +12,8 @@ import java.net.URL
 import java.security.DigestInputStream
 import java.security.MessageDigest
 
-/** Dice si la firma de esta versión de Bazar TV es válida (ver firma/Firma.kt). Sin valor por defecto: quien no la pasa no compila. */
-typealias VerificaFirma = (version: String, sha256: String, firma: String) -> Boolean
+/** Dice si la firma de esta versión de Bazar TV es válida para su [canal] (vacío: el moderno) (ver firma/Firma.kt). Sin valor por defecto: quien no la pasa no compila. */
+typealias VerificaFirma = (version: String, sha256: String, firma: String, canal: String) -> Boolean
 
 internal class Version(val url: String, val bytes: Long, val sha256: String, val version: String = "", val firma: String = "")
 
@@ -38,8 +38,9 @@ internal fun leeIndice(json: String): Version {
 
 /** Habla con GitHub. Sigue las redirecciones a mano para que ninguna pueda salirse de HTTPS. */
 internal class Descarga(private val soloHttps: Boolean, private val abiertas: Abiertas, private val firmaValida: VerificaFirma) {
-    fun indice(url: String): Version = leeIndice(String(abre(url).let { c -> try { c.inputStream.use { it.leeHasta(1024 * 1024) } } finally { c.disconnect() } }))
-        .also { if (!firmaValida(it.version, it.sha256, it.firma)) throw Fallido(Fallo.HUELLA, "La firma de esta versión no es válida") }
+    /** Un 404 del índice quiere decir que aún no hay Bazar TV publicada para esa tele ([Fallo.SIN_VERSION]), no que algo falle. */
+    fun indice(url: String, canal: String = ""): Version = leeIndice(String(try { abre(url).let { c -> try { c.inputStream.use { it.leeHasta(1024 * 1024) } } finally { c.disconnect() } } } catch (e: Fallido) { throw if (e.fallo == Fallo.SERVIDOR && e.detalle == "HTTP 404") Fallido(Fallo.SIN_VERSION, "HTTP 404") else e }))
+        .also { if (!firmaValida(it.version, it.sha256, it.firma, canal)) throw Fallido(Fallo.HUELLA, "La firma de esta versión no es válida") }
 
     suspend fun ipk(v: Version, destino: File, avisa: suspend (Float?) -> Unit) {
         val c = abre(v.url); val huella = MessageDigest.getInstance("SHA-256")
@@ -61,17 +62,30 @@ internal class Descarga(private val soloHttps: Boolean, private val abiertas: Ab
         if (real != v.sha256) throw Fallido(Fallo.HUELLA, "Esperada ${v.sha256.take(12)}…, recibida ${real.take(12)}…")
     }
 
-    private fun abre(direccion: String): HttpURLConnection {
-        var u = URL(direccion)
+    /** La respuesta de un 200: su cuerpo, su tamaño (si lo dice) y cómo cortarla. */
+    private class Conexion(val inputStream: InputStream, val contentLengthLong: Long, val disconnect: () -> Unit)
+
+    /**
+     * OkHttp con [tv.bazar.android.nucleo.Destinos.Sockets]: ni el índice, ni el IPK, ni ninguna redirección pueden llevar a una dirección de casa o reservada
+     * (se comprueba la dirección ya resuelta, justo al conectar). Con [soloHttps] falso (solo pruebas) no se comprueba.
+     */
+    private val http by lazy {
+        okhttp3.OkHttpClient.Builder().followRedirects(false).followSslRedirects(false).proxy(java.net.Proxy.NO_PROXY)
+            .socketFactory(tv.bazar.android.nucleo.Destinos.Sockets(abierta = !soloHttps)).connectTimeout(10, java.util.concurrent.TimeUnit.SECONDS).readTimeout(20, java.util.concurrent.TimeUnit.SECONDS).cache(null).build()
+    }
+
+    private fun abre(direccion: String): Conexion {
+        var u = try { java.net.URL(direccion) } catch (e: java.net.MalformedURLException) { throw Fallido(Fallo.SERVIDOR, "Dirección no válida") }
         repeat(6) {
             if (soloHttps && u.protocol != "https") throw Fallido(Fallo.SERVIDOR, "Dirección sin HTTPS")
-            val c = (u.openConnection() as HttpURLConnection).apply { connectTimeout = 10_000; readTimeout = 20_000; instanceFollowRedirects = false; useCaches = false }
-            abiertas.anota { c.disconnect() }
-            val codigo = c.responseCode
-            if (codigo == 200) return c
-            val a = c.getHeaderField("Location"); c.disconnect()
+            val llamada = try { http.newCall(okhttp3.Request.Builder().url(u).build()) } catch (e: IllegalArgumentException) { throw Fallido(Fallo.SERVIDOR, "Dirección no válida") }
+            abiertas.anota { llamada.cancel() }
+            val r = llamada.execute()
+            val codigo = r.code
+            if (codigo == 200) { val cuerpo = r.body ?: run { r.close(); throw Fallido(Fallo.SERVIDOR, "Respuesta vacía") }; return Conexion(cuerpo.byteStream(), cuerpo.contentLength()) { r.close(); llamada.cancel() } }
+            val a = r.header("Location"); r.close()
             if (codigo !in intArrayOf(301, 302, 303, 307, 308) || a == null) throw Fallido(Fallo.SERVIDOR, "HTTP $codigo")
-            u = URL(u, a)
+            u = try { java.net.URL(u, a) } catch (e: java.net.MalformedURLException) { throw Fallido(Fallo.SERVIDOR, "Dirección no válida") }
         }
         throw Fallido(Fallo.SERVIDOR, "Demasiadas redirecciones")
     }

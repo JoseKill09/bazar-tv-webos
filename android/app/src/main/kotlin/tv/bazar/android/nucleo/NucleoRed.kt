@@ -103,16 +103,19 @@ class NucleoRed(
         } else if (Js.truthy(m) && Js.truthy(mu) && !HTTP.containsMatchIn(Js.str(Js.o(Js.prop(m, "ipkUrl"), "")))) base = Catalogo.enlace(mu, pagina).ifEmpty { base }
         Catalogo.limpia(p, m, repo, base, pagina)?.let { a ->
             // la firma solo cuenta en la propia Bazar TV y desde su repositorio; en lo demás va vacía
-            if (a.id == Catalogo.YO && repo.url == propio) a.copy(origenes = a.origenes.map { it.copy(firma = Js.texto(Js.prop(m, "firma"), 200)) }) else a
+            if (a.id == Catalogo.YO && esPropio(repo.url)) a.copy(origenes = a.origenes.map { it.copy(firma = Js.texto(Js.prop(m, "firma"), 200)) }) else a
         }
     } catch (e: CancellationException) { throw e } catch (e: Exception) {
         if (gasto.excedido) throw e
         if (!falloRed) null else { incompleta.set(true); (Js.prop(p, "id") as? String)?.let { antes[it] } } // fallo pasajero: se conserva la ficha anterior
     } }
 
+    /** La dirección es el índice de Bazar TV de alguno de sus canales (moderno, webos5, webos4). */
+    private fun esPropio(url: String) = tv.bazar.android.tele.CompatWebos.esIndiceDeLaTienda(propio, url)
+
     override fun une(lecturas: List<Pair<RepoDef, LecturaRepo>>, webos: String): List<AppCat> {
         // La tienda solo se actualiza desde su repositorio y con huella; las apps para adultos, solo si la persona añade un repositorio que las traiga
-        fun pasa(r: RepoDef, f: AppCat) = (!Catalogo.esMio(f.id) || (r.url == propio && f.origenes[0].sha.isNotEmpty())) && (r.nivel == Nivel.PROPIO || !Catalogo.esAdulta(f))
+        fun pasa(r: RepoDef, f: AppCat) = (!Catalogo.esMio(f.id) || (esPropio(r.url) && f.origenes[0].sha.isNotEmpty())) && (r.nivel == Nivel.PROPIO || !Catalogo.esAdulta(f))
         val apps = Catalogo.une(lecturas.map { (r, l) -> r to l.apps.filter { pasa(r, it) } }, webos, datos).map { it.copy(cat = Categorias.clasifica(it, null, tabla)) }
         vecinas = apps.flatMap { a -> a.origenes.map { VecinaIpk(a.id, it.ipk) } }
         largas.clear()

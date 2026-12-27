@@ -10,24 +10,29 @@ the Android app, webOS Dev Manager, Homebrew Channel, one command, LG's command 
 You only do this once. Before, each unofficial app meant finding its project, or a repository that included it, and often sending the file to
 the TV yourself. Once Bazar TV is installed, you find, install and update them from the TV.
 
-**Check your webOS version first:** Bazar TV on the TV needs **webOS 26** at the moment.
+**Check your webOS version first:** Bazar TV on the TV works on **webOS 26**, and webOS 22 to 25 are being tested. [Check your TV](https://josekill09.github.io/bazar-tv-webos/compatibility.html).
 
 | webOS version | Bazar TV on the TV |
 | --- | --- |
 | **webOS 26** | **Works.** Tested on an LG 43NANO81 (webOS SDK 11.2.0) |
-| webOS 22, 23, 24 and 25 | Not supported at the moment |
-| webOS 6 and earlier | Not supported |
+| webOS 22, 23, 24 and 25 | **Being tested.** You can install it, but nobody has confirmed it on a real TV yet |
+| webOS 5 and 6 | No version yet |
+| webOS 4 | Beta made by a user, see below |
+| webOS 3 and earlier | Not supported |
 
-> **On webOS 22, 23, 24 or 25?** Bazar TV does not work on the TV with those versions yet, but you can use the
-> [Android app](https://josekill09.github.io/bazar-tv-webos/install.html#android) and choose **Phone only**: it installs apps on the TV straight from your phone.
-> It should work, although we have not confirmed it on those versions yet. If you try it, [tell us how it went](https://github.com/JoseKill09/bazar-tv-webos/issues).
+Since version 1.1, Bazar TV is built to run on webOS 22 and later. On webOS 22 to 25 we have only run its service and its screens on a computer, with
+the same versions of Node.js and Chromium that [LG lists](https://webostv.developer.lge.com/develop/guides/js-service-basics) for them, not on a real TV. The part we cannot check that way is installing apps.
+If you try it, [tell us how it went](https://josekill09.github.io/bazar-tv-webos/compatibility.html). What counts is the webOS version, not the year of the TV: look it up in the TV's settings, in the TV information section.
 
-The service that Bazar TV runs on the TV needs Node.js 20, and [according to LG](https://webostv.developer.lge.com/develop/guides/js-service-basics)
-only webOS 26 has it. We have not tested other versions. Installing it another way does not change this. What counts is the webOS version, not the year
-of the TV: look it up in the TV's settings, in the TV information section.
+If the app on the TV fails on webOS 22 to 25, the [Android app](https://josekill09.github.io/bazar-tv-webos/install.html#android) in **Phone only** mode is an alternative:
+it installs apps on the TV from your phone and does not use that service. It should work, although we have only confirmed it on webOS 26.
 
-The Android app in **Phone only** mode does not use that service, but we have only confirmed it on webOS 26. One user reports
-that on webOS 4 it connects to the TV but does not finish installing apps.
+**webOS 4:** there is a beta version, made by the user [jhonnyfRiKi](https://github.com/jhonnyfRiKi) and published in
+[Releases](https://github.com/JoseKill09/bazar-tv-webos/releases). It has been tested only on an LG OLED65E9PLA with webOS 4.10, and you install it from a computer with webOS Dev Manager.
+From its second beta, the Android app 1.1 and the automatic installers put it on a TV with webOS 4 by themselves, and it updates itself. The first beta does not update itself.
+Being a beta, it can have faults.
+
+**webOS 5 and 6:** there is no version yet. The Android app in **Phone only** mode can still install apps on the TV from your phone.
 
 **Root:** installing Bazar TV does not need it. From Bazar TV you can install apps that need no root and also apps that do, but without root on
 your TV those might not work. They are marked, and you get a warning first.
@@ -72,7 +77,7 @@ If the TV already has Homebrew Channel, add this repository in its settings and 
 
 ### One command
 
-It finds the TV, asks for the passphrase, checks the download and installs the latest version. Read it first if you like:
+It finds the TV, asks for the passphrase, chooses the version of Bazar TV that matches your TV's webOS (for webOS 4, from its second beta, the beta), checks the download and installs it. Read it first if you like:
 [install.ps1](install.ps1), [install.sh](install.sh).
 
 ```sh
@@ -95,16 +100,21 @@ ares-launch -d tv tv.bazar.app
 
 ### Ask an AI assistant
 
-If you use Claude Code, or another AI assistant that can run commands on a computer in the same network as the TV, it can do
-this step for you. Turn on Developer Mode and **Key Server** first (step 1), then paste the text below. Afterwards, turn Key Server off (step 3):
+If you use Claude Code, or another AI assistant that can run commands on a computer in the same network as the TV, it can guide you through
+this step. **Never type the passphrase in the chat.** The installer asks for it in your own terminal, and only you type it there.
+Turn on Developer Mode and **Key Server** first (step 1), then paste the text below. Afterwards, turn Key Server off (step 3):
 
 ```text
-Install Bazar TV on my LG TV following https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/INSTALL.md
-Developer Mode and Key Server are already on. Ask me for the TV's IP address and passphrase.
+Help me install Bazar TV on my LG TV following https://github.com/JoseKill09/bazar-tv-webos/blob/main/docs/INSTALL.md
+Developer Mode and Key Server are already on.
+Do not ask me for the TV's passphrase and do not run the installer yourself. Give me the one command for my system
+to paste in my own terminal: I will type the passphrase there when it asks for it.
+If something fails, I will describe the error to you without the passphrase.
 When it is done, remind me to turn Key Server off.
 ```
 
-Review the commands it asks to run before accepting them. A chat in the browser or on the phone cannot reach your TV.
+The installer finds the TV by itself and asks for the passphrase when it needs it (if it cannot find the TV, it asks for the IP address too).
+Review the commands the assistant proposes before running them. A chat in the browser or on the phone cannot reach your TV.
 
 ## After installing: phone pairing
 

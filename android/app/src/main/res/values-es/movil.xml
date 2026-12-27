@@ -59,4 +59,6 @@
         <item quantity="one">1 más en espera</item>
         <item quantity="other">%1$d más en espera</item>
     </plurals>
+    <string name="mov_tele_antigua">Esta tele tiene webOS 3 o anterior (versión interna %1$s). Bazar TV necesita webOS 4 o posterior, así que no se ha actualizado.</string>
+    <string name="mov_tele_sin_version">No se pudo leer la versión de webOS de la tele, así que Bazar TV no se actualiza: podría ponerse una versión que no es la suya.</string>
 </resources>

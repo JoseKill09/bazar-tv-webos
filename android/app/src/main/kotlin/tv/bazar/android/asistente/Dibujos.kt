@@ -360,7 +360,7 @@ private fun DibujoViaje(descripcion: String, fase: Fase?, parte: Float?, complet
             when {
                 fallo == Fallo.CLAVE_INCORRECTA -> for (n in 0..5) { val x = w / 2 - 74 + n * 25; caja(x, h / 2 - 13, 21f, 26f, 5f, Color(0xFF3A1A20)); d.drawCircle(PaletaOled.peligro, 3.2f, Offset(x + 10.5f, h / 2)) }
                 fallo == Fallo.SIN_RESPUESTA -> caja(0f, 0f, w, h, 7f, Color(0xFF070B12))
-                fallo == Fallo.RECHAZADA -> bolsa(w / 2 - 25, h / 2 - 25, 50f)
+                fallo == Fallo.RECHAZADA || fallo == Fallo.TELE_ANTIGUA || fallo == Fallo.SIN_VERSION -> bolsa(w / 2 - 25, h / 2 - 25, 50f)
                 fallo != null -> ondas(w / 2, h / 2 + 15, 28f, Tenue)
                 i >= 3 -> {
                     val c = Offset(w / 2, h / 2); val r = 43f
@@ -378,7 +378,7 @@ private fun DibujoViaje(descripcion: String, fase: Fase?, parte: Float?, complet
             Fallo.HUELLA -> aspa(82f, 112f, 13f)
             Fallo.ENVIO -> aspa(111f, 125f, 13f)
             Fallo.SIN_RESPUESTA -> aspa(222f, 118f, 20f)
-            Fallo.RECHAZADA -> aspa(250f, 94f, 14f)
+            Fallo.RECHAZADA, Fallo.TELE_ANTIGUA, Fallo.SIN_VERSION -> aspa(250f, 94f, 14f)
             Fallo.CLAVE_INCORRECTA -> aspa(300f, 68f, 14f)
         }
         if (completa) visto(300f, 68f, 14f)

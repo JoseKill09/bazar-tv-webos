@@ -206,7 +206,7 @@ fun Marco(tienda: Tienda, teles: Teles, alCambiarTele: () -> Unit, alInstalarBaz
                                         HorizontalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = PAGINAS_VIVAS, key = { it }) { i ->
                                             Box(Modifier.fillMaxSize()) {
                                                 when (Pestana.entries[i]) {
-                                                    Pestana.CATALOGO -> Catalogo(tienda, margen) { ficha = it }
+                                                    Pestana.CATALOGO -> Catalogo(tienda, margen, pager.currentPage == i && ficha == null) { ficha = it }
                                                     Pestana.ACTUALIZAR -> Actualizar(tienda, margen) { ficha = it }
                                                     Pestana.MIS_APPS -> MisApps(tienda, margen) { ficha = it }
                                                     Pestana.MAS -> Mas(tienda, tele, estado.modo, margen, pager.currentPage == i, quieto, alCambiarTele, alInstalarBazar, alSoloMovil, entrante, alConsumir, avisos, actualizacion, buscarActualizacion, destino == DESTINO_AVISOS) { teles.olvida() }

@@ -3,10 +3,13 @@ const crypto = require('crypto');
 const hash = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
 const igual = (a, b) => crypto.timingSafeEqual(Buffer.from(hash(a)), Buffer.from(hash(b)));
 const VIDA = 5 * 60000, MAX = 10, CADUCA = 90 * 864e5;
+// base64url a mano: el codificado «base64url» de Buffer no existe en Node 12
+const aleatorio = (n) => crypto.randomBytes(n).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 module.exports = class Emparejador {
+  static aleatorio(n) { return aleatorio(n); }
   constructor(telefonos, guarda, ahora = Date.now) { this.lista = telefonos; this.guarda = guarda; this.ahora = ahora; this.abierto = null; }
   abre() {
-    this.abierto = { codigo: crypto.randomBytes(12).toString('base64url'), pin: String(crypto.randomInt(0, 1e6)).padStart(6, '0'), caduca: this.ahora() + VIDA, intentos: 5 };
+    this.abierto = { codigo: aleatorio(12), pin: String(crypto.randomInt(0, 1e6)).padStart(6, '0'), caduca: this.ahora() + VIDA, intentos: 5 };
     return this.abierto;
   }
   cierra() { this.abierto = null; }
@@ -21,7 +24,7 @@ module.exports = class Emparejador {
     }
     if (this.lista.length >= MAX) return { error: 'Ya hay ' + MAX + ' teléfonos conectados. Quita uno en Ajustes → Teléfono y vuelve a intentarlo.' }; // el código sigue vigente
     this.abierto = null;
-    const token = crypto.randomBytes(32).toString('base64url');
+    const token = aleatorio(32);
     this.lista.push({ id: crypto.randomBytes(6).toString('hex'), nombre: String(nombre || '').replace(/[^\p{L}\p{N} ._()-]/gu, '').trim().slice(0, 40) || 'Teléfono', hash: hash(token), alta: this.ahora(), visto: this.ahora() });
     this.guarda();
     return { token };

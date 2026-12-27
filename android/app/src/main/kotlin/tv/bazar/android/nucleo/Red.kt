@@ -30,25 +30,25 @@ interface Respuesta : Closeable {
 /** Una sola petición GET, sin seguir redirecciones. Bloqueante: el núcleo la llama desde Dispatchers.IO y la corta cerrando la [Respuesta]. */
 fun interface Cliente { @Throws(IOException::class) fun abre(url: String, cabeceras: Map<String, String>): Respuesta }
 
-/** El cliente de verdad: HttpURLConnection sin redirecciones automáticas (cada salto lo comprueba el núcleo). */
+/**
+ * El cliente de verdad: OkHttp sin redirecciones automáticas (cada salto lo comprueba el núcleo) y con [Destinos.Sockets]: nunca conecta con una dirección
+ * no pública, la haya puesto el repositorio en la dirección o la dé el DNS, y la comprobada es la misma a la que se conecta. Sin proxy: con uno, el nombre no se resolvería aquí.
+ */
 class ClienteUrl(private val agente: String = "BazarTV-Movil/1.0", private val conexionMs: Int = 10_000, private val lecturaMs: Int = 20_000) : Cliente {
+    private val http = okhttp3.OkHttpClient.Builder().followRedirects(false).followSslRedirects(false).proxy(java.net.Proxy.NO_PROXY)
+        .socketFactory(Destinos.Sockets()).connectTimeout(conexionMs.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS).readTimeout(lecturaMs.toLong(), java.util.concurrent.TimeUnit.MILLISECONDS)
+        .cache(null).build()
+
     override fun abre(url: String, cabeceras: Map<String, String>): Respuesta {
-        val c = URL(url).openConnection() as HttpURLConnection
-        try {
-            c.instanceFollowRedirects = false; c.useCaches = false; c.connectTimeout = conexionMs; c.readTimeout = lecturaMs
-            c.setRequestProperty("User-Agent", agente); c.setRequestProperty("Accept-Encoding", "gzip")
-            for ((k, v) in cabeceras) c.setRequestProperty(k, v)
-            val cod = c.responseCode
-            return object : Respuesta {
-                override val codigo = cod
-                override fun cab(nombre: String) = c.getHeaderField(nombre) ?: ""
-                override fun cuerpo(): InputStream? {
-                    val e = (if (cod >= 400) c.errorStream else c.inputStream) ?: return null
-                    return if (c.contentEncoding.equals("gzip", ignoreCase = true)) GZIPInputStream(e) else e
-                }
-                override fun close() { c.disconnect() }
-            }
-        } catch (e: Exception) { c.disconnect(); throw if (e is IOException) e else IOException(e) }
+        val pedido = try { okhttp3.Request.Builder().url(url).header("User-Agent", agente).apply { for ((k, v) in cabeceras) header(k, v) }.build() } catch (e: IllegalArgumentException) { throw IOException(e) }
+        val llamada = http.newCall(pedido)
+        val r = try { llamada.execute() } catch (e: IOException) { throw e } catch (e: Exception) { throw IOException(e) }
+        return object : Respuesta {
+            override val codigo = r.code
+            override fun cab(nombre: String) = r.header(nombre) ?: ""
+            override fun cuerpo(): InputStream? = r.body?.byteStream()
+            override fun close() { r.close(); llamada.cancel() }
+        }
     }
 }
 

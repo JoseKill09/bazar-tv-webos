@@ -1,1 +1,1 @@
-{"id":"tv.bazar.app.service","description":"Catálogo e instalación de apps","services":[{"name":"tv.bazar.app.service","description":"Servicio de Bazar TV"}]}
+{"id":"tv.bazar.app.service","description":"Catálogo e instalación de apps","services":[{"name":"tv.bazar.app.service","description":"Servicio de Bazar TV","commands":[{"name":"sesion","description":"Abre la sesión con la interfaz"}]}]}

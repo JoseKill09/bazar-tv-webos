@@ -54,16 +54,36 @@
       if ($env:TV_PASSPHRASE -or $n -ge 5) { throw $m }; Write-Host $m
     }
 
-    # 3. Latest release, checked against its published SHA-256
+    # 3. The TV's webOS version, read before downloading or sending anything. The orders travel on standard input, away from Windows quoting rules
+    $ssh = "-i `"$key`" -p 9922 -o LogLevel=ERROR -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa prisoner@$ip"
+    $q = Join-Path $dir 'q.sh'
+    [IO.File]::WriteAllText($q, @'
+luna-send-pub -n 1 -w 8000 luna://com.webos.service.tv.systemproperty/getSystemInfo '{"keys":["sdkVersion"]}' </dev/null
+'@.Replace("`r", '') + "`nexit`n")
+    $sdk = ''; try { $r = Run 'ssh' "-T $ssh sh" $q; if ($r.Out -match '"sdkVersion": *"([^"]*)"') { $sdk = $Matches[1] } } catch { }
+    # What comes from the TV is only used if it is a plain number such as 11.2.0
+    $chan = ''
+    $major = if ($sdk -match '^[0-9]{1,3}(\.[0-9]{1,3}){0,3}\z') { [int]($sdk.Split('.')[0]) } else { 0 }
+    if ($major -eq 0) { Write-Host (T 'Could not read the webOS version of the TV. Continuing; Bazar TV needs webOS 22 or later.' 'No se pudo leer la versión de webOS de la tele. Se continúa; Bazar TV necesita webOS 22 o posterior.') }
+    elseif ($major -le 3) { throw (T "This TV has webOS 3 or older (internal version $sdk). Bazar TV cannot be installed on it, so nothing was installed. The Android app in `"Phone only`" mode can install apps from your phone." "Esta tele tiene webOS 3 o anterior (versión interna $sdk). Bazar TV no se puede instalar en ella, así que no se ha instalado nada. La app de Android en modo «Solo el móvil» puede instalar apps desde el móvil.") }
+    elseif ($major -eq 4) { $chan = 'webos4'; Write-Host (T "This TV has webOS 4 (internal version $sdk). For webOS 4 there is a beta version of Bazar TV, made by a user: it can have faults." "Esta tele tiene webOS 4 (versión interna $sdk). Para webOS 4 hay una versión beta de Bazar TV, hecha por un usuario: puede tener fallos.") }
+    elseif ($major -le 6) { $chan = 'webos5'; Write-Host (T "This TV has webOS 5 or 6 (internal version $sdk)." "Esta tele tiene webOS 5 o 6 (versión interna $sdk).") }
+    elseif ($major -le 10) {
+      $w = @{ 7 = 22; 8 = 23; 9 = 24; 10 = 25 }[$major] # internal number (sdkVersion) -> webOS name; the only place to change if the correspondence is corrected
+      Write-Host (T "This TV has webOS $w (internal version $sdk). Bazar TV is compatible with it, but it has not been tested yet on a real TV with that version." "Esta tele tiene webOS $w (versión interna $sdk). Bazar TV es compatible, pero aún no se ha probado en una tele de verdad con esa versión.")
+    }
+
+    # 4. Latest release, checked against its published SHA-256
     Write-Host (T 'Downloading Bazar TV...' 'Descargando Bazar TV...')
-    $app = (Invoke-RestMethod -UseBasicParsing $repo).packages[0].manifest
+    if ($chan) { $repo = $repo -replace 'r\.json$', "r-$chan.json" } # each TV gets only its own Bazar TV
+    try { $app = (Invoke-RestMethod -UseBasicParsing $repo).packages[0].manifest }
+    catch { if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 404) { throw (T "There is no version of Bazar TV for this TV yet, so nothing was installed. The Android app in `"Phone only`" mode can install apps from your phone." "Todavía no hay una versión de Bazar TV para esta tele, así que no se ha instalado nada. La app de Android en modo «Solo el móvil» puede instalar apps desde el móvil.") } else { throw } }
     if (-not $env:BAZAR_REPO -and $app.ipkUrl -notmatch '^https://') { throw (T 'The download address is not https. Not installed.' 'La dirección de descarga no es https. No se ha instalado.') }
     Invoke-WebRequest -UseBasicParsing $app.ipkUrl -OutFile $ipk
     if (-not $app.ipkHash.sha256 -or (Get-FileHash $ipk -Algorithm SHA256).Hash -ne $app.ipkHash.sha256) { throw (T 'The downloaded file does not match its checksum. Not installed.' 'El archivo descargado no coincide con su huella. No se ha instalado.') }
 
-    # 4. Send, install and open. The orders travel on standard input, away from Windows quoting rules
+    # 5. Send, install and open. The orders travel on standard input, away from Windows quoting rules
     Write-Host (T 'Installing on the TV...' 'Instalando en la tele...')
-    $ssh = "-i `"$key`" -p 9922 -o LogLevel=ERROR -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa prisoner@$ip"
     $sent = $true
     $r = Run 'ssh' "-T $ssh `"cat > $rIpk; sha256sum $rIpk`"" $ipk
     if ($r.Code -ne 0 -or $r.Out.Trim() -notlike "$($app.ipkHash.sha256)*") { throw ((T 'The file did not reach the TV intact. Not installed. ' 'El archivo no llegó entero a la tele. No se ha instalado. ') + $r.Err) }

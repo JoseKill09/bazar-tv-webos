@@ -1,0 +1,92 @@
+name: TV reports
+# Opiniones de la comunidad: genera opiniones.json (recuentos por versión de webOS y resultado) con las incidencias que llevan
+# las etiquetas «tv-report» y «confirmed», y lo añade a la rama «index» sin tocar nada más. Explicación: docs/DEVELOPERS.md
+# Mismo patrón que index.yml: «leer» abre texto ajeno y NO puede escribir; «publicar» sí puede, pero no abre nada ajeno y revalida el archivo.
+# Ningún texto de una incidencia se interpola en un comando: viaja en un archivo y lo lee opiniones.py.
+# Quitar la etiqueta «confirmed» (o «tv-report») hace que el dato desaparezca en la siguiente pasada (se lanza sola al quitarla).
+on:
+  schedule:
+    - cron: "37 8 * * *"  # hora UTC; una vez al día por si alguien edita una incidencia ya confirmada. Minutos de margen: a las horas en punto GitHub retrasa tareas
+  workflow_dispatch:
+  issues:
+    types: [labeled, unlabeled, deleted]
+
+permissions: {}
+
+# Grupo propio y NO el de index.yml: con el mismo grupo, una pasada de aquí pendiente podría cancelar una pasada pendiente de index.yml
+# (GitHub conserva solo una pendiente por grupo) y perderse una decisión approved/rejected. La carrera de escritura se resuelve abajo.
+concurrency:
+  group: opiniones
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    if: github.event_name != 'issues' || github.event.label.name == 'confirmed' || github.event.label.name == 'tv-report' || contains(github.event.issue.labels.*.name, 'tv-report')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Leer las incidencias confirmadas
+        run: |
+          mkdir -p /tmp/res
+          gh issue list --repo "$GITHUB_REPOSITORY" --label tv-report --label confirmed --state all --limit 2000 --json number,author,labels,body > /tmp/incidencias.json
+      - name: Generar opiniones.json
+        run: python3 indice/opiniones.py generar /tmp/incidencias.json /tmp/res/opiniones.json
+      - name: Comprobar su forma
+        run: python3 indice/opiniones.py comprobar /tmp/res/opiniones.json
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5.0.0
+        with:
+          name: opiniones
+          path: /tmp/res/opiniones.json  # solo el resultado, nunca las incidencias
+          retention-days: 1
+
+  publicar:
+    needs: leer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0  # v5.0.0
+        with:
+          name: opiniones
+          path: /tmp/res
+      - name: Comprobar de nuevo lo que llega
+        run: python3 indice/opiniones.py comprobar /tmp/res/opiniones.json
+      - name: Añadir opiniones.json a la rama index
+        run: |
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          URL="https://github.com/$GITHUB_REPOSITORY.git"
+          git init -q "$RUNNER_TEMP/idx"
+          cd "$RUNNER_TEMP/idx"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # index.yml reescribe la rama a la fuerza: si el envío falla, se vuelve a partir de lo último publicado (hasta 4 intentos)
+          for intento in 1 2 3 4; do
+            if ! git -c http.https://github.com/.extraheader="$AUTH" fetch -q --depth 1 "$URL" index; then
+              echo "::notice::La rama index todavía no existe: la crea index.yml; opiniones.json se añadirá en la siguiente pasada"
+              exit 0
+            fi
+            git checkout -q -B index FETCH_HEAD
+            if python3 "$GITHUB_WORKSPACE/indice/opiniones.py" cambio /tmp/res/opiniones.json opiniones.json; then :; else echo "Sin cambios en las opiniones"; exit 0; fi
+            cp /tmp/res/opiniones.json opiniones.json
+            git add opiniones.json
+            git commit -q -m "Opiniones: informes confirmados"
+            if git -c http.https://github.com/.extraheader="$AUTH" push -q "$URL" index; then exit 0; fi
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudo publicar opiniones.json"; exit 1

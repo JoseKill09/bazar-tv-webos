@@ -48,6 +48,10 @@ internal class Instalacion(private val carpeta: File, private val red: Red, priv
         val clave = traduce(Fallo.SIN_RESPUESTA) { red.bajaClave(ip, ajustes.puertoClave, abiertas) }
         if (!esClave(clave)) throw Fallido(Fallo.SIN_RESPUESTA, "El puerto ${ajustes.puertoClave} no ofrece una clave")
         val ssh = Ssh(ip, ajustes.puertoSsh, red, abiertas, clave, frase)
+        // La versión de webOS se mira antes de descargar o enviar nada
+        val webos = leeWebos(ssh)
+        if (webos.compat == Compat.ANTIGUA) throw Fallido(Fallo.TELE_ANTIGUA, webos.sdk)
+        if (webos.compat != Compat.PROBADA) send(Avance.Nota(webos)) // BETA (webOS 4) también: se anuncia antes de descargar nada
         // Nombres al azar en cada intento: otra app con acceso a esa carpeta no puede preparar el archivo de antemano
         val nombre = "bazar-" + ByteArray(8).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
         val enLaTele = "$TEMP/$nombre.ipk"; val registro = "$TEMP/$nombre.log"
@@ -56,7 +60,9 @@ internal class Instalacion(private val carpeta: File, private val red: Red, priv
         limpiaRestos()
         val ipk = traduce(Fallo.ENVIO) { carpeta.mkdirs(); File.createTempFile("bazar", ".ipk", carpeta) }
         try {
-            val v = incluida?.copia(ipk) ?: traduce(Fallo.SIN_INTERNET) { Descarga(ajustes.soloHttps, abiertas, firmaValida).run { indice(ajustes.indice).also { ipk(it, ipk, aviso(Fase.DESCARGAR)) } } }
+            // El IPK que pueda llevar la app es el moderno: en otro canal no sirve y se descarga el que toca
+            val paquete = webos.paquete ?: CompatWebos.PREDETERMINADO
+            val v = incluida?.takeIf { usaIncluida(paquete) }?.copia(ipk) ?: traduce(Fallo.SIN_INTERNET) { Descarga(ajustes.soloHttps, abiertas, firmaValida).run { indice(CompatWebos.indiceDe(ajustes.indice, paquete), paquete.canal).also { ipk(it, ipk, aviso(Fase.DESCARGAR)) } } }
             envia(ssh, ipk, v.sha256, enLaTele)
         } finally { ipk.delete() }
 
@@ -70,6 +76,10 @@ internal class Instalacion(private val carpeta: File, private val red: Red, priv
         // Ya está instalada: si no se abre sola, no es un fallo
         try { ssh.orden(ABRE, terminal = true, plazo = 15_000) } catch (e: CancellationException) { throw e } catch (e: Exception) { currentCoroutineContext().ensureActive() }
     }
+
+    /** Si la tele no contesta o contesta algo raro, ILEGIBLE: nunca impide instalar en una tele que hoy funciona (lo que falle de verdad, fallará después con su propio aviso). */
+    private suspend fun leeWebos(ssh: Ssh): VeredictoWebos = CompatWebos.evalua(
+        try { CompatWebos.leeSdk(ssh.orden(PIDE_SDK, terminal = true, plazo = 12_000).texto) } catch (e: CancellationException) { throw e } catch (e: Exception) { currentCoroutineContext().ensureActive(); null })
 
     private suspend fun ProducerScope<Avance>.envia(ssh: Ssh, ipk: File, sha256: String, EN_LA_TELE: String) {
         send(Avance.Paso(Fase.ENVIAR, 0f))
@@ -105,6 +115,9 @@ internal class Instalacion(private val carpeta: File, private val red: Red, priv
     private inline fun <T> traduce(fallo: Fallo, haz: () -> T): T = try { haz() } catch (e: Fallido) { throw e } catch (e: CancellationException) { throw e } catch (e: Exception) { throw Fallido(fallo, e.corto()) }
 }
 
+/** El IPK que lleva la app (solo los APK de prueba) es el moderno: para otro canal no sirve. */
+internal fun usaIncluida(p: Paquete?) = (p ?: CompatWebos.PREDETERMINADO) == Paquete.MODERNO
+
 private fun Exception.corto() = javaClass.simpleName + (message?.let { ": $it" } ?: "")
 private fun String.enUnaLinea() = replace(Regex("\\s+"), " ").trim().take(200)
 
@@ -122,4 +135,5 @@ internal fun ordenInstala(enLaTele: String, registro: String) = ": > '$registro'
     "\"{\\\"id\\\":\\\"tv.bazar.app\\\",\\\"ipkUrl\\\":\\\"$enLaTele\\\",\\\"subscribe\\\":true}\" > '$registro' 2>&1 & " +
     "P=\$!; n=0; while [ \$n -lt 90 ] && ! grep -Eq \"\\\"state\\\": *\\\"installed\\\"|FAILED|errorText|\\\"returnValue\\\": *false\" '$registro'; " +
     "do sleep 1; n=\$((n+1)); done; kill \$P 2>/dev/null; cat '$registro'; rm -f '$registro' '$enLaTele'"
+private const val PIDE_SDK = "luna-send-pub -n 1 -w 8000 luna://com.webos.service.tv.systemproperty/getSystemInfo \"{\\\"keys\\\":[\\\"sdkVersion\\\"]}\""
 private const val ABRE = "luna-send-pub -n 1 luna://com.webos.applicationManager/launch \"{\\\"id\\\":\\\"tv.bazar.app\\\"}\""

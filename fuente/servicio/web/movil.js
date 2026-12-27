@@ -168,7 +168,7 @@ const instala = (a, origen) => unaVez('i' + a.id, async () => {
     catch (e) {
       if (e.codigo !== 409 || !['root', 'huella', 'origen'].includes(e.motivo)) throw e;
       if (e.motivo === 'origen') { if (!await pregunta(tr('¿Instalar desde otro origen?'), (e.desde ? tr('Instalaste esta app desde ') + e.desde + '.' : tr('No sabemos de dónde se instaló esta app.')) + tr(' Esta versión viene de ') + (e.hacia || tr('otro repositorio')) + tr(', que puede ser otra persona.'), tr('Instalar igualmente'))) return; datos.otroOrigen = true; }
-      else if (e.motivo === 'root') { if (!await pregunta(tr('¿Instalar sin root?'), tr('«') + a.titulo + tr('» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.'), tr('Instalar igualmente'))) return; datos.conRoot = true; }
+      else if (e.motivo === 'root') { if (!await pregunta(e.actualiza ? tr('¿Actualizar sin root?') : tr('¿Instalar sin root?'), tr('«') + a.titulo + (e.actualiza ? tr('» empieza a pedir root en esta versión y tu tele no lo tiene. Puedes actualizarla, pero podría no funcionar.') : e.indicado === false ? tr('» no indica si necesita root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.') : tr('» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.')), e.actualiza ? tr('Actualizar igualmente') : tr('Instalar igualmente'))) return; datos.conRoot = true; }
       else { if (!await pregunta(tr('¿Instalar sin comprobar el archivo?'), tr('El repositorio de «') + a.titulo + tr('» no publica la huella, así que no se puede comprobar que sea el original. Instálala solo si te fías de su autor.'), tr('Instalar igualmente'))) return; datos.sinHuella = true; }
     }
   }
@@ -306,7 +306,10 @@ function pinta() {
     const cats = Object.keys(CATS).filter((c) => visibles.some((a) => a.cat === c)), hay = visibles.some((a) => a.nueva);
     const chips = $('#cab .chips');
     if (chips) chips.replaceChildren(...[['todas', tr('Todas')], ...(hay ? [['nuevas', tr('Nuevas')]] : []), ...cats.map((c) => [c, CATS[c]])].map(([c, t]) => h('button', { c: S.cat === c ? 'puesto' : '', ok: () => { S.cat = c; S.tope = 40; pinta(); } }, t)));
-    const l = visibles.filter((a) => (S.cat === 'todas' || (S.cat === 'nuevas' ? a.nueva : a.cat === S.cat)) && pal.every((p) => a._todo.includes(p))).sort((a, b) => sinMant(a) - sinMant(b) || b.descargas - a.descargas || a.titulo.localeCompare(b.titulo, 'es'));
+    let l = visibles.filter((a) => (S.cat === 'todas' || (S.cat === 'nuevas' ? a.nueva : a.cat === S.cat)) && pal.every((p) => a._todo.includes(p))).sort((a, b) => sinMant(a) - sinMant(b) || b.descargas - a.descargas || a.titulo.localeCompare(b.titulo, 'es'));
+    if (pal.length && typeof Relevancia !== 'undefined') { // con texto: orden por relevancia (comun/relevancia.js) y, detrás, lo que solo encaja con el criterio de siempre (repositorio, id…)
+      try { const dePor = visibles.filter((a) => S.cat === 'todas' || (S.cat === 'nuevas' ? a.nueva : a.cat === S.cat)), r = Relevancia.ordena(dePor, S.texto, !!(S.estado && S.estado.conRoot), Date.now()), en = new Set(r); l = r.concat(l.filter((a) => !en.has(a))); } catch (e) { /* se queda el orden de siempre */ }
+    }
     const e = S.estado, viejo = e.catalogoViejo && S.apps.length ? h('div', { c: 'viejo', role: 'note' }, h('span', {}, tr('Catálogo guardado el ' + (e.catalogoDe ? new Date(e.catalogoDe).toLocaleDateString(LOCALE) : '—') + '. Puede no estar al día.')), h('button', { ok: () => unaVez('rv', async () => { await api('POST', 'refrescar', {}); aviso(tr('Actualizando el catálogo…')); }) }, tr('Reintentar'))) : '';
     v.replaceChildren(viejo, h('p', { c: 'suave' }, l.length + (l.length === 1 ? tr(' app') : tr(' apps'))), ...l.slice(0, S.tope).map((a) => fila(a, nombreCat(a.cat) + ' · ' + a.repo + (a.root ? ' · Root' : ''), botonDe(a))), l.length > S.tope ? h('div', { c: 'botones' }, h('button', { ok: () => { S.tope += 40; pinta(); } }, tr('Ver más'))) : '');
   } else if (S.vista === 'actualizaciones') {

@@ -60,7 +60,7 @@ async function coincide(ruta, id) {
   try {
     const sitio = sitioDeDatos(ruta); if (!sitio) return false;
     const gz = zlib.createGunzip(), enlaces = new Set(); stream.pipeline(fs.createReadStream(ruta, sitio), gz, () => {});
-    let modo = 'cab', falta = 512, junto = [], total = 0, n = 0, largo = null, ficha = false;
+    let modo = 'cab', falta = 512, junto = [], total = 0, n = 0, largo = null, destino = null, ficha = false;
     const texto = (b) => b.toString('utf8').split('\0')[0];
     // Cada función devuelve false si el paquete no vale
     const cabecera = (c) => {
@@ -69,15 +69,26 @@ async function coincide(ruta, id) {
       n = parseInt(c.toString('latin1', 124, 136), 8) || 0; if (n < 0) return false;
       const tipo = String.fromCharCode(c[156] || 48), bloques = Math.ceil(n / 512) * 512;
       if (tipo === 'g') return false; // cambiaría el nombre de todo lo que sigue
-      if (tipo === 'L' || tipo === 'x') { if (!n || n > TOPE_TEXTO) return false; modo = tipo; falta = bloques; return true; }
+      if (tipo === 'L' || tipo === 'K' || tipo === 'x') { if (!n || n > TOPE_TEXTO) return false; modo = tipo; falta = bloques; return true; }
       const pre = c.toString('latin1', 257, 262) === 'ustar' && c[263] === 48 ? texto(c.subarray(345, 500)) : '';
       const nombre = largo !== null ? largo : (pre ? pre + '/' : '') + texto(c.subarray(0, 100)); largo = null;
       const p = nombre.split('/').filter((x) => x && x !== '.'); if (p.includes('..')) return false;
+      const enlace = destino !== null ? destino : texto(c.subarray(157, 257)); destino = null;
+      if (tipo === '3' || tipo === '4' || tipo === '6') return false; // ni dispositivos ni tuberías
+      // Solo rutas de la propia app (usr/palm/applications/<id>), de sus servicios (usr/palm/services/<id>[.x]) y de su ficha de paquete (usr/palm/packages/<id>); lo de arriba, solo como carpetas
+      if (p.length) {
+        if (p[0] !== 'usr' || (p.length > 1 && p[1] !== 'palm') || (p.length > 2 && !['applications', 'services', 'packages'].includes(p[2]))) return false;
+        if (p.length > 3 && !(p[3] === id || (p[2] === 'services' && p[3].startsWith(id + '.')))) return false;
+        if (p.length < 4 && tipo !== '5') return false;
+        if (tipo === '1' || tipo === '2') { // el destino de un enlace no puede salir de la carpeta de su dueño
+          const q = tipo === '1' ? [] : p.slice(0, -1); if (p.length < 4 || !enlace || enlace.startsWith('/')) return false;
+          for (const x of enlace.split('/')) { if (x === '..') q.pop(); else if (x && x !== '.') q.push(x); }
+          if (q.length < 4 || q.slice(0, 4).join('/') !== p.slice(0, 4).join('/')) return false;
+        }
+      }
       for (let i = 1; i < p.length; i++) if (enlaces.has(p.slice(0, i).join('/'))) return false; // nada puede escribirse a través de un enlace
       if (tipo === '2') enlaces.add(p.join('/'));
       if (p[0] === 'usr' && p[1] === 'palm' && p.length > 3) {
-        if (p[2] === 'applications' && p[3] !== id) return false;
-        if (p[2] === 'services' && p[3] !== id && !p[3].startsWith(id + '.')) return false;
         if (p[2] === 'applications' && p.length === 5 && p[4] === 'appinfo.json') { if ((tipo !== '0' && tipo !== '7') || !n || n > TOPE_TEXTO) return false; modo = 'ficha'; falta = bloques; return true; }
       }
       if (bloques && tipo !== '1' && tipo !== '2' && tipo !== '5') { modo = 'salta'; falta = bloques; }
@@ -85,10 +96,11 @@ async function coincide(ruta, id) {
     };
     const contenido = (b) => {
       if (modo === 'L') largo = texto(b);
+      else if (modo === 'K') destino = texto(b);
       else if (modo === 'x') { // registros «largo clave=valor\n»
         for (let i = 0; i < b.length;) {
           const e = b.indexOf(32, i), l = parseInt(b.toString('latin1', i, e), 10); if (e < 0 || !(l > e - i + 1) || i + l > b.length) return false;
-          const r = b.toString('utf8', e + 1, i + l - 1); if (r.startsWith('path=')) largo = r.slice(5); if (r.startsWith('size=')) return false;
+          const r = b.toString('utf8', e + 1, i + l - 1); if (r.startsWith('path=')) largo = r.slice(5); if (r.startsWith('linkpath=')) destino = r.slice(9); if (r.startsWith('size=')) return false;
           i += l;
         }
       } else if (modo === 'ficha') { const a = JSON.parse(b.toString('utf8').replace(/^\uFEFF/, '')); if (!a || a.id !== id) return false; ficha = true; }

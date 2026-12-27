@@ -91,7 +91,7 @@ fun Asistente(
                         Paso.CLAVE -> PantallaClave(m)
                         Paso.ELEGIR -> PantallaElegir(m)
                         Paso.INSTALANDO -> PantallaInstalando(m)
-                        Paso.LISTO -> if (m.soloListo) PantallaListoMovil(hecho) else PantallaListo(empareja)
+                        Paso.LISTO -> if (m.soloListo) PantallaListoMovil(hecho) else PantallaListo(m.nota, empareja)
                     }
                     Vista.NoAparece -> PantallaNoAparece(m)
                     Vista.Varias -> PantallaVarias(m)

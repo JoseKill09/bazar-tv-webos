@@ -33,6 +33,8 @@ import tv.bazar.android.nucleo.Nucleo
 import tv.bazar.android.nucleo.OrigenCat
 import tv.bazar.android.nucleo.RepoDef
 import tv.bazar.android.tele.AppTele
+import tv.bazar.android.tele.Compat
+import tv.bazar.android.tele.CompatWebos
 import tv.bazar.android.tele.DatosTele
 import tv.bazar.android.tele.ID_APP
 import tv.bazar.android.tele.Mando
@@ -100,6 +102,7 @@ class TiendaMovil(
     private val medidas = HashMap<String, Pair<String, Long>>()
     private var copia = mutableListOf<JSONObject>()
     private var datos: DatosTele? = null
+    private var datosEn = 0L
     private var instaladas: List<AppTele> = emptyList()
     private var instaladasLeidas = false
     private var espacio: Espacio? = null
@@ -168,26 +171,42 @@ class TiendaMovil(
     private fun guardaHistorial() = est { disco.guarda("historial.json", JSONObject().also { o -> historial.forEach { (k, l) -> o.put(k, JSONArray(l.map { JSONObject().put("version", it.version).put("ipk", it.ipk).put("sha", it.sha).put("tam", it.tam).put("repo", it.repo).put("repoNombre", it.repoNombre) })) } }) }
 
     // ---------- Repositorios y catálogo
+    /** El paquete de Bazar TV que toca a la tele conectada; con la versión ilegible, el moderno. */
+    private fun paqueteActual() = CompatWebos.evalua(est { datos?.webos }).paquete ?: CompatWebos.PREDETERMINADO
+    private fun canalActual() = paqueteActual().canal
+    /** Índice de Bazar TV de su canal; cada tele lee el suyo y nada de lo leído para otra se reutiliza. */
+    private fun urlActual() = CompatWebos.indiceDe(urlTienda, paqueteActual())
     private fun esMio(id: String) = id.lowercase().let { it == TIENDA || it.startsWith("$TIENDA.") }
     private fun repos(): List<Triple<RepoDef, Boolean, Boolean>> = est {
-        val serie = nucleo.deSerie.map { Triple(it, !ajustes.apagados.contains(it.url), true) }
+        // Bazar TV se lee del índice de SU canal (el de la tele conectada): en la serie, el moderno se cambia por el que toca
+        val serie = nucleo.deSerie.map { r -> (if (r.url == urlTienda) r.copy(url = urlActual()) else r).let { Triple(it, !ajustes.apagados.contains(it.url), true) } }
         serie + ajustes.propios.filter { p -> serie.none { it.first.url == p.second } }.map { Triple(RepoDef(it.first, it.second, Nivel.PROPIO), !ajustes.apagados.contains(it.second), false) }
     }
 
     /** Une lo leído. La tienda ([TIENDA] y sus servicios) solo se acepta de su repositorio, como en la tele. */
     private fun monta(medio: Boolean = false) = est {
-        val l = repos().filter { it.second }.mapNotNull { (r, _, _) -> cacheRepos[r.url]?.let { c -> r to LecturaRepo(c.apps.filter { a -> r.url == urlTienda || !esMio(a.id) }, c.aviso) } }
+        val l = repos().filter { it.second }.mapNotNull { (r, _, _) -> cacheRepos[r.url]?.let { c -> r to LecturaRepo(c.apps.filter { a -> r.url == urlActual() || !esMio(a.id) }, c.aviso) } }
         // sin ningún origen vivo (todos en la lista de rotos) y sin instalar, no sale en el catálogo
-        apps = nucleo.une(l, datos?.webos.orEmpty()).filter { !it.rota || instaladas.any { i -> i.id == it.id } }.mapNotNull { soloFirmadas(it) }; larga.clear()
+        apps = nucleo.une(l, datos?.webos.orEmpty()).filter { !it.rota || instaladas.any { i -> i.id == it.id } }.mapNotNull { soloFirmadas(it) }.map { sinTiendaAntigua(it) }; larga.clear()
         if (!medio) estrena()
     }
 
     /** De Bazar TV solo quedan los orígenes con firma válida; sin ninguno, no sale. Las demás apps no llevan firma. */
     private fun soloFirmadas(a: AppCat): AppCat? {
         if (a.id.lowercase() != TIENDA) return a
-        val o = a.origenes.filter { it.repo == urlTienda && it.sha.isNotEmpty() && firmaValida(it.version, it.sha, it.firma) }
+        val o = a.origenes.filter { it.repo == urlActual() && it.sha.isNotEmpty() && firmaValida(it.version, it.sha, it.firma, canalActual()) }
         return if (o.isEmpty()) null else a.copy(origenes = o)
     }
+
+    /**
+     * Bazar TV no se ofrece (ni cuenta como actualización, ni entra en «Actualizar todo», ni se avisa) si la tele tiene webOS 3 o anterior, ni si ya está puesta y no se
+     * puede leer la versión de webOS (no se sabe cuál es su canal). Sus orígenes pasan a «no compatible». Con la versión ilegible y sin Bazar TV puesta, nada cambia.
+     */
+    private fun sinTiendaAntigua(a: AppCat): AppCat =
+        if (a.id.lowercase() == TIENDA && bloqueaTienda() != null) a.copy(origenes = a.origenes.map { it.copy(compatible = false) }) else a
+
+    /** Por qué no se puede instalar o actualizar Bazar TV en esta tele; null si se puede. */
+    private fun bloqueaTienda(): Int? = CompatWebos.evalua(est { datos?.webos }).compat.let { c -> if (c == Compat.ANTIGUA) R.string.mov_tele_antigua else if (c == Compat.ILEGIBLE && est { puesta(TIENDA) } != null) R.string.mov_tele_sin_version else null }
 
     private fun estrena() {
         val primera = vistos.isEmpty(); val ahora = if (primera) 1L else reloj(); var hay = false
@@ -206,6 +225,7 @@ class TiendaMovil(
      */
     private fun cambiaDeOrigen(a: AppCat, o: OrigenCat, i: AppTele?, seguido: String?): Boolean {
         if (i == null) return false
+        if (a.id.lowercase() == TIENDA) return false // Bazar TV solo viene de su repositorio y firmada: no hay «otro origen» (así la beta 1 de webOS 4, sin origen anotado, también se actualiza)
         if (seguido != null && o.sha.isNotEmpty() && a.origenes.any { it.repo == seguido && it.sha == o.sha }) return false
         return if (seguido != null) o.repo != seguido else nucleo.compara(o.version, i.version) > 0
     }
@@ -259,7 +279,10 @@ class TiendaMovil(
         }
     }
 
-    private suspend fun leeTodos() {
+    /** Si mientras se leía cambió el canal de Bazar TV (llegaron los datos de la tele), se vuelve a leer con el índice que toca. */
+    private suspend fun leeTodos() { repeat(2) { val u = est { urlActual() }; leeUna(); if (est { urlActual() } == u) return } }
+
+    private suspend fun leeUna() {
         if (!est { if (leyendo) false else { leyendo = true; true } }) return
         publica()
         try {
@@ -275,7 +298,7 @@ class TiendaMovil(
         } finally { est { leyendo = false }; publica() }
     }
 
-    private fun serie() = MessageDigest.getInstance("SHA-256").digest(nucleo.deSerie.joinToString("\n") { it.url }.toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
+    private fun serie() = MessageDigest.getInstance("SHA-256").digest((nucleo.deSerie.joinToString("\n") { it.url } + "\n" + urlActual()).toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
     private fun toca() = est { apps.isEmpty() || ajustes.serie != serie() || Math.abs(reloj() - ajustes.ultima) > tiempos.repos || (reintentar > 0 && reloj() > reintentar) }
 
     // ---------- La tele
@@ -291,14 +314,14 @@ class TiendaMovil(
             val nuevo = est { val cambia = l != instaladas || !instaladasLeidas; instaladas = l; instaladasLeidas = true; conexion = Conexion.CONECTADA; cambia }
             if (nuevo) guardaTele()
             apunta(); recuerdaVersiones()
-            if (est { datos == null }) miraDatos()
+            if (est { datos == null || reloj() - datosEn > tiempos.repos }) miraDatos() // cada 6 h se vuelve a preguntar: la tele de esa dirección puede ser otra
             try { val (libre, total) = mando.espacio(); est { espacio = Espacio(libre, total) } } catch (e: CancellationException) { throw e } catch (e: Exception) { est { espacio = null } }
             publica(); return true
         } catch (e: CancellationException) { throw e } catch (e: Exception) { anotaFallo(e); publica(); return false }
     }
 
     private suspend fun miraDatos() {
-        try { val d = mando.datos(); val cambia = est { (datos != d).also { datos = d } }; if (cambia) { guardaTele(); monta() } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* se reintenta en el próximo sondeo */ }
+        try { val antes = est { urlActual() }; val d = mando.datos(); val cambia = est { datosEn = reloj(); (datos != d).also { datos = d } }; if (cambia) { guardaTele(); monta(); if (est { urlActual() } != antes) leeTodos() } } catch (e: CancellationException) { throw e } catch (e: Exception) { /* se reintenta en el próximo sondeo */ }
     }
 
     /** Lo que se ha visto instalado se anota; nunca se quita aquí. Una lista vacía o un fallo de lectura no tocan la copia. */
@@ -453,9 +476,13 @@ class TiendaMovil(
         guardaAjustes(); guardaMedidas(); f.delete()
     }
 
+    /** Bazar TV no se instala ni se actualiza en una tele con webOS 3 o anterior; con la versión ilegible solo se instala si no estaba puesta. */
+    private fun compruebaWebos() { val m = bloqueaTienda() ?: return; throw if (m == R.string.mov_tele_antigua) fallo(m, CompatWebos.evalua(est { datos?.webos }).sdk) else fallo(m) }
+
     /** Bazar TV suelta solo vale si es el archivo que publica su repositorio propio y es más nueva que la puesta. */
     private fun compruebaTienda(sha: String) = est {
-        val o = apps.firstOrNull { it.id == TIENDA }?.origenes?.firstOrNull { it.repo == urlTienda && it.sha.isNotEmpty() && it.sha == sha } ?: throw fallo(R.string.mov_tienda_suelta)
+        compruebaWebos()
+        val o = apps.firstOrNull { it.id == TIENDA }?.origenes?.firstOrNull { it.repo == urlActual() && it.sha.isNotEmpty() && it.sha == sha } ?: throw fallo(R.string.mov_tienda_suelta)
         puesta(TIENDA)?.let { if (nucleo.compara(o.version, it.version) <= 0) throw fallo(R.string.mov_ya_tienes) }
     }
 
@@ -476,7 +503,8 @@ class TiendaMovil(
     override suspend fun instala(id: String, origen: String?, sinHuella: Boolean, conRoot: Boolean, otroOrigen: Boolean) {
         inicio.await()
         val a = enCatalogo(id); val o = origenDe(a, origen); val i = est { puesta(id) }; val rootTele = est { datos?.root == true }
-        if (id == TIENDA && (o.repo != urlTienda || o.sha.isEmpty())) throw fallo(R.string.mov_solo_propio)
+        if (id == TIENDA && (o.repo != urlActual() || o.sha.isEmpty())) throw fallo(R.string.mov_solo_propio)
+        if (id == TIENDA) compruebaWebos()
         if (i != null && ((i.version == o.version && origen == null) || (id == TIENDA && nucleo.compara(o.version, i.version) <= 0))) throw fallo(R.string.mov_ya_tienes)
         if (o.compatible == false) throw fallo(R.string.mov_incompatible)
         if (!otroOrigen && cambiaDeOrigen(a, o, i, est { seguido(id) })) throw fallo(R.string.mov_otro_origen, est { seguido(id) }?.let { nombreRepo(it).ifEmpty { it } } ?: "?", o.repoNombre, tipo = FalloTienda.Tipo.ORIGEN)

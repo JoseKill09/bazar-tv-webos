@@ -35,13 +35,41 @@ caso('una app que no pide root no necesita confirmación aunque la tele no tenga
   w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0')] };
   const S = await inicia(['/r.json']); A.equal((await espera(S, await S.post('instalar', { id: B }))).estado, 'hecho');
 });
-caso('actualizar una app ya instalada no se anula ni se avisa por root', async (w, inicia) => {
+const SIN_DATO = { rootRequired: undefined };
+caso('T5: root «no indicado»: al instalar sin root en la tele se avisa (409 «root», indicado:false), con conRoot se instala, y con root en la tele o root:false no hay aviso', async (w, inicia) => {
+  w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0', {}, SIN_DATO)] };
+  const S = await inicia(['/r.json']); A.equal((await S.get('catalogo')).apps.find((a) => a.id === B).root, false, 'la API solo dice true cuando lo pide seguro');
+  const r = await S.post('instalar', { id: B }); A.equal(r.codigo, 409);
+  A.deepEqual(r.d, { error: 'Esta app no indica si necesita root y tu tele no lo tiene: podría no funcionar', codigo: 'root', indicado: false });
+  A.equal((await S.post('instalar', { id: B, conRoot: 'true' })).codigo, 409, 'solo conRoot:true confirma');
+  A.equal((await espera(S, await S.post('instalar', { id: B, conRoot: true }))).estado, 'hecho');
+  w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0', {}, SIN_DATO)] };
+  const T = await inicia(['/r.json'], { tele: { raiz: true } }); await conRoot(T, true); A.equal((await espera(T, await T.post('instalar', { id: B }))).estado, 'hecho', 'con root en la tele no se avisa');
+});
+caso('T5: al actualizar solo se avisa si la versión nueva EMPIEZA a pedir root; lo ya avisado no vuelve a preguntar', async (w, inicia) => {
   w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0')] };
-  const S = await inicia(['/r.json']); await espera(S, await S.post('instalar', { id: B }));
+  const S = await inicia(['/r.json']); await espera(S, await S.post('instalar', { id: B })); await S.refresca();
   w.rutas['/r.json'] = { packages: [entrada('buena-1.2.0', {}, RAIZ)] }; await S.refresca();
   const a = (await S.get('catalogo')).apps.find((x) => x.id === B); A.equal(a.root, true); A.equal(a.actualiza, true, 'hay actualización pese al root');
-  A.equal((await espera(S, await S.post('instalar', { id: B }))).estado, 'hecho');
+  const r = await S.post('instalar', { id: B }); A.equal(r.codigo, 409);
+  A.deepEqual(r.d, { error: 'Esta versión empieza a pedir root y tu tele no lo tiene: podría no funcionar', codigo: 'root', indicado: true, actualiza: true });
+  A.equal((await S.get('catalogo')).apps.find((x) => x.id === B).instalada, '1.0.0', 'sin confirmar no se toca nada');
+  A.equal((await espera(S, await S.post('instalar', { id: B, conRoot: true }))).estado, 'hecho');
   A.equal((await S.get('catalogo')).apps.find((x) => x.id === B).instalada, '1.2.0');
+  // ya pedía root: la siguiente actualización no pregunta otra vez
+  w.rutas['/r.json'] = { packages: [entrada('buena-9.0.0', {}, RAIZ)] }; await S.refresca();
+  A.equal((await espera(S, await S.post('instalar', { id: B }))).estado, 'hecho', 'root → root: sin aviso');
+});
+caso('T5: de «sin root» a «no indicado» al actualizar no avisa, y si no se sabe qué decía la versión puesta tampoco', async (w, inicia) => {
+  w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0')] };
+  const S = await inicia(['/r.json']); await espera(S, await S.post('instalar', { id: B })); await S.refresca();
+  w.rutas['/r.json'] = { packages: [entrada('buena-1.2.0', {}, SIN_DATO)] }; await S.refresca();
+  A.equal((await espera(S, await S.post('instalar', { id: B }))).estado, 'hecho');
+  // app puesta a mano (la tele la tiene y el catálogo no sabe de ella): se desconoce lo anterior
+  w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0', {}, RAIZ)] };
+  const U = await inicia(['/r.json'], { tele: { instaladas: [{ id: B, version: '0.5.0', titulo: 'App' }] } });
+  const x = (await U.get('catalogo')).apps.find((q) => q.id === B); A.ok(x);
+  A.equal((await espera(U, await U.post('instalar', { id: B, otroOrigen: true }))).estado, 'hecho', 'sin dato de la anterior no se pregunta de más');
 });
 caso('la copia restaura también las apps que piden root, marcadas', async (w, inicia) => {
   w.rutas['/r.json'] = { packages: [entrada('buena-1.0.0', {}, RAIZ)] };

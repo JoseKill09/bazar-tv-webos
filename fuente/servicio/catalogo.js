@@ -9,7 +9,37 @@ const PRESUPUESTO = 8e6, PRESUPUESTO_ICONOS = 1.5e6; // por repositorio: lo que 
 // Solo https. El simulador puede admitir además http hacia su propia máquina (ver SIM en service.js).
 let local = false;
 const permiteLocal = () => { local = true; };
-const segura = (u) => u.protocol === 'https:' || (local && u.protocol === 'http:' && u.hostname === '127.0.0.1');
+// Direcciones que no son de internet (loopback, red de casa, enlace local, CGNAT, reservadas y sus formas dentro de IPv6): la tele no debe pedirlas por orden de un repositorio.
+const v4 = (h) => { const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h); return m && m.slice(1).map(Number).every((x) => x < 256) ? m.slice(1).map(Number) : null; };
+const privada4 = ([a, b, c]) => a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b < 128) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b < 32) || (a === 192 && b === 168)
+  || (a === 192 && b === 0 && (c === 0 || c === 2)) || (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) || (a === 203 && b === 0 && c === 113);
+function grupos6(h) { // las 8 palabras de una IPv6 (acepta «::», cola con IPv4 y zona «%»), o null
+  h = h.replace(/%.*$/, '').toLowerCase(); let cola = [];
+  const t = /^(.*:)(\d+\.\d+\.\d+\.\d+)$/.exec(h);
+  if (t) { const q = v4(t[2]); if (!q) return null; cola = [q[0] * 256 + q[1], q[2] * 256 + q[3]]; h = t[1] + '0:0'; }
+  const d = h.split('::'); if (d.length > 2) return null;
+  const parte = (x) => (x ? x.split(':') : []), a = parte(d[0]), b = d.length === 2 ? parte(d[1]) : [];
+  if (d.length === 1 ? a.length !== 8 : a.length + b.length > 7) return null;
+  const todo = a.concat(d.length === 2 ? new Array(8 - a.length - b.length).fill('0') : [], b);
+  if (!todo.every((x) => /^[0-9a-f]{1,4}$/.test(x))) return null;
+  const g = todo.map((x) => parseInt(x, 16)); if (t) { g[6] = cola[0]; g[7] = cola[1]; } return g;
+}
+function privada(host) { // true si es una IP no pública (o ilegible); false si es una IP pública o un nombre (los nombres se validan al resolver, en red.js)
+  host = String(host || '').replace(/^\[|\]$/g, '');
+  const q = v4(host); if (q) return privada4(q);
+  if (!host.includes(':')) return false;
+  const g = grupos6(host); if (!g) return true;
+  const v = (i) => [g[i] >> 8, g[i] & 255, g[i + 1] >> 8, g[i + 1] & 255];
+  if (g.slice(0, 6).every((x) => !x)) return true; // ::, ::1 y ::a.b.c.d
+  if (g.slice(0, 5).every((x) => !x) && g[5] === 0xffff) return privada4(v(6)); // ::ffff:a.b.c.d
+  if (g[0] === 0x64 && g[1] === 0xff9b) return g.slice(2, 6).every((x) => !x) ? privada4(v(6)) : true; // NAT64: la IPv4 va dentro
+  if (g[0] === 0x2002) return privada4(v(1)); // 6to4
+  if (g[0] === 0x2001 && (g[1] === 0 || g[1] === 0xdb8)) return true; // Teredo y documentación
+  return (g[0] & 0xfe00) === 0xfc00 || (g[0] & 0xffc0) === 0xfe80 || (g[0] & 0xffc0) === 0xfec0 || (g[0] & 0xff00) === 0xff00 || (g[0] === 0x100 && !g[1] && !g[2] && !g[3]);
+}
+// El simulador solo admite 127.0.0.1 tal cual (http o https); nunca otro destino privado ni nombres como «localhost»
+const hostLocal = (h) => local && h === '127.0.0.1';
+const segura = (u) => (u.protocol === 'https:' || (local && u.protocol === 'http:' && u.hostname === '127.0.0.1')) && !u.username && !u.password && !(privada(u.hostname) && !hostLocal(u.hostname));
 function enlace(v, base) {
   if (typeof v !== 'string' || !v) return '';
   if (/^data:image\/(png|jpeg|webp|gif);base64,/.test(v)) return v.length < 60000 ? v : '';
@@ -263,13 +293,14 @@ function llaves(simulado) {
   if (!l && simulado) try { l = JSON.parse(fs.readFileSync(path.join(__dirname, '../comun/llaves-publicas.json'), 'utf8')).llaves; } catch (e) { l = null; }
   return Array.isArray(l) ? l.filter((x) => typeof x === 'string' && x.length < 400) : [];
 }
-// Texto firmado: id, versión y huella separados por saltos de línea, sin salto final
-function firmaValida(simulado, id, version, sha, firma) {
+// Texto firmado: id, versión y huella separados por saltos de línea, sin salto final; fuera del canal moderno ('') se añade una cuarta línea con el canal
+function firmaValida(simulado, id, version, sha, firma, canal) {
+  canal = canal || ''; if (!/^[a-z0-9]{0,16}$/.test(canal)) return false;
   if (typeof firma !== 'string' || !firma || firma.length > 200 || !/^[0-9a-f]{64}$/.test(sha || '') || !/^\d+(\.\d+){1,3}$/.test(version || '')) return false;
-  const texto = Buffer.from(id + '\n' + version + '\n' + sha, 'utf8'), f = Buffer.from(firma, 'base64');
+  const texto = Buffer.from(id + '\n' + version + '\n' + sha + (canal ? '\n' + canal : ''), 'utf8'), f = Buffer.from(firma, 'base64');
   for (const k of llaves(simulado)) {
     try { if (crypto.verify('sha256', texto, { key: crypto.createPublicKey({ key: Buffer.from(k, 'base64'), format: 'der', type: 'spki' }), dsaEncoding: 'der' }, f)) return true; } catch (e) { /* llave o firma ilegible: no vale */ }
   }
   return false;
 }
-module.exports = { validaDatos, proyectoDe, porVersion, respaldos, llaves, firmaValida, fijaPropio, esAdulta, compara, compatible, sinHtml, enlace, limpia, leeRepo, rescata, une, elige, limita, corto, texto, ID, permiteLocal, fichaValida };
+module.exports = { validaDatos, proyectoDe, porVersion, respaldos, llaves, firmaValida, fijaPropio, esAdulta, compara, compatible, sinHtml, enlace, limpia, leeRepo, rescata, une, elige, limita, corto, texto, ID, permiteLocal, fichaValida, privada, hostLocal };

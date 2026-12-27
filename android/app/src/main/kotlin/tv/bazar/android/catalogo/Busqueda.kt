@@ -42,6 +42,8 @@ internal class Vista(texto: String = "", cat: String = TODAS, orden: Orden = Ord
     /** App cuyo icono salió de la tarjeta destacada (y no de la lista), para que solo uno lleve el icono compartido. */
     var desdeNuevo by mutableStateOf<String?>(null)
     val criterio get() = Criterio(texto, cat, orden, instaladas, ocultas, sinRoot, mantenidas)
+    /** Atrás con búsqueda escrita: la borra y deja el catálogo completo (los filtros no cuentan). Sin búsqueda devuelve false y no hace nada. */
+    fun atras(): Boolean { if (texto.isEmpty()) return false; texto = ""; return true }
     fun quitaFiltros() { texto = ""; cat = TODAS; instaladas = false; ocultas = false; sinRoot = false; mantenidas = false }
     companion object {
         val Guarda = listSaver<Vista, Any>(

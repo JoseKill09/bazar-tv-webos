@@ -14,6 +14,7 @@
     <string name="red_ya_en_marcha">That app already has a task in progress.</string>
     <string name="red_tienda_actualizando">Bazar TV is updating itself. Wait for it to finish.</string>
     <string name="red_ya_no_esta">That version is no longer in the catalogue.</string>
+    <string name="red_tele_antigua">Bazar TV was not updated: there is no version for this TV’s webOS.</string>
     <string name="red_solo_propia">Bazar TV only updates from its own repository.</string>
     <string name="red_ya_tienes">You already have this version of Bazar TV.</string>
     <string name="red_root">This app needs root and your TV doesn’t have it, so it might not work.</string>

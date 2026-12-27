@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import tv.bazar.android.R
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -104,14 +105,18 @@ var peticionCategoria by mutableStateOf<Categoria?>(null)
 private const val PEQUENO = 120
 
 /** [margen]: lo que tapan las barras del sistema y del marco. */
+/** [visible]: la pestaña Catálogo está a la vista (el paginador mantiene vivas las vecinas); solo entonces Atrás actúa sobre la búsqueda. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun Catalogo(tienda: Tienda, margen: PaddingValues, alAbrir: (id: String) -> Unit) {
+fun Catalogo(tienda: Tienda, margen: PaddingValues, visible: Boolean = true, alAbrir: (id: String) -> Unit) {
     val estado by tienda.estado.collectAsState()
     val vista = rememberSaveable(saver = Vista.Guarda) { ultima ?: Vista() }
     SideEffect { ultima = vista }
     val pedida = peticionCategoria
     LaunchedEffect(pedida) { if (pedida != null) { vista.quitaFiltros(); vista.cat = pedida.clave; vista.indice = 0; vista.desfase = 0; peticionCategoria = null } }
+    // Atrás con búsqueda: la borra, cierra el teclado y deja el catálogo completo; sin búsqueda no actúa y la app se cierra como siempre
+    val tecladoAtras = LocalSoftwareKeyboardController.current; val focoAtras = LocalFocusManager.current
+    BackHandler(visible && vista.texto.isNotEmpty()) { vista.atras(); tecladoAtras?.hide(); focoAtras.clearFocus() }
     val instalar = recuerdaInstalar(tienda); val acciones = recuerdaAcciones(); val c = LocalContext.current
     val dir = LocalLayoutDirection.current; val apps = estado.apps
 

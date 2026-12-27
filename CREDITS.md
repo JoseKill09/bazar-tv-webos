@@ -9,6 +9,7 @@ The ideas and the testing are by [JoseKill09](https://github.com/JoseKill09).**
   whose repository format Bazar TV uses.
 - [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop), the reference for managing a TV in Developer Mode.
 - Dev Mode Forever, by lennylxx, for showing that an app can renew the Developer Mode session.
+- [jhonnyfRiKi](https://github.com/jhonnyfRiKi), who made the separate Bazar TV beta for webOS 4, published in [Releases](https://github.com/JoseKill09/bazar-tv-webos/releases).
 - The developers who publish apps for webOS, and the people who maintain community repositories.
 
 ## The apps belong to their authors

@@ -1,0 +1,72 @@
+name: "It works (or not) on my TV / ¿Funciona en mi tele?"
+description: "One minute: tell us if Bazar TV works on your LG TV. / Un minuto: cuéntanos si Bazar TV funciona en tu tele LG."
+title: "[TV report] "
+labels: ["tv-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Everything you write here can be read by anyone. Do not paste the TV passphrase (Key Server), passwords, your IP address or the serial number.
+        After a manual review, only the result, webOS version, model and what was tested appear on the help page (no names, no free text).
+
+        **Esto es público.** Todo lo que escribas aquí lo puede leer cualquiera. No pegues la clave de la tele (passphrase de Key Server), contraseñas, tu IP ni el número de serie.
+        Tras una revisión manual, en la página de ayuda solo salen el resultado, la versión de webOS, el modelo y lo que se probó (sin nombres ni texto libre).
+  - type: dropdown
+    id: result
+    attributes:
+      label: "Result / Resultado"
+      options:
+        - "Works / Funciona"
+        - "Partly works / Funciona a medias"
+        - "Does not work / No funciona"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: "TV model / Modelo de la tele"
+      description: "The full code on the label on the back. / El código completo de la etiqueta de detrás."
+      placeholder: "43NANO81"
+    validations:
+      required: true
+  - type: dropdown
+    id: webos
+    attributes:
+      label: "webOS version / Versión de webOS"
+      description: "TV settings, TV information, “webOS TV version”. / Ajustes de la tele, información del televisor, «versión de webOS TV»."
+      options:
+        - "webOS 26"
+        - "webOS 25"
+        - "webOS 24"
+        - "webOS 23"
+        - "webOS 22"
+        - "webOS 6"
+        - "webOS 5"
+        - "webOS 4 or older / webOS 4 o anterior"
+        - "Not sure / No lo sé"
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: "What was tested / Qué se probó"
+      options:
+        - "The app on the TV / La app en la tele"
+        - "Phone only / Solo el móvil"
+    validations:
+      required: true
+  - type: input
+    id: bazar
+    attributes:
+      label: "Bazar TV version / Versión de Bazar TV"
+      description: "In the app, Settings. / En la app, Ajustes."
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: "What failed and at which step (optional) / Qué falló y en qué paso (opcional)"
+      description: "Short. Remember: this is public. / Corto. Recuerda: es público."
+    validations:
+      required: false

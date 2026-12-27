@@ -1,18 +1,22 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const Manual = require('./manual'), C = require('./catalogo'), idDelIpk = require('./ipk'), Novedades = require('./novedades');
-const Categorias = require('./categorias'), Emparejador = require('./emparejar'), PuertaMovil = require('./movil');
+const Categorias = require('./categorias'), Emparejador = require('./emparejar'), PuertaMovil = require('./movil'), Red = require('./red'), Disco = require('./disco');
+// fs.rmSync no existe antes de Node 14.14
+const quita = (p) => { if (fs.rmSync) return fs.rmSync(p, { recursive: true, force: true }); try { if (fs.lstatSync(p).isDirectory()) fs.rmdirSync(p, { recursive: true }); else fs.unlinkSync(p); } catch (e) { if (e.code !== 'ENOENT') throw e; } };
 // Simulador para desarrollo. construir.py cambia esta línea por «const SIM = false;» en el IPK; además se ignora si existe la herramienta de la tele.
 const SIM = process.env.BAZAR_SIMULADO === '1' && !fs.existsSync('/usr/bin/luna-send-pub');
 if (SIM) C.permiteLocal();
+if (SIM && process.env.BAZAR_SIN_STATFS === '1') Disco.fija({ statfs: false }); // prueba: el camino de df aunque Node tenga statfsSync
+if (SIM && process.env.BAZAR_DF) Disco.fija({ df: [process.env.BAZAR_DF] });
 const tele = SIM ? require(process.env.BAZAR_TELE) : require('./tele');
 const DATOS = SIM ? process.env.BAZAR_DATOS : '/media/internal/.bazar-tv', TMP = SIM ? os.tmpdir() : '/tmp';
 process.on('unhandledRejection', (e) => console.error('PROMESA SIN CAPTURAR', e)); // última red: un descuido no debe cerrar la tienda
-const YO = 'tv.bazar.app', VERSION = '1.0.0', TOPE = 400e6;
+const YO = 'tv.bazar.app', VERSION = '1.1.0', TOPE = 400e6;
 
 // ---------- Estado en disco
 fs.mkdirSync(DATOS, { recursive: true, mode: 0o700 });
 // Carpeta propia en cada arranque: la de un servicio anterior puede ser de otro usuario
-for (const f of fs.readdirSync(TMP)) if (/^bazar-tv-/.test(f)) try { fs.rmSync(path.join(TMP, f), { recursive: true }); } catch (e) {}
+for (const f of fs.readdirSync(TMP)) if (/^bazar-tv-/.test(f)) try { quita(path.join(TMP, f)); } catch (e) {}
 const BAJADAS = fs.mkdtempSync(path.join(TMP, 'bazar-tv-')); fs.chmodSync(BAJADAS, 0o755); // el instalador de la tele tiene que poder leerla
 const lee = (n, def) => { try { return JSON.parse(fs.readFileSync(path.join(DATOS, n), 'utf8')); } catch (e) { return def; } };
 const guarda = (n, d) => { const f = path.join(DATOS, n); try { const fd = fs.openSync(f + '.tmp', 'w', 0o600); try { fs.writeFileSync(fd, JSON.stringify(d)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); } fs.renameSync(f + '.tmp', f); } catch (e) { console.error('guardar', n, e.message); } };
@@ -31,28 +35,18 @@ const guardaAjustes = () => guarda('ajustes.json', ajustes);
 const DE_SERIE = SIM && process.env.BAZAR_REPOS ? JSON.parse(process.env.BAZAR_REPOS) : require('./repos');
 // Los tuyos que viajan dentro de la app: fijos como los de serie, pero marcados como propios
 for (const r of SIM ? [] : require('./mis-repos')) if (!DE_SERIE.some((x) => x.url === r.url)) DE_SERIE.push({ nombre: r.nombre, url: r.url, nivel: 'propio' });
+const CANAL = (SIM && process.env.BAZAR_CANAL) || require('./repos').CANAL; // en el simulador se puede probar otro canal
 const PROPIO = (SIM && process.env.BAZAR_PROPIO) || require('./repos').PROPIO; C.fijaPropio(PROPIO);
 // tv.bazar.app y sus servicios: ningún paquete ajeno puede llamarse así
 const esMio = (id) => String(id).toLowerCase() === YO || String(id).toLowerCase().startsWith(YO + '.');
-const TOKEN_TELE = crypto.randomBytes(32).toString('base64url');
+const TOKEN_TELE = Emparejador.aleatorio(32);
 let info = {}, instaladas = [], apps = new Map(), sello = 0, cargando = false, estadoRepos = {}, puerto = 0;
 const cambia = () => { sello = Math.max(Date.now(), sello + 1); };
 const cacheRepos = {};
 for (const [u, f] of Object.entries(objeto(lee('catalogo.json', {})))) if (Array.isArray(f)) cacheRepos[u] = f.filter(C.fichaValida);
 
 // ---------- Red
-async function abreUrl(url, ms, corte, cabeceras, tolera) {
-  const plazo = AbortSignal.timeout(ms), signal = corte ? AbortSignal.any([plazo, corte]) : plazo;
-  for (let salto = 0; salto < 8; salto++) { // las redirecciones se siguen a mano para que ningún salto pase por http
-    let r; try { r = await fetch(url, { redirect: 'manual', signal, headers: Object.assign({ 'User-Agent': 'BazarTV/' + VERSION }, cabeceras) }); }
-    catch (e) { throw e.name === 'TypeError' ? new Error('No se pudo conectar') : e; }
-    if (r.ok || (tolera && tolera.includes(r.status))) return r;
-    const sitio = r.headers.get('location'); if (r.body) r.body.cancel().catch(() => {});
-    if (![301, 302, 303, 307, 308].includes(r.status) || !sitio) throw new Error('HTTP ' + r.status);
-    url = C.enlace(sitio, url); if (!url || url.startsWith('data:')) throw new Error('Redirección a una conexión no segura');
-  }
-  throw new Error('Demasiadas redirecciones');
-}
+const abreUrl = (url, ms, corte, cabeceras, tolera, identidad) => Red.abre(url, { ms, corte, cabeceras, tolera, identidad, agente: 'BazarTV/' + VERSION });
 const baja = async (url, tope, ms) => leeCuerpo(await abreUrl(url, ms || 25000), tope);
 async function leeCuerpo(r, tope) {
   const t = []; let n = 0; if (!r.body) return '';
@@ -86,7 +80,7 @@ function recuerdaVersiones() {
     const de = a.origenes.filter((o) => o.sha && C.compara(o.version, i.version) === 0), o = de.find((x) => x.repo === ajustes.seguidos[i.id]) || de[0];
     const l = lista(historial[i.id]);
     if (!o || (l[0] && l[0].version === o.version)) continue;
-    historial[i.id] = [{ version: o.version, ipk: o.ipk, sha: o.sha, tam: o.tam, repo: o.repo, repoNombre: o.repoNombre }].concat(l.filter((x) => x.version !== o.version)).slice(0, 3); hay = true;
+    historial[i.id] = [{ version: o.version, ipk: o.ipk, sha: o.sha, tam: o.tam, repo: o.repo, repoNombre: o.repoNombre, root: o.root }].concat(l.filter((x) => x.version !== o.version)).slice(0, 3); hay = true;
   }
   if (hay) guarda('historial.json', historial);
 }
@@ -94,7 +88,7 @@ function anterior(id) {
   const i = instaladas.find((x) => x.id === id);
   return (i && lista(historial[id]).find((x) => x && typeof x.ipk === 'string' && C.enlace(x.ipk) === x.ipk && typeof x.sha === 'string' && C.compara(x.version, i.version) < 0)) || null;
 }
-const motivo = (e) => (e.name === 'TimeoutError' ? 'Tardó demasiado en responder' : e.name === 'SyntaxError' ? 'No es un JSON válido' : e.message === 'terminated' ? 'La conexión se cortó' : C.texto(e.message, 120));
+const motivo = (e) => (e.name === 'TimeoutError' ? 'Tardó demasiado en responder' : e.name === 'SyntaxError' ? 'No es un JSON válido' : e.corte ? 'La conexión se cortó' : C.texto(e.message, 120));
 // datos.json del robot: se guarda en disco con su ETag y se valida entero; sin él (404, sin red, dañado) todo sigue igual y en silencio
 let reintentar = 0, datos = null, datosCrudos = objeto(lee('datos.json', {})), incompleta = false, viejo = false;
 if (typeof datosCrudos.texto === 'string') datos = C.validaDatos(datosCrudos.texto); else datosCrudos = {};
@@ -102,7 +96,7 @@ const URL_DATOS = SIM && process.env.BAZAR_DATOS ? process.env.BAZAR_DATOS : 'ht
 async function leeDatos() {
   try {
     const r = await abreUrl(URL_DATOS, 15000, null, datosCrudos.etag && datos ? { 'If-None-Match': datosCrudos.etag } : null, [304, 404, 410]);
-    if (r.status !== 200) { if (r.body) r.body.cancel().catch(() => {}); return; }
+    if (r.status !== 200) { r.descarta(); return; }
     const texto = await leeCuerpo(r, 4e6), nuevo = C.validaDatos(texto);
     if (!nuevo) return; // dañado: se conserva la última copia buena
     datos = nuevo; datosCrudos = { etag: r.headers.get('etag') || '', texto }; guarda('datos.json', datosCrudos);
@@ -110,6 +104,7 @@ async function leeDatos() {
 }
 async function cargaRepo(r) {
   let f, mal, aviso; try { f = await C.leeRepo(r, baja, (a) => { aviso = a; }, cacheRepos[r.url]); } catch (e) { mal = motivo(e); }
+  if (!f && r.url === PROPIO && /^HTTP (404|410)$/.test(mal)) { f = []; mal = ''; } // sin índice para esta tele: aún no hay versión, y no es un error que enseñar
   if (!repos().some((x) => x.url === r.url)) return false; // lo quitaron mientras se leía
   if (f && f.incompleta) incompleta = true; // algún manifiesto falló por red: se conservó su ficha anterior y se reintenta pronto
   if (aviso && f && f.length < (cacheRepos[r.url] || []).length / 2) { f = null; mal = 'El archivo está dañado; se conserva la última copia'; }
@@ -173,7 +168,7 @@ function faltan() {
     const guardado = ajustes.seguidos[x.id] || x.repo, a = apps.get(x.id), o = a && C.elige(a, guardado);
     const otro = !!o && !!guardado && o.repo !== guardado && !(o.sha && a.origenes.some((y) => y.repo === guardado && y.sha === o.sha));
     const estado = !o ? 'sincatalogo' : otro ? 'origen' : o.compatible === false ? 'incompatible' : !o.sha ? 'sinhuella' : 'lista';
-    return { id: x.id, titulo: x.titulo, version: x.version, estado, root: !!o && o.root === true && !conRoot };
+    return { id: x.id, titulo: x.titulo, version: x.version, estado, root: !!o && o.root === true && !conRoot }; // (restaurar: solo cuenta lo que pide root; lo no indicado se avisa al instalar cada una)
   });
 }
 async function miraInstaladas() {
@@ -204,7 +199,7 @@ function cambioDeOrigen(a, o, instalada) {
   return C.compara(o.version, inst.version) > 0 ? '' : null;
 }
 // La tienda solo se actualiza con una versión firmada por una de las llaves incluidas en ella; sin llaves o sin firma válida, nada
-const firmaOk = (o) => !!o && C.firmaValida(SIM, YO, o.version, o.sha, o.firma);
+const firmaOk = (o) => !!o && C.firmaValida(SIM, YO, o.version, o.sha, o.firma, CANAL);
 function resumen(a) {
   const inst = puesta(a.id), o = C.elige(a, ajustes.seguidos[a.id]), cambio = cambioDeOrigen(a, o, inst);
   return {
@@ -216,7 +211,7 @@ function resumen(a) {
   };
 }
 const actualizables = () => [...new Set(instaladas.map((i) => i.id).concat(YO))].filter((id) => apps.has(id) && resumen(apps.get(id)).actualiza).length;
-function espacio() { if (SIM && process.env.BAZAR_LIBRE) return { libre: Number(process.env.BAZAR_LIBRE), total: 1e9 }; try { const s = fs.statfsSync(SIM ? '/' : __dirname); return { libre: sitio(s), total: s.blocks * s.bsize }; } catch (e) { return null; } }
+function espacio() { if (SIM && process.env.BAZAR_LIBRE) return { libre: Number(process.env.BAZAR_LIBRE), total: 1e9 }; return Disco.libre(SIM ? '/' : __dirname); }
 
 // ---------- Cola de tareas (una cada vez)
 const tareas = []; let nTarea = 0, trabajando = false;
@@ -224,7 +219,7 @@ const fallo = (m, codigo, motivo, extra) => Object.assign(new Error(m), { public
 function encola(t) {
   if (tareas.some((x) => x.id === t.id && !x.fin)) throw fallo('Ya hay una tarea en marcha para esta app');
   if (tareas.some((x) => x.id === YO && !x.fin)) throw fallo('Bazar TV se está actualizando: espera a que termine');
-  t = Object.assign({ n: ++nTarea, estado: 'espera', pct: 0, fin: false }, t); tareas.push(t); t.corte = new AbortController();
+  t = Object.assign({ n: ++nTarea, estado: 'espera', pct: 0, fin: false }, t); tareas.push(t); t.corte = Red.corte();
   while (tareas.length > 30 && tareas[0].fin) tareas.shift();
   trabaja(); return t;
 }
@@ -236,6 +231,7 @@ async function recibeIpk(q, nombre, quien) {
   if (subiendo) throw fallo('Ya se está enviando otro archivo', 409);
   if (!(tam > 0)) throw fallo('El archivo está vacío');
   if (tam > TOPE) throw fallo('El archivo es demasiado grande', 413);
+  await frescoDisco(); if (subiendo) throw fallo('Ya se está enviando otro archivo', 409);
   if (tam + MARGEN > sitioTemporal()) throw fallo('No queda espacio temporal en la tele para recibirlo', 413);
   subiendo = true;
   const f = path.join(BAJADAS, 'movil-' + crypto.randomBytes(6).toString('hex') + '.ipk'), limpio = Manual.nombre(nombre);
@@ -245,7 +241,7 @@ async function recibeIpk(q, nombre, quien) {
     if (n !== tam) throw fallo('El archivo no ha llegado entero');
     if (!idDelIpk(f)) throw fallo('El archivo no es un IPK válido');
     return { tarea: encolaSuelto({ archivo: f, tam }, limpio, quien), nombre: limpio };
-  } catch (e) { fs.rmSync(f, { force: true }); if (e.publico) throw e; throw fallo(e.code === 'ENOSPC' ? 'No queda espacio temporal en la tele' : 'El archivo no ha llegado entero'); }
+  } catch (e) { quita(f); if (e.publico) throw e; throw fallo(e.code === 'ENOSPC' ? 'No queda espacio temporal en la tele' : 'El archivo no ha llegado entero'); }
   finally { subiendo = false; }
 }
 // Historial: lo que se ha instalado, actualizado o quitado, quién lo pidió y desde qué repositorio (200 como mucho)
@@ -267,7 +263,9 @@ async function trabaja() {
   trabajando = false;
 }
 async function hazQuitar(t) { t.estado = 'quitando'; await tele.quita(t.id); delete ajustes.seguidos[t.id]; guardaAjustes(); olvida((x) => x.id === t.id); }
-const sitio = (s) => s.bavail * s.bsize, sitioTemporal = () => { if (SIM && process.env.BAZAR_TMP_LIBRE) try { return Number(fs.readFileSync(process.env.BAZAR_TMP_LIBRE, 'utf8')); } catch (e) { /* sin archivo: el real */ } try { return sitio(fs.statfsSync(BAJADAS)); } catch (e) { return Infinity; } };
+const sitioTemporal = () => { if (SIM && process.env.BAZAR_TMP_LIBRE) try { return Number(fs.readFileSync(process.env.BAZAR_TMP_LIBRE, 'utf8')); } catch (e) { /* sin archivo: el real */ } const e = Disco.libre(BAJADAS); return e ? e.libre : Infinity; }; // sin saberlo, no se bloquea nada
+// Antes de decidir sobre una instalación se pide una lectura reciente del disco (con statfs no hace falta; con df, sin bloquear nunca más de unos segundos)
+const frescoDisco = async () => { try { await Promise.all([Disco.fresco(SIM ? '/' : __dirname, 3000), Disco.fresco(BAJADAS, 3000)]); } catch (e) { /* sin lectura: se sigue */ } };
 const mb = (b) => (b >= 1e6 ? (b / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.ceil(b / 1e3) + ' kB');
 
 // Cuánto ocupa una app ya instalada, sabido sin bajarla: un IPK acaba en data.tar.gz, y el final de un gzip dice su
@@ -275,7 +273,7 @@ const mb = (b) => (b >= 1e6 ? (b / 1e6).toFixed(1).replace('.', ',') + ' MB' : M
 const MARGEN = 5e6;
 async function trozo(url, desde, hasta, corte) {
   const r = await abreUrl(url, 10000, corte, { Range: `bytes=${desde}-${hasta}` });
-  if (r.status !== 206) { if (r.body) r.body.cancel().catch(() => {}); return null; } // ese servidor no sirve trozos
+  if (r.status !== 206) { r.descarta(); return null; } // ese servidor no sirve trozos
   const partes = []; let n = 0;
   for await (const b of r.body) { n += b.length; if (n > hasta - desde + 1) return null; partes.push(b); }
   return Buffer.concat(partes);
@@ -305,13 +303,15 @@ async function mide() {
       const a = apps.get(i.id), marca = i.id + '@' + i.version;
       if (!a || intentadas.has(marca) || (ocupaInstalada(i.id) && medidas[i.id].v === i.version)) continue;
       intentadas.add(marca);
-      const o = a.origenes.find((x) => x.version === i.version) || C.elige(a, ajustes.seguidos[a.id]), n = await ocupaIpk(o, AbortSignal.timeout(20000));
+      const o = a.origenes.find((x) => x.version === i.version) || C.elige(a, ajustes.seguidos[a.id]), c = corteEn(20000); let n; try { n = await ocupaIpk(o, c); } finally { c.libera(); }
       if (n && C.ID.test(i.id)) { medidas[i.id] = { v: i.version, n }; hay = true; }
     }
     if (hay) { guarda('medidas.json', medidas); instaladas = instaladas.map((i) => Object.assign({}, i, { ocupa: ocupaInstalada(i.id) })); cambia(); }
   } catch (e) { console.error('medir', e.message); }
   midiendo = false;
 }
+// Corte que se dispara solo a los «ms» (AbortSignal.timeout no existe en Node 12/16); libera() quita el reloj
+function corteEn(ms) { const c = Red.corte(), t = setTimeout(() => c.abort(), ms); t.unref(); c.libera = () => clearTimeout(t); return c; }
 const medidos = new Map(); // los tamaños ya preguntados, por versión
 async function faltaSitio(o, id, corte) { // null si cabe o no se puede saber
   const e = espacio(); if (!e) return null;
@@ -324,7 +324,7 @@ const sinSitio = (real, libre, fin) => new Error(`No hay espacio en la tele: ins
 // IPK suelto por enlace: aún no se sabe qué app es, así que solo se descarta lo que no cabría ni actualizando la mayor
 async function compruebaEnlace(t) {
   const e = espacio(); if (!e || !t.origen.ipk) return;
-  const real = await ocupaIpk(t.origen, t.corte.signal), mayor = Math.max(0, ...instaladas.map((i) => i.ocupa || 0));
+  const real = await ocupaIpk(t.origen, t.corte), mayor = Math.max(0, ...instaladas.map((i) => i.ocupa || 0));
   if (real && real + MARGEN > e.libre + mayor) throw sinSitio(real, e.libre, 'No se ha descargado.');
 }
 // Ya descargado o recibido: se mira qué app es y se vuelve a comprobar el sitio, ahora con exactitud
@@ -338,14 +338,14 @@ function identifica(t, f, real) {
   return ocupa;
 }
 async function compruebaSitio(t) {
-  const f = await faltaSitio(t.origen, t.id, t.corte.signal);
+  const f = await faltaSitio(t.origen, t.id, t.corte);
   if (f) throw new Error(f.ocupa ? `No hay espacio en la tele: instalada ocupa ${mb(f.ocupa)} y quedan ${mb(f.libre)}. No se ha descargado.` : `No hay espacio en la tele: la descarga ya pesa ${mb(f.descarga)} y quedan ${mb(f.libre)}. No se ha descargado.`);
 }
 // Si el origen elegido no responde, se prueba otro SOLO si es el mismo archivo (misma huella)
 async function abreOrigen(t, o) {
   const a = apps.get(t.id), otros = a ? C.respaldos(a, o) : []; let ultimo;
   for (const x of [o].concat(otros)) {
-    try { return await abreUrl(x.ipk, 15 * 60000, t.corte.signal); } catch (e) { ultimo = e; if (t.cancelada || (t.corte.signal.aborted)) throw e; }
+    try { return await abreUrl(x.ipk, 15 * 60000, t.corte, null, null, true); /* IPK: sin compresión (content-length es el progreso) */ } catch (e) { ultimo = e; if (t.cancelada || (t.corte.aborted)) throw e; }
   }
   throw ultimo;
 }
@@ -355,7 +355,7 @@ async function hazInstalar(t) {
   try {
    let n = 0;
    if (!o.archivo) {
-    corta(); t.estado = 'descargando';
+    corta(); t.estado = 'descargando'; await frescoDisco(); corta();
     await (t.manual ? compruebaEnlace(t) : compruebaSitio(t)); corta();
     const r = await abreOrigen(t, o), total = Number(r.headers.get('content-length')) || o.tam; let fd;
     try {
@@ -365,14 +365,14 @@ async function hazInstalar(t) {
       let comprobado = 0;
       for await (const b of r.body) { corta(); n += b.length; if (n > TOPE) throw new Error('El archivo es demasiado grande'); if (n - comprobado >= 2e6) { comprobado = n; if (sitioTemporal() < MARGEN) throw new Error('No queda espacio temporal en la tele'); } // sin tamaño anunciado, el sitio se vigila durante la descarga
         h.update(b); if (fs.writeSync(fd, b) !== b.length) throw new Error('No queda espacio temporal en la tele'); if (total) t.pct = Math.min(99, Math.round(n / total * 100)); }
-    } catch (e) { throw e.message === 'terminated' ? new Error('La descarga se cortó') : e.code === 'ENOSPC' ? new Error('No queda espacio temporal en la tele') : e; }
+    } catch (e) { throw e.corte ? new Error('La descarga se cortó') : e.code === 'ENOSPC' ? new Error('No queda espacio temporal en la tele') : e; }
     finally { t.corte.abort(); if (fd !== undefined) fs.closeSync(fd); }
    }
     t.estado = 'comprobando';
     if (o.sha && h.digest('hex') !== o.sha) throw new Error(o.tam && Math.abs(n - o.tam) > o.tam / 20 ? `El repositorio anuncia ${mb(o.tam)} y ha llegado ${mb(n)}: su ficha está mal. No se ha instalado.` : 'El archivo no coincide con la huella del repositorio. No se ha instalado.');
     let ocupa = null, real = idDelIpk(f);
     if (real && !await idDelIpk.coincide(f, real)) real = null; // lo que dice ser y lo que instala tienen que ser lo mismo
-    if (t.manual) ocupa = identifica(t, f, real);
+    if (t.manual) { await frescoDisco(); ocupa = identifica(t, f, real); }
     if (!t.manual && !real) throw new Error('El archivo descargado no es un IPK válido');
     if (!t.manual && real !== t.id) throw new Error(`El paquete dice ser «${C.texto(real, 60)}» y no la app elegida. No se ha instalado.`);
     corta(); t.estado = 'instalando'; await tele.instala(t.id, f);
@@ -387,7 +387,7 @@ async function hazInstalar(t) {
 const API_GITHUB = SIM && process.env.BAZAR_GITHUB ? process.env.BAZAR_GITHUB : 'https://api.github.com';
 const novedades = Novedades({
   api: API_GITHUB, cache: objeto(lee('novedades.json', {})), guarda: (d) => guarda('novedades.json', d),
-  pide: async (url, cabeceras) => { const r = await abreUrl(url, 12000, null, cabeceras, [304, 403, 404, 410, 429]); return { codigo: r.status, cab: (n) => r.headers.get(n) || '', texto: r.ok ? await leeCuerpo(r, 6e6) : (r.body && r.body.cancel().catch(() => {}), '') }; }
+  pide: async (url, cabeceras) => { const r = await abreUrl(url, 12000, null, cabeceras, [304, 403, 404, 410, 429]); return { codigo: r.status, cab: (n) => r.headers.get(n) || '', texto: r.ok ? await leeCuerpo(r, 6e6) : (r.descarta(), '') }; }
 });
 
 // Descargas de la propia tienda: la cuenta la lleva GitHub por cada archivo publicado. No se envía nada de esta tele.
@@ -399,7 +399,7 @@ async function cuentaDescargas() {
   let n = vale ? descargas.n : null;
   try {
     const l = JSON.parse(await baja(`${API_GITHUB}/repos/${REPO_TIENDA}/releases?per_page=100`, 6e6, 8000));
-    n = lista(l).reduce((t, r) => t + lista(r && r.assets).reduce((s, a) => s + (a && /\.ipk$/i.test(a.name) ? Number(a.download_count) || 0 : 0), 0), 0);
+    n = lista(l).reduce((t, r) => t + lista(r && r.assets).reduce((s, a) => s + (a && /\.ipk$/i.test(a.name) && !(/-webos\d\.ipk$/i.test(a.name) && !(CANAL && a.name.toLowerCase() === 'bazar-tv-' + CANAL + '.ipk')) ? Number(a.download_count) || 0 : 0), 0), 0);
   } catch (e) {} // sin publicar todavía, sin red o GitHub limitando: se vuelve a mirar más tarde
   descargas = { n, cuando: Date.now() }; guarda('descargas.json', descargas);
   return n;
@@ -467,7 +467,11 @@ const api = {
     if (o.compatible === false) throw fallo('No es compatible con tu versión de webOS');
     { const antes = cambioDeOrigen(a, o); if (antes !== null && b.otroOrigen !== true) throw fallo('Esta versión viene de otro origen distinto al de tu app instalada', 409, 'origen', { desde: antes, hacia: o.repoNombre }); }
     // Avisos que se encadenan: primero root (si la app lo pide y la tele no lo tiene), luego huella. El cliente reenvía con conRoot / sinHuella.
-    if (o.root === true && !conRoot && b.conRoot !== true && a.id !== YO && !instaladas.some((x) => x.id === a.id)) throw fallo('Esta app pide root y tu tele no lo tiene: podría no funcionar', 409, 'root');
+    // Al instalar: avisa si pide root o no dice si lo pide. Al actualizar: solo si esta versión EMPIEZA a pedirlo (la anterior, conocida, no lo pedía); lo ya avisado no vuelve a preguntar.
+    { const puesta = instaladas.find((x) => x.id === a.id), h = puesta && lista(historial[a.id]).find((x) => x && x.version === puesta.version), v = puesta && a.origenes.find((x) => x.version === puesta.version);
+      const antes = h && 'root' in h ? h.root : v ? v.root : undefined; // lo que decía la versión puesta (undefined: no se sabe, y entonces no se avisa)
+      const nuevo = !puesta && o.root !== false, empieza = !!puesta && o.root === true && antes !== undefined && antes !== true;
+      if ((nuevo || empieza) && !conRoot && b.conRoot !== true && a.id !== YO) throw fallo(empieza ? 'Esta versión empieza a pedir root y tu tele no lo tiene: podría no funcionar' : o.root === true ? 'Esta app pide root y tu tele no lo tiene: podría no funcionar' : 'Esta app no indica si necesita root y tu tele no lo tiene: podría no funcionar', 409, 'root', empieza ? { indicado: true, actualiza: true } : o.root === null ? { indicado: false } : undefined); }
     if (!o.sha && b.sinHuella !== true) throw fallo('Falta confirmar: esta app no trae huella de verificación', 409, 'huella');
     const e = espacio(); if (e && o.tam && o.tam > e.libre + recuperable(a.id)) throw fallo('No queda espacio suficiente en la tele'); // lo que salta a la vista, sin esperar
     return { tarea: encola({ tipo: 'instalar', id: a.id, titulo: a.titulo, origen: o, quien: q.nombre }).n };
@@ -531,7 +535,7 @@ const api = {
   },
   'POST cancelar': async (b) => {
     const t = tareas.find((x) => x.n === b.n && !x.fin), vale = !!t && ['espera', 'descargando'].includes(t.estado);
-    if (vale) { t.cancelada = true; t.corte.abort(); if (t.estado === 'espera') { Object.assign(t, { estado: 'cancelada', fin: true, cuando: Date.now() }); if (t.origen && t.origen.archivo) fs.rmSync(t.origen.archivo, { force: true }); } }
+    if (vale) { t.cancelada = true; t.corte.abort(); if (t.estado === 'espera') { Object.assign(t, { estado: 'cancelada', fin: true, cuando: Date.now() }); if (t.origen && t.origen.archivo) quita(t.origen.archivo); } }
     return { ok: vale };
   },
   // IPK suelto. Primero por enlace; si de un repositorio salen varios archivos, se devuelven para elegir

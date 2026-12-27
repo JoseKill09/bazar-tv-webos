@@ -72,6 +72,9 @@
     <plurals name="mar_y_mas"><item quantity="one">e altre %d</item><item quantity="many">e altre %d</item><item quantity="other">e altre %d</item></plurals>
     <string name="mar_creditos">Tutto il codice e la logica sono stati scritti da Claude. Le idee e i test sono di JoseKill09.</string>
     <string name="mar_creditos_titulo">Crediti e licenze</string>
+    <string name="mar_legal_titulo">Avviso legale</string>
+    <string name="mar_legal_resumen">Bazar TV è uno strumento gratuito che mostra app pubblicate da altre persone e installa quelle che scegli. Quelle app non sono nostre e non le controlliamo: ciò che ne fai è una tua decisione e una tua responsabilità. Essere nel catalogo non è un audit di sicurezza né un consiglio. Bazar TV è fornito «così com’è», senza garanzie, e non è affiliato a LG, GitHub né agli autori delle app.</string>
+    <string name="mar_legal_completo">Leggi l’avviso completo</string>
     <string name="mar_licencia">Licenza</string>
     <string name="mar_cred_autoria">Tutto il codice e la logica sono stati scritti da Claude. Le idee e i test sono di JoseKill09.</string>
     <string name="mar_cred_apps">Bazar TV non modifica le app che installa. Vengono scaricate direttamente dai repository dei loro autori o da repository della comunità.</string>

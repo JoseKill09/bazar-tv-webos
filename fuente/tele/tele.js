@@ -1,16 +1,18 @@
 'use strict';
 // Pantallas de Bazar TV.
 const S = { apps: [], mapa: new Map(), sueltas: [], estado: null, repos: null, sello: null, listo: false, error: '', cortada: false, seccion: 'inicio', ficha: null, intacta: true, refrescando: false, refN: 0,
-  pila: [], ajuste: 'repos', movil: null, cat: 'todas', filtro: { compat: false, inst: false }, orden: 'popular', texto: '', sinHuella: new Set(), nov: new Map(), abierta: '', nivelRepo: 'todos', anadido: '', hero: 0, subiendo: false };
+  pila: [], ajuste: 'repos', movil: null, cat: 'todas', filtro: { compat: false, inst: false }, orden: 'popular', texto: '', sinHuella: new Set(), nov: new Map(), abierta: '', nivelRepo: 'todos', anadido: '', hero: 0, filas: 1, subiendo: false };
 const YO = 'tv.bazar.app';
 const SECCIONES = [['buscar', tr('Buscar'), 'lupa'], ['inicio', tr('Inicio'), 'casa'], ['catalogo', tr('Catálogo'), 'rejilla'], ['actualizaciones', tr('Actualizaciones'), 'subir'], ['mias', tr('Mis apps'), 'bolsa'], ['ajustes', tr('Ajustes'), 'ajustes']];
 
 // ---------- Datos derivados
 const titulo = (a) => String(a.titulo || a.id || tr('App sin nombre'));
-const porNombre = (a, b) => titulo(a).localeCompare(titulo(b), 'es', { sensitivity: 'base', numeric: true });
+// Comparar textos es carísimo en la tele (230 ms por repintado con 700 apps): se hace una vez al recibir el catálogo y luego se comparan los puestos (_n y _f).
+const COTEJO = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+const porNombre = (a, b) => (a._n >= 0 && b._n >= 0 ? a._n - b._n : COTEJO.compare(titulo(a), titulo(b)));
 const sinMant = (a) => !!a.archivada || (a.actividad > 0 && Date.now() - a.actividad > 730 * 864e5);
 const esFork = (a) => !!(a.matriz || a.matrizUrl);
-const porFama = (a, b) => sinMant(a) - sinMant(b) || (b.descargas || 0) - (a.descargas || 0) || porNombre(a, b);
+const porFama = (a, b) => (a._f >= 0 && b._f >= 0 ? a._f - b._f : sinMant(a) - sinMant(b) || (b.descargas || 0) - (a.descargas || 0) || porNombre(a, b));
 const vale = (a) => !a.root && a.compatible !== false; // filtro «Compatibles sin root»
 const instalable = (a) => a.compatible !== false; // el root ya no impide instalar
 const aLaVista = () => S.apps.filter((a) => a.id !== YO && !a.oculta); // lo ocultado sigue en Mis apps y Actualizaciones
@@ -21,6 +23,14 @@ const tareaDe = (id) => enCurso().find((t) => t.id === id);
 function categorias() {
   const n = new Map(); for (const a of aLaVista()) n.set(a.cat, (n.get(a.cat) || 0) + 1);
   return [...n].sort((a, b) => (a[0] === 'otras') - (b[0] === 'otras') || b[1] - a[1] || nombreCat(a[0]).localeCompare(nombreCat(b[0])));
+}
+// Con texto: primero el orden por relevancia (nombre exacto, empieza por, errata de una letra, popularidad…; comun/relevancia.js) y, detrás, lo que solo encaja con el criterio de siempre
+// (repositorio, id, categoría traducida). Sin relevancia.js cargado, queda solo el criterio de siempre. El coste por pulsación se mide en tests/ui (700 apps).
+function buscaApps(visibles, punt) {
+  const viejo = (l) => l.map((a) => [a, punt(a)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || porFama(a[0], b[0])).map((x) => x[0]);
+  if (typeof Relevancia === 'undefined') return viejo(visibles);
+  let r; try { r = Relevancia.ordena(visibles, S.texto, !!(S.estado && S.estado.conRoot), Date.now()); } catch (e) { return viejo(visibles); }
+  const en = new Set(r); return r.concat(viejo(visibles.filter((a) => !en.has(a))));
 }
 const ESTADOS = { espera: tr('En cola'), descargando: tr('Descargando'), comprobando: tr('Comprobando el archivo'), instalando: tr('Instalando'), quitando: tr('Desinstalando') };
 const textoTarea = (t) => (Object.prototype.hasOwnProperty.call(ESTADOS, t.estado) ? ESTADOS[t.estado] : tr('Trabajando'));
@@ -47,19 +57,23 @@ function tarjeta(a, pref) {
 }
 const cabecera = (texto, n, ...mas) => h('div', { c: 'titular' }, h('h2', {}, texto), n !== null && n !== undefined && h('small', {}, typeof n === 'number' ? num(n) : n), h('i', { c: 'aire' }), ...mas);
 
-const TOPE_FILA = 18;
+const TOPE_FILA = 18, DE_ENTRADA = 10; // en pantalla caben 8: el resto de la fila se crea al empezar a recorrerla (la mitad de nodos en Inicio)
+const largas = new Set(); // filas ya recorridas: si se rehacen, siguen enteras
 function carrusel(k, texto, apps, verTodas) {
   const lista = apps.slice(0, TOPE_FILA);
   return { k: 'fila-' + k, f: texto + '|' + apps.length, crear: () => {
-    const pista = h('div', { c: 'pista', 'data-sx': true, 'data-zona': true });
-    const mueve = (s) => () => Foco.lleva(pista, 'x', pista.scrollLeft + s * (pista.clientWidth - 260));
+    const pista = h('div', { c: 'pista', 'data-sx': true, 'data-zona': true, 'data-masivo': true });
+    const crece = () => { if (!largas.has(k)) { largas.add(k); if (pista._pinta) pista._pinta(); } };
+    pista._mas = (e) => { if ([...pista.children].indexOf(e) >= DE_ENTRADA - 6) crece(); };
+    pista.addEventListener('scroll', crece, { passive: true });
+    const mueve = (s) => () => { crece(); mueveFila(s); }, mueveFila = (s) => Foco.lleva(pista, 'x', pista.scrollLeft + s * (pista.clientWidth - 260));
     const flecha = (i, s) => { const e = h('span', { c: 'flecha', 'data-raton': true, 'aria-hidden': 'true' }, ico(i)); e._raton = mueve(s); return e; };
     const e = h('section', { c: 'fila', 'data-bloque': true }, cabecera(texto, apps.length, ...(apps.length > 8 ? [flecha('izquierda', -1), flecha('derecha', 1)] : [])), pista);
     e._pista = pista; return e;
   }, tras: (e) => {
     const piezas = lista.map((a) => tarjeta(a, k + ':'));
     if (apps.length > TOPE_FILA) piezas.push({ k: '_todas', f: String(apps.length), crear: () => h('div', { c: 'tarjeta mas', k: k + ':_todas', ok: verTodas }, h('div', { c: 'cuadro' }, h('div', { c: 'icono' }, ico('flecha'))), h('strong', {}, tr('Ver todas')), h('em', {}, cuantas(apps.length, tr('app'), tr('apps')))) });
-    reconcilia(e._pista, piezas);
+    e._pista._pinta = () => reconcilia(e._pista, largas.has(k) ? piezas : piezas.slice(0, DE_ENTRADA)); e._pista._pinta();
   } };
 }
 // Rejilla por tandas: solo crea las tarjetas a las que se va llegando.
@@ -201,6 +215,13 @@ function avisoViejo() {
   const f = e.catalogoDe ? new Date(e.catalogoDe).toLocaleDateString(LOCALE) : '—';
   return { k: 'viejo', f: f, crear: () => h('div', { c: 'viejo', 'data-zona': true, 'data-bloque': true, role: 'note' }, ico('aviso'), h('span', {}, tr('Catálogo guardado el ' + f + '. Puede no estar al día.')), boton(tr('Reintentar'), 'reintentar-viejo', refresca, { i: 'girar' })) };
 }
+// Al abrir, Inicio enseña primero lo que cabe en pantalla; las demás filas se añaden de tres en tres entre fotogramas.
+let creciendo = false;
+function masFilas() {
+  if (creciendo) return; creciendo = true;
+  const sigue = () => { creciendo = false; S.filas = visible() === 'inicio' ? S.filas + 3 : Infinity; pinta(); };
+  if (document.hidden) setTimeout(sigue, 50); else requestAnimationFrame(() => setTimeout(sigue, 0));
+}
 const conViejo = (id, l) => { const a = ['inicio', 'catalogo', 'buscar'].includes(id) && l.length && l[0].k !== 'espera' ? avisoViejo() : null; return a ? [a].concat(l) : l; };
 const piezas = {
   inicio() {
@@ -211,7 +232,8 @@ const piezas = {
     if (nuevas.length) p.push(carrusel('nuevas', tr('Nuevo desde tu última visita'), nuevas, () => veCatalogo('todas')));
     p.push(carrusel('pop', tr('Más populares'), fama, () => veCatalogo('todas')));
     if (act.length) p.push(carrusel('act', tr('Actualizaciones'), act, () => ve('actualizaciones')));
-    for (const [c, n] of cats) p.push(carrusel('c-' + c, nombreCat(c), fama.filter((a) => a.cat === c), () => veCatalogo(c)));
+    if (S.filas < cats.length) masFilas();
+    for (const [c, n] of cats.slice(0, S.filas)) p.push(carrusel('c-' + c, nombreCat(c), fama.filter((a) => a.cat === c), () => veCatalogo(c)));
     return p;
   },
   catalogo() {
@@ -232,7 +254,7 @@ const piezas = {
     const v = sinCatalogo(); if (v) return [v];
     const q = plano(S.texto).trim(), pal = q.split(/\s+/).filter(Boolean);
     const punt = (a) => { const t = a._t; return !pal.every((x) => a._todo.includes(x)) ? 0 : t.startsWith(q) ? 4 : t.includes(q) ? 3 : pal.every((x) => t.includes(x)) ? 2 : 1; };
-    const l = q ? S.apps.filter((a) => !a.oculta).map((a) => [a, punt(a)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || porFama(a[0], b[0])).map((x) => x[0]) : aLaVista().sort(porFama).slice(0, 48);
+    const l = q ? buscaApps(S.apps.filter((a) => !a.oculta), punt) : aLaVista().sort(porFama).slice(0, 48);
     const p = [{ k: 'campo', f: 'c', crear: () => h('div', { c: 'busqueda', 'data-bloque': true, 'data-zona': true }, ponCampo(), boton(tr('Borrar'), 'borrar', () => { S.texto = ''; $('.busqueda input').value = ''; pinta(); Foco.enfoca($('.busqueda .campo')); }, { i: 'mal' })), tras: (e) => { $('.boton', e).hidden = !S.texto; } }];
     p.push({ k: 'cuenta', f: q + '|' + l.length, crear: () => (q ? cabecera(tr('Resultados'), l.length) : cabecera(tr('Ideas para empezar'), tr('Las más populares del catálogo'))) });
     p.push(l.length ? rejilla('bus', l, q) : vacio('lupa', tr('Sin resultados'), tr('Ninguna app coincide con «') + S.texto.trim().slice(0, 60) + tr('». Prueba con menos letras o con el nombre en inglés.')));
@@ -419,7 +441,7 @@ const vuelve = (a, ant) => unaVez('v' + a.id, async () => {
   await api('POST', 'volver', { id: a.id }); await sondea(); await cargaFicha();
 });
 function dialogoCategoria(a, d) {
-  const c = capaNueva('dialogo'), elige = (cat) => { c._cierra(); unaVez('g' + a.id, async () => { await api('POST', 'categoria', { id: a.id, cat }); await sondea(); await cargaFicha(); }); };
+  const c = capaNueva('dialogo alto'), elige = (cat) => { c._cierra(); unaVez('g' + a.id, async () => { await api('POST', 'categoria', { id: a.id, cat }); await sondea(); await cargaFicha(); }); };
   c.append(h('div', { c: 'caja ancha', role: 'dialog', 'aria-modal': 'true', 'aria-label': tr('Categoría') }, h('h2', {}, tr('Categoría de «') + titulo(a) + '»'),
     h('div', { c: 'eleccion', 'data-zona': true }, ...Object.entries(CATS).map(([k, n]) => chip(n, null, 'ct:' + k, () => elige(k), a.cat === k))),
     h('div', { c: 'botones' }, boton(tr('Cancelar'), 'd-no', () => c._cierra(), { primero: true }), d.catManual && boton(tr('La automática'), 'd-si', () => elige(null), { i: 'girar' }))));
@@ -570,7 +592,7 @@ const instala = (id, origen) => unaVez('i' + id, async () => {
     catch (e) {
       if (e.codigo !== 409 || !['root', 'huella', 'origen'].includes(e.motivo)) throw e;
       if (e.motivo === 'origen') { if (!await dialogo('escudo', tr('¿Instalar desde otro origen?'), (e.desde ? tr('Instalaste esta app desde ') + e.desde + '.' : tr('No sabemos de dónde se instaló esta app.')) + tr(' Esta versión viene de ') + (e.hacia || tr('otro repositorio')) + tr(', que puede ser otra persona.'), tr('Instalar igualmente'))) return; datos.otroOrigen = true; }
-      else if (e.motivo === 'root') { if (!await dialogo('candado', tr('¿Instalar sin root?'), tr('«') + titulo(a) + tr('» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.'), tr('Instalar igualmente'))) return; datos.conRoot = true; }
+      else if (e.motivo === 'root') { if (!await dialogo('candado', e.actualiza ? tr('¿Actualizar sin root?') : tr('¿Instalar sin root?'), tr('«') + titulo(a) + (e.actualiza ? tr('» empieza a pedir root en esta versión y tu tele no lo tiene. Puedes actualizarla, pero podría no funcionar.') : e.indicado === false ? tr('» no indica si necesita root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.') : tr('» pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.')), e.actualiza ? tr('Actualizar igualmente') : tr('Instalar igualmente'))) return; datos.conRoot = true; }
       else { if (!await dialogo('escudo', tr('¿Instalar sin comprobar el archivo?'), tr('El repositorio de «') + titulo(a) + tr('» no publica la huella del archivo, así que Bazar TV no puede comprobar que sea el original. Instálala solo si te fías de su autor.'), tr('Instalar igualmente'))) return; datos.sinHuella = true; }
     }
   }
@@ -627,7 +649,7 @@ function dialogo(i, t, texto, si, peligro, no) {
   });
 }
 function dialogoRepo() {
-  const c = capaNueva('dialogo'), err = h('p', { c: 'fallo', hidden: true }); let ocup = false;
+  const c = capaNueva('dialogo alto'), err = h('p', { c: 'fallo', hidden: true }); let ocup = false;
   const anade = async () => {
     if (ocup) return; let url = campo._entrada.value.trim(); if (url && !/^[a-z]+:\/\//i.test(url)) url = 'https://' + url;
     const di = (t) => { err.replaceChildren(ico('aviso'), h('span', {}, t)); err.hidden = false; };
@@ -686,7 +708,7 @@ async function consulta() {
       ponCatalogo(c); S.sello = c.sello === undefined ? e.sello : c.sello; nuevo = true;
     }
     S.estado = e; fallos = 0; S.error = ''; S.cortada = false; S.listo = true; S.deCopia = false;
-    if (nuevo) setTimeout(guardaCopia, 300); // después de pintar
+    if (nuevo) requestIdleCallback(guardaCopia, { timeout: 3000 }); // cuando la tele no tenga nada que pintar
     miraTareas(e.tareas);
     if (!S.visitado) { S.visitado = true; api('POST', 'visita', {}).then(sondea, () => { S.visitado = false; }); }
     // Tras un borrado de la tele faltan todas: se avisa una vez
@@ -710,13 +732,16 @@ function ponCatalogo(c) {
   const sirve = (a) => a && typeof a.id === 'string';
   S.apps = (Array.isArray(c.apps) ? c.apps : []).filter(sirve);
   for (const a of S.apps) { a._t = plano(titulo(a)); a._todo = [a._t, plano(a.resumen), plano(a.repo), plano(nombreCat(a.cat)), a.id.toLowerCase()].join(' '); }
+  const puestos = (campo, orden) => { const l = S.apps.slice().sort(orden); l.forEach((a, i) => { a[campo] = i; }); };
+  for (const a of S.apps) a._n = a._f = -1;
+  puestos('_n', porNombre); puestos('_f', porFama);
   S.mapa = new Map(S.apps.map((a) => [a.id, a])); S.sueltas = (Array.isArray(c.sueltas) ? c.sueltas : []).filter(sirve);
 }
 // Copia del último catálogo: al abrir se pinta al instante, sin esperar al servicio; luego se sustituye por lo que él diga.
 const COPIA = 'bazar.copia';
 function guardaCopia() {
   if (!S.apps.length) return;
-  try { localStorage.setItem(COPIA, JSON.stringify({ v: 1, apps: S.apps.map(({ _t, _todo, ...a }) => a), sueltas: S.sueltas, estado: Object.assign({}, S.estado, { tareas: [], cargando: false }) })); }
+  try { localStorage.setItem(COPIA, JSON.stringify({ v: 1, apps: S.apps.map(({ _t, _todo, _n, _f, ...a }) => a), sueltas: S.sueltas, estado: Object.assign({}, S.estado, { tareas: [], cargando: false }) })); }
   catch (e) { try { localStorage.removeItem(COPIA); } catch (x) { /* sin memoria */ } } // no cabe: se arranca como siempre
 }
 function recuperaCopia() {

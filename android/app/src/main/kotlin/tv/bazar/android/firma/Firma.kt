@@ -20,9 +20,12 @@ class Firma(llaves: List<String>) {
     /** Hay al menos una llave válida; sin ella nada se ofrece ni se instala. */
     val hayLlaves get() = claves.isNotEmpty()
 
-    /** Bazar TV de la tele: `tv.bazar.app\n<versión>\n<sha256>`. */
-    fun deLaTele(version: String, sha: String, firma: String): Boolean =
-        VERSION.matches(version) && esSha(sha) && comprueba("tv.bazar.app\n$version\n$sha", firma)
+    /**
+     * Bazar TV de la tele: `tv.bazar.app\n<versión>\n<sha256>` en el canal moderno ([canal] vacío) y `…\n<canal>` en los demás.
+     * Quien comprueba usa siempre su canal: un paquete firmado para otro canal no vale.
+     */
+    fun deLaTele(version: String, sha: String, firma: String, canal: String = ""): Boolean =
+        VERSION.matches(version) && esSha(sha) && (canal.isEmpty() || CANAL.matches(canal)) && comprueba("tv.bazar.app\n$version\n$sha" + if (canal.isEmpty()) "" else "\n$canal", firma)
 
     /** App Android: `tv.bazar.android\n<versionCode>\n<sha256>`. */
     fun deAndroid(versionCode: Long, sha: String, firma: String): Boolean =
@@ -39,6 +42,7 @@ class Firma(llaves: List<String>) {
 
     companion object {
         private val VERSION = Regex("""\d{1,6}(\.\d{1,6}){0,3}""")
+        private val CANAL = Regex("[a-z0-9]{1,16}")
         private val SHA = Regex("[0-9a-f]{64}")
         fun esSha(s: String) = SHA.matches(s)
 

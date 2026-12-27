@@ -29,7 +29,7 @@ async function arranca(repos, op = {}) {
   fs.mkdirSync(datos, { recursive: true }); fs.mkdirSync(tmp, { recursive: true });
   if (!fs.existsSync(estado) || op.tele) fs.writeFileSync(estado, JSON.stringify(Object.assign({ falla: {}, diario: [] }, op.tele)));
   for (const [n, t] of Object.entries(op.archivos || {})) fs.writeFileSync(path.join(datos, n), t);
-  const h = cp.spawn(process.execPath, [path.join(RAIZ, 'servicio/service.js')], { env: Object.assign({}, process.env, { NODE_TEST_CONTEXT: '', BAZAR_SIMULADO: '1', BAZAR_TELE: path.join(__dirname, '../sim/tele.js'), BAZAR_SIM_ESTADO: estado, BAZAR_DATOS: datos, TMPDIR: tmp }, op.env, repos ? { BAZAR_REPOS: JSON.stringify(repos.map((r, i) => (typeof r === 'string' ? { nombre: 'Repo ' + (i + 1), url: r } : r))) } : {}) });
+  const h = cp.spawn(process.env.NODE_SERVICIO || process.execPath, [path.join(RAIZ, 'servicio/service.js')], { env: Object.assign({}, process.env, { NODE_TEST_CONTEXT: '', BAZAR_SIMULADO: '1', BAZAR_TELE: path.join(__dirname, '../sim/tele.js'), BAZAR_SIM_ESTADO: estado, BAZAR_DATOS: datos, TMPDIR: tmp }, op.env, repos ? { BAZAR_REPOS: JSON.stringify(repos.map((r, i) => (typeof r === 'string' ? { nombre: 'Repo ' + (i + 1), url: r } : r))) } : {}) });
   let err = '', sal = '', codigo = null; h.stderr.on('data', (d) => { err += d; }); h.stdout.on('data', (d) => { sal += d; }); h.on('exit', (c, s) => { codigo = c === null ? s : c; });
   await hasta(() => { if (codigo !== null) throw new Error('El servicio murió: ' + err); return /listo (\d+)/.test(sal); }, 'arranque');
   const puerto = Number(/listo (\d+)/.exec(sal)[1]), api = `http://127.0.0.1:${puerto}/api/`;

@@ -283,7 +283,7 @@ def salida_valida(carpeta):
         if p.is_dir():
             continue
         rel = p.relative_to(carpeta).as_posix()
-        if rel not in {"apps.json", "estado.json", "README.md", "datos.json", "historial.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
+        if rel not in {"apps.json", "estado.json", "README.md", "datos.json", "historial.json", "opiniones.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
             raise Fallo(f"archivo inesperado en el índice: {rel}")
         total += p.stat().st_size
         if rel in ("datos.json", "historial.json"):
@@ -294,6 +294,16 @@ def salida_valida(carpeta):
                 (datos.valida_datos if rel == "datos.json" else datos.valida_historial)(json.loads(p.read_text()))
             except (ValueError, RecursionError):
                 raise Fallo(f"{rel} no es JSON válido")
+        if rel == "opiniones.json":
+            import opiniones  # lo escribe opiniones.yml; aquí solo se conserva
+            if p.stat().st_size > 200_000:
+                raise Fallo(f"{rel} pesa demasiado")
+            try:
+                bien = opiniones.valido(json.loads(p.read_text(encoding="utf-8")))
+            except (ValueError, RecursionError):
+                bien = False
+            if not bien:
+                raise Fallo(f"{rel} no tiene la forma esperada")
         if total > 100_000_000:
             raise Fallo("el índice pesa demasiado")
     if (carpeta / "apps.json").exists():

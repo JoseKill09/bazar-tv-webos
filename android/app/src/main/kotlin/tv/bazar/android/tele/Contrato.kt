@@ -16,11 +16,14 @@ interface Instalador {
 }
 
 enum class Fase { CLAVE, DESCARGAR, ENVIAR, INSTALAR }
-enum class Fallo { SIN_RESPUESTA, CLAVE_INCORRECTA, SIN_INTERNET, SERVIDOR, HUELLA, ENVIO, RECHAZADA }
+/** SIN_VERSION: el índice de su canal no existe (404): aún no hay Bazar TV para esa tele. TELE_ANTIGUA: la tele tiene webOS 3 o anterior; no se instala nada ([Avance.Error.detalle] trae su número interno ya validado). */
+enum class Fallo { SIN_RESPUESTA, CLAVE_INCORRECTA, SIN_INTERNET, SERVIDOR, HUELLA, ENVIO, RECHAZADA, TELE_ANTIGUA, SIN_VERSION }
 
 sealed interface Avance {
     /** [parte] va de 0 a 1, o null si no se sabe. */
     data class Paso(val fase: Fase, val parte: Float? = null) : Avance
+    /** Aviso que no frena la instalación (webOS aún sin probar, o versión ilegible). Va una vez, antes de descargar. */
+    data class Nota(val veredicto: VeredictoWebos) : Avance
     data object Listo : Avance
     data class Error(val fallo: Fallo, val detalle: String = "") : Avance
 }

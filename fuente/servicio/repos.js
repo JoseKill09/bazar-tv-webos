@@ -2,7 +2,9 @@
 // (oficial > autor > comunidad > los que añada el usuario), para que una copia no suplante a la original.
 const gh = 'https://raw.githubusercontent.com/';
 // El de la propia tienda: es el ÚNICO del que Bazar TV acepta una versión de sí misma
-const TIENDA = 'JoseKill09/bazar-tv-webos', PROPIO = gh + TIENDA + '/main/docs/r.json';
+// Canal de actualización de esta tele: '' (webOS 22-26), 'webos5' o 'webos4'. Va grabado en el IPK; de él salen el índice propio y la firma.
+const CANAL = '';
+const TIENDA = 'JoseKill09/bazar-tv-webos', PROPIO = gh + TIENDA + '/main/docs/' + (CANAL ? 'r-' + CANAL : 'r') + '.json';
 const POR_NIVEL = {
   oficial: [
     ['webOS Homebrew', 'https://repo.webosbrew.org/api/apps.json'],
@@ -215,4 +217,5 @@ const POR_NIVEL = {
 };
 module.exports = Object.entries(POR_NIVEL).flatMap(([nivel, lista]) => lista.map(([nombre, url]) => ({ nombre, url, nivel })));
 module.exports.PROPIO = PROPIO;
+module.exports.CANAL = CANAL;
 module.exports.TIENDA = TIENDA;

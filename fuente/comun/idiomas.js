@@ -159,6 +159,12 @@ El origen «|The source “|La fonte «|La source «
 Requiere root|Requires root|Richiede il root|Nécessite le root
 Pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.|It needs root and your TV doesn't have it. You can install it, but it might not work.|Richiede il root e la tua TV non ce l'ha. Puoi installarla, ma potrebbe non funzionare.|Elle exige le root et votre télé n'en a pas. Vous pouvez l'installer, mais elle risque de ne pas fonctionner.
 Usa el root de tu tele.|It uses your TV's root.|Usa il root della tua TV.|Elle utilise le root de votre télé.
+¿Actualizar sin root?|Update without root?|Aggiornare senza root?|Mettre à jour sans root ?
+Actualizar igualmente|Update anyway|Aggiorna comunque|Mettre à jour quand même
+» no indica si necesita root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.|» doesn't say whether it needs root and your TV doesn't have it. You can install it, but it might not work.|» non indica se richiede il root e la tua TV non ce l'ha. Puoi installarla, ma potrebbe non funzionare.|» n'indique pas si elle exige le root et votre télé n'en a pas. Vous pouvez l'installer, mais elle pourrait ne pas fonctionner.
+» empieza a pedir root en esta versión y tu tele no lo tiene. Puedes actualizarla, pero podría no funcionar.|» starts asking for root in this version and your TV doesn't have it. You can update it, but it might not work.|» in questa versione inizia a richiedere il root e la tua TV non ce l'ha. Puoi aggiornarla, ma potrebbe non funzionare.|» exige le root à partir de cette version et votre télé n'en a pas. Vous pouvez la mettre à jour, mais elle pourrait ne pas fonctionner.
+Esta app no indica si necesita root y tu tele no lo tiene: podría no funcionar|This app doesn't say whether it needs root and your TV doesn't have it: it might not work|Questa app non indica se richiede il root e la tua TV non ce l'ha: potrebbe non funzionare|Cette appli n'indique pas si elle exige le root et votre télé n'en a pas : elle pourrait ne pas fonctionner
+Esta versión empieza a pedir root y tu tele no lo tiene: podría no funcionar|This version starts asking for root and your TV doesn't have it: it might not work|Questa versione inizia a richiedere il root e la tua TV non ce l'ha: potrebbe non funzionare|Cette version exige le root et votre télé n'en a pas : elle pourrait ne pas fonctionner
 ¿Instalar sin root?|Install without root?|Installare senza root?|Installer sans root ?
 » pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.|» needs root and your TV doesn't have it. You can install it, but it might not work.|» richiede il root e la tua TV non ce l'ha. Puoi installarla, ma potrebbe non funzionare.|» exige le root et votre télé n'en a pas. Vous pouvez l'installer, mais elle risque de ne pas fonctionner.
 pide root: podría no funcionar|needs root: it might not work|richiede il root: potrebbe non funzionare|exige le root : elle risque de ne pas fonctionner
@@ -491,6 +497,7 @@ La tele cortó la operación|The TV stopped the operation|La TV ha interrotto l'
 La tele no confirmó el final a tiempo|The TV didn't confirm completion in time|La TV non ha confermato in tempo|La télé n'a pas confirmé à temps
 La tele no contesta|The TV doesn't answer|La TV non risponde|La télé ne répond pas
 La tele no responde|The TV is not responding|La TV non risponde|La télé ne répond pas
+Esta tele no permite instalar apps desde Bazar TV|This TV does not allow installing apps from Bazar TV|Questa TV non consente di installare app da Bazar TV|Cette télé ne permet pas d'installer des apps depuis Bazar TV
 ninguna app se pudo leer|no app could be read|nessuna app leggibile|aucune appli lisible
 No disponible en esta tele|Not available on this TV|Non disponibile su questa TV|Indisponible sur cette télé
 No es compatible con tu versión de webOS|Not compatible with your webOS version|Non compatibile con la tua versione di webOS|Incompatible avec votre version de webOS
@@ -501,6 +508,7 @@ No se pudo renovar (comprueba la conexión a internet)|Could not renew (check yo
 no tiene formato de repositorio|not in repository format|non è in formato repository|pas au format dépôt
 Petición demasiado grande|Request too large|Richiesta troppo grande|Requête trop grande
 Petición ilegible|Unreadable request|Richiesta illeggibile|Requête illisible
+Esta dirección no está permitida (red privada)|This address is not allowed (private network)|Questo indirizzo non è consentito (rete privata)|Cette adresse n'est pas autorisée (réseau privé)
 Redirección a una conexión no segura|Redirected to an insecure connection|Reindirizzamento a una connessione non sicura|Redirection vers une connexion non sécurisée
 Repositorio desconocido|Unknown repository|Repository sconosciuto|Dépôt inconnu
 respuesta demasiado grande|response too large|risposta troppo grande|réponse trop grande

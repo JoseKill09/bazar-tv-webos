@@ -74,7 +74,7 @@ internal object Ipk {
     fun coincide(ruta: File, id: String): Boolean = try { Interior(id).revisa(ruta) } catch (e: Exception) { false }
 
     private class Interior(private val id: String) {
-        private val enlaces = HashSet<String>(); private var largo: String? = null; private var ficha = false
+        private val enlaces = HashSet<String>(); private var largo: String? = null; private var destino: String? = null; private var ficha = false
 
         private fun sitio(f: RandomAccessFile): LongRange? {
             val tam = f.length(); val cab = ByteArray(60); var datos: LongRange? = null; var controles = 0; var pos = 8L
@@ -112,6 +112,26 @@ internal object Ipk {
             return b
         }
 
+        private val CARPETAS = setOf("applications", "services", "packages")
+
+        /**
+         * Solo rutas de la propia app (usr/palm/applications/<id>), de sus servicios (usr/palm/services/<id>[.x]) y de su ficha de paquete (usr/palm/packages/<id>);
+         * lo de arriba, solo como carpetas. Los enlaces no pueden apuntar fuera de la carpeta de su dueño ni se escribe a través de ellos. Igual que ipk.js.
+         */
+        private fun rutaValida(p: List<String>, tipo: Char, enlace: String): Boolean {
+            if (p.isEmpty()) return true
+            if (p[0] != "usr" || (p.size > 1 && p[1] != "palm") || (p.size > 2 && p[2] !in CARPETAS)) return false
+            if (p.size > 3 && !(p[3] == id || (p[2] == "services" && p[3].startsWith("$id.")))) return false
+            if (p.size < 4 && tipo != '5') return false
+            if (tipo == '1' || tipo == '2') { // el destino de un enlace no puede salir de la carpeta de su dueño
+                val q = if (tipo == '1') ArrayList<String>() else ArrayList(p.dropLast(1))
+                if (p.size < 4 || enlace.isEmpty() || enlace.startsWith("/")) return false
+                for (x in enlace.split('/')) { if (x == "..") { if (q.isNotEmpty()) q.removeAt(q.size - 1) } else if (x.isNotEmpty() && x != ".") q.add(x) }
+                if (q.size < 4 || q.subList(0, 4) != p.subList(0, 4)) return false
+            }
+            return true
+        }
+
         private fun recorre(g: GZIPInputStream): Boolean {
             val tirar = ByteArray(65536); var total = 0L
             while (true) {
@@ -124,27 +144,26 @@ internal object Ipk {
                 total += bloques; if (total > MAX_DATOS) return false
                 val tipo = if (c[156].toInt() == 0) '0' else (c[156].toInt() and 255).toChar()
                 if (tipo == 'g') return false // cambiaría el nombre de todo lo que sigue
-                if (tipo == 'L' || tipo == 'x') {
+                if (tipo == 'L' || tipo == 'K' || tipo == 'x') {
                     if (n == 0L || n > MAX_TEXTO) return false
                     val b = (lee(g, bloques.toInt()) ?: return false).copyOf(n.toInt())
-                    if (tipo == 'L') largo = texto(b, 0, b.size) else if (!registros(b)) return false
+                    when (tipo) { 'L' -> largo = texto(b, 0, b.size); 'K' -> destino = texto(b, 0, b.size); else -> if (!registros(b)) return false }
                     continue
                 }
                 val pre = if (String(c, 257, 5, LATIN1) == "ustar" && c[263].toInt() == 48) texto(c, 345, 155) else ""
                 val nombre = largo ?: ((if (pre.isEmpty()) "" else "$pre/") + texto(c, 0, 100)); largo = null
                 val p = nombre.split('/').filter { it.isNotEmpty() && it != "." }
                 if (".." in p) return false
+                val enlace = destino ?: texto(c, 157, 100); destino = null
+                if (tipo == '3' || tipo == '4' || tipo == '6') return false // ni dispositivos ni tuberías
+                if (!rutaValida(p, tipo, enlace)) return false
                 for (i in 1 until p.size) if (p.subList(0, i).joinToString("/") in enlaces) return false // nada puede escribirse a través de un enlace
                 if (tipo == '2') enlaces.add(p.joinToString("/"))
-                if (p.size > 3 && p[0] == "usr" && p[1] == "palm") {
-                    if (p[2] == "applications" && p[3] != id) return false
-                    if (p[2] == "services" && p[3] != id && !p[3].startsWith("$id.")) return false
-                    if (p[2] == "applications" && p.size == 5 && p[4] == "appinfo.json") {
-                        if ((tipo != '0' && tipo != '7') || n == 0L || n > MAX_TEXTO) return false
-                        val b = lee(g, bloques.toInt()) ?: return false
-                        if (Js.prop(Json.lee(String(b, 0, n.toInt(), Charsets.UTF_8).removePrefix("\uFEFF")), "id") != id) return false
-                        ficha = true; continue
-                    }
+                if (p.size > 3 && p[0] == "usr" && p[1] == "palm" && p[2] == "applications" && p.size == 5 && p[4] == "appinfo.json") {
+                    if ((tipo != '0' && tipo != '7') || n == 0L || n > MAX_TEXTO) return false
+                    val b = (lee(g, bloques.toInt()) ?: return false)
+                    if (Js.prop(Json.lee(String(b, 0, n.toInt(), Charsets.UTF_8).removePrefix("\uFEFF")), "id") != id) return false
+                    ficha = true; continue
                 }
                 if (tipo == '1' || tipo == '2' || tipo == '5') continue
                 var falta = bloques
@@ -164,6 +183,7 @@ internal object Ipk {
                 if (e >= b.size || l <= e - i + 1 || l > b.size - i) return false
                 val r = String(b, e + 1, i + l - 1 - (e + 1), Charsets.UTF_8)
                 if (r.startsWith("path=")) largo = r.substring(5)
+                if (r.startsWith("linkpath=")) destino = r.substring(9)
                 if (r.startsWith("size=")) return false
                 i += l
             }

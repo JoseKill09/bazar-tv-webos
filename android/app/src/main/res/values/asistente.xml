@@ -118,4 +118,12 @@
     <string name="as_fallo_rechazada_titulo">The TV didn’t accept it</string>
     <string name="as_fallo_rechazada_texto">Free up some space on the TV and restart it. Then turn Key Server back on.</string>
     <string name="as_fallo_rechazada_boton">I’ve done it, continue</string>
+    <string name="as_fallo_antigua_titulo">This TV is too old for Bazar TV</string>
+    <string name="as_fallo_antigua_texto">Bazar TV needs webOS 4 or later, and this TV has webOS 3 or older (internal version %1$s). Nothing was installed on the TV. “Phone only” mode installs nothing on the TV, but it has not been tested on TVs this old.</string>
+    <string name="as_fallo_antigua_boton">Use phone only</string>
+    <string name="as_nota_sin_probar">This TV has webOS %1$d (internal version %2$s). Bazar TV is compatible with it, but it has not been tested yet on a real TV with that version.</string>
+    <string name="as_nota_beta">This TV has webOS 4 (internal version %1$s). For it, Bazar TV is a separate beta version and may fail. Continuing.</string>
+    <string name="as_fallo_sin_version_titulo">There is no Bazar TV for your TV yet</string>
+    <string name="as_fallo_sin_version_texto">A Bazar TV version for this TV has not been published yet. Nothing was installed on the TV. Meanwhile you can use “Phone only” mode.</string>
+    <string name="as_nota_ilegible">Could not read the webOS version of the TV. Continuing; Bazar TV needs webOS %1$d or later.</string>
 </resources>

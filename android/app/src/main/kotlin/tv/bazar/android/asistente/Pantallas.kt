@@ -64,6 +64,9 @@ import tv.bazar.android.R
 import tv.bazar.android.tele.PIDE_RED_LOCAL
 import tv.bazar.android.tele.Fallo
 import tv.bazar.android.tele.Fase
+import tv.bazar.android.tele.Compat
+import tv.bazar.android.tele.CompatWebos
+import tv.bazar.android.tele.VeredictoWebos
 import tv.bazar.android.tema.Aspecto
 
 private const val WEB_LG = "https://webostv.developer.lge.com"
@@ -216,6 +219,7 @@ fun PantallaInstalando(m: Modelo) {
     Pagina(stringResource(R.string.as_inst_titulo), stringResource(R.string.as_inst_texto), { DibujoInstalando(fase, parte, m.completa, it) }, {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             for (f in Fase.entries) RenglonFase(f, estadoDe(f, fase, m.completa), parte.takeIf { f == fase })
+            m.nota?.let { NotaWebos(it) }
         }
     }) { if (!m.completa) BotonTexto(stringResource(R.string.as_inst_salir)) { m.atras() } }
 }
@@ -249,11 +253,22 @@ private fun RenglonFase(fase: Fase, estado: EstadoFase, parte: Float?) {
 }
 
 @Composable
-fun PantallaListo(alConectar: () -> Unit) = Pagina(stringResource(R.string.as_listo_titulo), stringResource(R.string.as_listo_texto), { DibujoListo(it) }, {
+fun PantallaListo(nota: VeredictoWebos?, alConectar: () -> Unit) = Pagina(stringResource(R.string.as_listo_titulo), stringResource(R.string.as_listo_texto), { DibujoListo(it) }, {
     val pasos = listOf(R.string.as_listo_ajustes, R.string.as_listo_tu_tele, R.string.as_listo_activo).map { stringResource(it) }
     Text(pasos.joinToString("  →\u00A0"), style = MaterialTheme.typography.titleLarge, color = Aspecto.paleta.acento)
+    nota?.let { Spacer(Modifier.height(18.dp)); NotaWebos(it) }
     Spacer(Modifier.height(18.dp)); NotaKeyServer()
 }) { BotonFuerte(stringResource(R.string.as_listo_conectar), alPulsar = alConectar) }
+
+/** Una línea, sin alarma: la instalación sigue. SIN_PROBAR dice qué webOS es; BETA, que es una versión beta; ILEGIBLE, que no se pudo leer. */
+@Composable
+private fun NotaWebos(v: VeredictoWebos) = Text(
+    when (v.compat) {
+        Compat.SIN_PROBAR -> stringResource(R.string.as_nota_sin_probar, v.webos ?: 0, v.sdk)
+        Compat.BETA -> stringResource(R.string.as_nota_beta, v.sdk)
+        else -> stringResource(R.string.as_nota_ilegible, CompatWebos.WEBOS_MINIMO)
+    },
+    Modifier.fillMaxWidth().background(Aspecto.paleta.bloque, RoundedCornerShape(14.dp)).padding(14.dp), style = MaterialTheme.typography.bodyMedium, color = Aspecto.paleta.suave)
 
 /** Al acabar, en los dos caminos: mientras Key Server está encendido, cualquiera de la red puede pedir la llave cifrada. */
 @Composable
@@ -278,8 +293,12 @@ fun PantallaFallo(m: Modelo, fallo: Fallo, detalle: String) {
         Fallo.HUELLA -> Triple(R.string.as_fallo_huella_titulo, R.string.as_fallo_huella_texto, R.string.as_fallo_huella_boton)
         Fallo.ENVIO -> Triple(R.string.as_fallo_envio_titulo, R.string.as_fallo_envio_texto, R.string.as_fallo_envio_boton)
         Fallo.RECHAZADA -> Triple(R.string.as_fallo_rechazada_titulo, R.string.as_fallo_rechazada_texto, R.string.as_fallo_rechazada_boton)
+        Fallo.TELE_ANTIGUA -> Triple(R.string.as_fallo_antigua_titulo, R.string.as_fallo_antigua_texto, R.string.as_fallo_antigua_boton)
+        Fallo.SIN_VERSION -> Triple(R.string.as_fallo_sin_version_titulo, R.string.as_fallo_sin_version_texto, R.string.as_fallo_antigua_boton)
     }
-    Pagina(stringResource(titulo), stringResource(texto), { DibujoFallo(fallo, it) }, if (detalle.isBlank()) null else { { Detalle(detalle) } }) { BotonFuerte(stringResource(boton)) { m.arregla(fallo) } }
+    // En TELE_ANTIGUA el detalle es solo el número de versión, ya validado: va dentro del texto, no en el desplegable
+    val antigua = fallo == Fallo.TELE_ANTIGUA
+    Pagina(stringResource(titulo), if (antigua) stringResource(texto, detalle) else stringResource(texto), { DibujoFallo(fallo, it) }, if (detalle.isBlank() || antigua) null else { { Detalle(detalle) } }) { BotonFuerte(stringResource(boton)) { m.arregla(fallo) } }
 }
 
 @Composable

@@ -1,7 +1,7 @@
 // Puerta de la red de casa para el teléfono. Cerrada salvo que la actives en la tele.
 // Solo sirve la web del móvil y una parte de la API, siempre con un teléfono emparejado.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
-const WEB = { '/': ['index.html', 'text/html; charset=utf-8'], '/movil.js': ['movil.js', 'text/javascript; charset=utf-8'], '/idiomas.js': ['idiomas.js', 'text/javascript; charset=utf-8'], '/movil.css': ['movil.css', 'text/css; charset=utf-8'], '/icono.png': ['icono.png', 'image/png'], '/manifest.json': ['manifest.json', 'application/manifest+json'] };
+const WEB = { '/': ['index.html', 'text/html; charset=utf-8'], '/movil.js': ['movil.js', 'text/javascript; charset=utf-8'], '/idiomas.js': ['idiomas.js', 'text/javascript; charset=utf-8'], '/relevancia.js': ['relevancia.js', 'text/javascript; charset=utf-8'], '/movil.css': ['movil.css', 'text/css; charset=utf-8'], '/icono.png': ['icono.png', 'image/png'], '/manifest.json': ['manifest.json', 'application/manifest+json'] };
 const DEL_TELEFONO = new Set(['GET estado', 'GET catalogo', 'GET app', 'GET novedades', 'GET repos', 'GET copia', 'GET historial', 'POST instalar', 'POST desinstalar', 'POST abrir', 'POST cancelar', 'POST refrescar', 'POST repo', 'POST restaurar', 'POST olvidar', 'POST marca', 'POST volver', 'POST categoria', 'POST ipk/enlace']);
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 const propias = () => Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal);
@@ -11,7 +11,7 @@ function direccion() {
   return l.find((a) => /^192\.168\./.test(a)) || l.find((a) => /^10\./.test(a)) || l.find((a) => /^172\.(1[6-9]|2\d|3[01])\./.test(a)) || '';
 }
 module.exports = function crea({ api, cuerpo, recibeIpk, pareja, carpeta, puertoBase, escuchaEn, direccionFija }) {
-  let servidor = null, puerto = 0;
+  let servidor = null, puerto = 0; const conexiones = new Set();
   async function atiende(q, r) {
     r.setHeader('X-Content-Type-Options', 'nosniff'); r.setHeader('Referrer-Policy', 'no-referrer'); r.setHeader('Content-Security-Policy', CSP);
     const manda = (c, o) => { if (r.headersSent || r.destroyed) return; r.statusCode = c; r.setHeader('Content-Type', 'application/json; charset=utf-8'); r.setHeader('Cache-Control', 'no-store'); if (c === 413) r.setHeader('Connection', 'close'); r.end(JSON.stringify(o)); };
@@ -21,7 +21,7 @@ module.exports = function crea({ api, cuerpo, recibeIpk, pareja, carpeta, puerto
       let u; try { u = new URL('http://x' + q.url); } catch (e) { return manda(400, { error: 'Petición ilegible' }); }
       if (!u.pathname.startsWith('/api/')) {
         const w = Object.prototype.hasOwnProperty.call(WEB, u.pathname) ? WEB[u.pathname] : null;
-        let b; try { if (q.method !== 'GET' || !w) throw 0; const f = path.join(carpeta, w[0]); b = fs.readFileSync(w[0] === 'idiomas.js' && !fs.existsSync(f) ? path.join(carpeta, '../../comun/idiomas.js') : f); } catch (e) { r.statusCode = 404; return r.end('No encontrado'); }
+        let b; try { if (q.method !== 'GET' || !w) throw 0; const f = path.join(carpeta, w[0]); b = fs.readFileSync(/^(idiomas|relevancia)\.js$/.test(w[0]) && !fs.existsSync(f) ? path.join(carpeta, '../../comun', w[0]) : f); } catch (e) { r.statusCode = 404; return r.end('No encontrado'); }
         r.setHeader('Content-Type', w[1]); r.setHeader('Cache-Control', 'no-cache'); return r.end(b);
       }
       const clave = q.method + ' ' + u.pathname.slice(5), origen = q.headers.origin;
@@ -47,12 +47,13 @@ module.exports = function crea({ api, cuerpo, recibeIpk, pareja, carpeta, puerto
       const prueba = (p) => {
         const s = http.createServer(atiende);
         s.headersTimeout = 10000; s.requestTimeout = 15 * 60000; s.maxConnections = 40;
+        s.on('connection', (k) => { conexiones.add(k); k.on('close', () => conexiones.delete(k)); });
         s.on('error', (e) => (e.code === 'EADDRINUSE' && p < puertoBase + 9 ? prueba(p + 1) : no(e)));
         s.listen(p, escuchaEn, () => { servidor = s; puerto = s.address().port; si(puerto); });
       };
       prueba(puertoBase);
     })),
-    cierra() { if (servidor) { servidor.close(); servidor.closeAllConnections(); servidor = null; puerto = 0; } },
+    cierra() { if (servidor) { servidor.close(); for (const k of conexiones) k.destroy(); conexiones.clear(); /* closeAllConnections() no existe antes de Node 18.2: sin esto, una conexión abierta seguiría sirviendo con la puerta «cerrada» */ servidor = null; puerto = 0; } },
     url: () => { const d = direccionFija || direccion(); return servidor && d ? 'http://' + d + ':' + puerto + '/' : ''; }
   };
 };

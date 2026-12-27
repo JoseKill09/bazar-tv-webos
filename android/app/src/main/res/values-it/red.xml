@@ -14,6 +14,7 @@
     <string name="red_ya_en_marcha">Questa app ha già un’attività in corso.</string>
     <string name="red_tienda_actualizando">Bazar TV si sta aggiornando. Aspetta che finisca.</string>
     <string name="red_ya_no_esta">Questa versione non è più nel catalogo.</string>
+    <string name="red_tele_antigua">Bazar TV non è stata aggiornata: non esiste una versione per il webOS di questa TV.</string>
     <string name="red_solo_propia">Bazar TV si aggiorna solo dal proprio repository.</string>
     <string name="red_ya_tienes">Hai già questa versione di Bazar TV.</string>
     <string name="red_root">Questa app richiede il root e la TV non ce l’ha: potrebbe non funzionare.</string>

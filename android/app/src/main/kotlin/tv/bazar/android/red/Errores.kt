@@ -11,7 +11,7 @@ internal class Mensajes(private val t: Textos) {
     // Los textos exactos de service.js, movil.js y emparejar.js; se busca por el principio
     private val reglas = listOf(
         Regla("Ya hay una tarea en marcha", R.string.red_ya_en_marcha), Regla("Bazar TV se está actualizando", R.string.red_tienda_actualizando),
-        Regla("Esa versión ya no está", R.string.red_ya_no_esta), Regla("Bazar TV solo se actualiza", R.string.red_solo_propia), Regla("Ya tienes esta versión", R.string.red_ya_tienes),
+        Regla("Esa versión ya no está", R.string.red_ya_no_esta), Regla("Bazar TV solo se actualiza", R.string.red_solo_propia), Regla("Esta tele tiene webOS", R.string.red_tele_antigua), Regla("Ya tienes esta versión", R.string.red_ya_tienes),
         Regla("Esta versión viene de otro", R.string.red_origen, Tipo.ORIGEN), Regla("Esta app necesita root", R.string.red_root), Regla("Esta app pide root", R.string.red_root), Regla("No es compatible", R.string.red_incompatible),
         Regla("Falta confirmar", R.string.red_huella, Tipo.SIN_HUELLA), Regla("No queda espacio suficiente", R.string.red_sin_sitio),
         Regla("No hay espacio en la tele", R.string.red_sin_sitio_instalar), Regla("App no encontrada", R.string.red_no_encontrada),

@@ -7,7 +7,7 @@ RAIZ = Path(__file__).resolve().parents[1]; FUENTE = RAIZ / "fuente"
 sys.path.insert(0, str(Path(__file__).parent))
 import empaquetar_ipk, firmar
 APP, SERVICIO = "tv.bazar.app", "tv.bazar.app.service"
-SOLO_SERVICIO = {"service.js", "catalogo.js", "ipk.js", "repos.js", "tele.js", "novedades.js", "package.json", "services.json", "mis-repos.js", "categorias.js", "categorias.json", "emparejar.js", "movil.js", "manual.js", "web"}
+SOLO_SERVICIO = {"service.js", "catalogo.js", "ipk.js", "repos.js", "tele.js", "novedades.js", "package.json", "services.json", "mis-repos.js", "categorias.js", "categorias.json", "emparejar.js", "movil.js", "manual.js", "red.js", "disco.js", "web"}
 
 def error(m): sys.exit("ERROR: " + m)
 def oculto(_, nombres): return [n for n in nombres if n.startswith(".") or n == "__pycache__" or n.endswith(("~", ".md", ".map"))]

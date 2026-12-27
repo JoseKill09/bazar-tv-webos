@@ -14,6 +14,7 @@ main() {
   PROTO="--proto =https --proto-redir =https"; [ -z "${BAZAR_REPO:-}" ] || PROTO=""
   # Random names on the TV, so that another app cannot guess them and swap the file between the check and the install
   N=$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n'); [ ${#N} = 16 ] || fail "No random numbers available." "No hay números aleatorios disponibles."
+  CANAL=
   RIPK=/media/developer/temp/bazar-$N.ipk; RLOG=/media/developer/temp/bazar-$N.log; SENT=
 
   for c in curl ssh ssh-keygen; do
@@ -49,16 +50,24 @@ main() {
     { [ -z "${TV_PASSPHRASE:-}" ] && [ "$n" -lt 5 ]; } || exit 1
   done
 
-  # 3. Latest release, checked against its published SHA-256
+  # 3. The TV's webOS version, read before downloading or sending anything
+  SDK=$(tv -tt 'luna-send-pub -n 1 -w 8000 luna://com.webos.service.tv.systemproperty/getSystemInfo "{\"keys\":[\"sdkVersion\"]}"' </dev/null 2>/dev/null | tr -d '\r' | sed -n 's/.*"sdkVersion": *"\([^"]*\)".*/\1/p' | head -n 1)
+  check_webos
+
+  # 4. Latest release, checked against its published SHA-256
   say "Downloading Bazar TV..." "Descargando Bazar TV..."
-  curl -fsSL $PROTO -m 60 -o "$T/r.json" "$REPO" || fail "GitHub could not be reached." "No se pudo conectar con GitHub."
+  [ -z "$CANAL" ] || REPO="${REPO%r.json}r-$CANAL.json"  # each TV gets only its own Bazar TV: webos4 or webos5 have their own index
+  CODE=$(curl -sSL $PROTO -m 60 -o "$T/r.json" -w '%{http_code}' "$REPO") || CODE=000
+  [ "$CODE" != 404 ] || fail "There is no version of Bazar TV for this TV yet, so nothing was installed. The Android app in \"Phone only\" mode can install apps from your phone." \
+    "Todavía no hay una versión de Bazar TV para esta tele, así que no se ha instalado nada. La app de Android en modo «Solo el móvil» puede instalar apps desde el móvil."
+  [ "$CODE" = 200 ] || fail "GitHub could not be reached." "No se pudo conectar con GitHub."
   URL=$(sed -n 's/.*"ipkUrl": *"\([^"]*\)".*/\1/p' "$T/r.json" | head -n 1)
   SHA=$(sed -n 's/.*"sha256": *"\([0-9a-f]*\)".*/\1/p' "$T/r.json" | head -n 1)
   curl -fsSL $PROTO -m 300 -o "$T/bazar.ipk" "$URL" || fail "The download failed." "Falló la descarga."
   if command -v sha256sum >/dev/null 2>&1; then REAL=$(sha256sum "$T/bazar.ipk"); else REAL=$(shasum -a 256 "$T/bazar.ipk"); fi
   { [ -n "$SHA" ] && [ "${REAL%% *}" = "$SHA" ]; } || fail "The downloaded file does not match its checksum. Not installed." "El archivo descargado no coincide con su huella. No se ha instalado."
 
-  # 4. Send, install and open
+  # 5. Send, install and open
   say "Installing on the TV..." "Instalando en la tele..."
   SENT=1
   tv -T "cat > $RIPK; sha256sum $RIPK" < "$T/bazar.ipk" >"$T/sent" 2>"$T/err"
@@ -75,6 +84,32 @@ fin() { # whatever happens: remove what we left on the TV (if anything) and ever
   rm -rf "$T"
 }
 
+webos_name() { # internal number (sdkVersion) -> webOS name; the only place to change if the correspondence is corrected
+  case $1 in 7) echo 22 ;; 8) echo 23 ;; 9) echo 24 ;; 10) echo 25 ;; 11) echo 26 ;; esac
+}
+check_webos() { # $SDK comes from the TV: only a strict number pattern is ever compared or printed
+  if printf '%s\n' "$SDK" | grep -Eq '^[0-9]{1,3}(\.[0-9]{1,3}){0,3}$'; then
+    M=${SDK%%.*}; while [ "${M#0}" != "$M" ]; do M=${M#0}; done; M=${M:-0}
+  else M=0; fi
+  if [ "$M" -eq 0 ]; then
+    say "Could not read the webOS version of the TV. Continuing; Bazar TV needs webOS 22 or later." \
+        "No se pudo leer la versión de webOS de la tele. Se continúa; Bazar TV necesita webOS 22 o posterior."
+  elif [ "$M" -le 3 ]; then
+    fail "This TV has webOS 3 or older (internal version $SDK). Bazar TV cannot be installed on it, so nothing was installed. The Android app in \"Phone only\" mode can install apps from your phone." \
+         "Esta tele tiene webOS 3 o anterior (versión interna $SDK). Bazar TV no se puede instalar en ella, así que no se ha instalado nada. La app de Android en modo «Solo el móvil» puede instalar apps desde el móvil."
+  elif [ "$M" -eq 4 ]; then
+    CANAL=webos4
+    say "This TV has webOS 4 (internal version $SDK). For webOS 4 there is a beta version of Bazar TV, made by a user: it can have faults." \
+        "Esta tele tiene webOS 4 (versión interna $SDK). Para webOS 4 hay una versión beta de Bazar TV, hecha por un usuario: puede tener fallos."
+  elif [ "$M" -le 6 ]; then
+    CANAL=webos5
+    say "This TV has webOS 5 or 6 (internal version $SDK)." "Esta tele tiene webOS 5 o 6 (versión interna $SDK)."
+  elif [ "$M" -le 10 ]; then
+    W=$(webos_name "$M")
+    say "This TV has webOS $W (internal version $SDK). Bazar TV is compatible with it, but it has not been tested yet on a real TV with that version." \
+        "Esta tele tiene webOS $W (versión interna $SDK). Bazar TV es compatible, pero aún no se ha probado en una tele de verdad con esa versión."
+  fi
+}
 say() { if [ -n "$ES" ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
 fail() { say "$1" "$2" >&2; exit 1; }
 ask() { # the script itself arrives on standard input, so questions use the terminal

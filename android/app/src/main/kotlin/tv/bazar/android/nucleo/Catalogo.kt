@@ -17,7 +17,7 @@ internal object Catalogo {
     const val MAX_ENLACE = 2000
     fun corto(s: String): String = MessageDigest.getInstance("SHA-1").digest(s.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }.take(12)
 
-    private fun segura(u: Url) = u.esquema == "https" || (local && u.esquema == "http" && u.hostname == "127.0.0.1")
+    private fun segura(u: Url) = (u.esquema == "https" || (local && u.esquema == "http" && u.hostname == "127.0.0.1")) && !(Destinos.privada(u.hostname) && !(local && u.hostname == "127.0.0.1")) // ni IPs de casa, de loopback ni reservadas: los nombres se comprueban al conectar (Destinos.Sockets)
     /** Dirección absoluta y segura, o vacía. Admite imágenes incrustadas. */
     fun enlace(v: Any?, base: String? = null): String {
         if (v !is String || v.isEmpty()) return ""

@@ -81,7 +81,7 @@ with sync_playwright() as pw:
                 i = tarfile.TarInfo(nombre); i.size = len(datos); tf.addfile(i, io.BytesIO(datos))
             return b.getvalue()
         out = b"!<arch>\n"
-        for n, d in (("debian-binary", b"2.0\n"), ("control.tar.gz", tgz("control", f"Package: {ident}\nVersion: 1.0.0\n".encode())), ("data.tar.gz", tgz("x", b"x" * 1000))):
+        for n, d in (("debian-binary", b"2.0\n"), ("control.tar.gz", tgz("control", f"Package: {ident}\nVersion: 1.0.0\n".encode())), ("data.tar.gz", tgz(f"usr/palm/applications/{ident}/appinfo.json", json.dumps({"id": ident, "version": "1.0.0", "type": "web", "main": "index.html", "title": ident}).encode()))):
             out += f"{n:<16}{0:<12}{0:<6}{0:<6}{'100644':<8}{len(d):<10}`\n".encode() + d + (b"\n" if len(d) % 2 else b"")
         return out
     p.click("#menu button:has-text('IPK')"); p.wait_for_selector("input[type=file]"); revisa(p, "ipk")

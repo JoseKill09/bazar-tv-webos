@@ -7,6 +7,7 @@ const B = entrada('buena-1.0.0').id;
 const par = () => { const k = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' }); return { priv: k.privateKey, pub: k.publicKey.export({ type: 'spki', format: 'der' }).toString('base64') }; };
 const K1 = par(), K2 = par(), AJENA = par();
 process.env.BAZAR_LLAVES = JSON.stringify([K1.pub, K2.pub]);
+const firmarCanal = (version, sha, canal, k = K1) => crypto.sign('sha256', Buffer.from('tv.bazar.app\n' + version + '\n' + sha + (canal ? '\n' + canal : '')), { key: k.priv, dsaEncoding: 'der' }).toString('base64');
 const firmar = (version, sha, k = K1, id = 'tv.bazar.app') => crypto.sign('sha256', Buffer.from(id + '\n' + version + '\n' + sha), { key: k.priv, dsaEncoding: 'der' }).toString('base64');
 
 test('categorías: tu corrección manda, luego la lista, el repositorio y las reglas; con empate, «otras»', () => {
@@ -182,7 +183,10 @@ test('GitHub: del repositorio a sus .ipk, sin salir a internet', async () => {
 function ipkTienda() {
   const zlib = require('zlib'), m = (n, d) => Buffer.concat([Buffer.from(n.padEnd(16) + '0'.padEnd(12) + '0'.padEnd(6) + '0'.padEnd(6) + '100644'.padEnd(8) + String(d.length).padEnd(10) + '`\n'), d, Buffer.alloc(d.length % 2)]);
   const texto = Buffer.from('Package: tv.bazar.app\nVersion: 99.0.0\n'), cab = Buffer.alloc(512); cab.write('control'); cab.write(texto.length.toString(8).padStart(11, '0') + '\0', 124); cab[156] = 48;
-  return Buffer.concat([Buffer.from('!<arch>\n'), m('debian-binary', Buffer.from('2.0\n')), m('control.tar.gz', zlib.gzipSync(Buffer.concat([cab, texto, Buffer.alloc(512 - texto.length)]))), m('data.tar.gz', zlib.gzipSync(Buffer.alloc(1024)))]);
+  // data.tar.gz con el appinfo.json de la app: sin él, ipk.coincide() rechaza el paquete (la ficha tiene que existir y coincidir)
+  const ficha = Buffer.from(JSON.stringify({ id: 'tv.bazar.app' })), ch = Buffer.alloc(512); ch.write('usr/palm/applications/tv.bazar.app/appinfo.json'); ch.write(ficha.length.toString(8).padStart(11, '0') + '\0', 124); ch[156] = 48;
+  const datos = Buffer.concat([ch, ficha, Buffer.alloc(512 - ficha.length), Buffer.alloc(1024)]);
+  return Buffer.concat([Buffer.from('!<arch>\n'), m('debian-binary', Buffer.from('2.0\n')), m('control.tar.gz', zlib.gzipSync(Buffer.concat([cab, texto, Buffer.alloc(512 - texto.length)]))), m('data.tar.gz', zlib.gzipSync(datos))]);
 }
 caso('la tienda solo se actualiza desde su repositorio, con huella y hacia delante', async (w, inicia) => {
   const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
@@ -223,6 +227,37 @@ caso('la actualización de la propia tienda no se anula por root (sin root en la
   const n = (await S.post('propia')).d; A.equal(n.hay, true); A.equal((await S.get('estado')).actualizables, 1);
   const r = await S.post('instalar', { id: 'tv.bazar.app' }); A.equal(r.codigo, 200, JSON.stringify(r.d));
   A.equal((await S.fin(r.d.tarea)).estado, 'hecho');
+});
+caso('T6 canal: cada tele solo acepta la firma de su canal (ofrecer e instalar), y la moderna de la 1.0 sigue valiendo', async (w, inicia) => {
+  const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');
+  const yo = (version, firma) => ({ packages: [{ id: 'tv.bazar.app', title: 'Bazar TV', requirements: { webosRelease: '>=4.0' }, manifest: { id: 'tv.bazar.app', version, ipkUrl: '/yo.ipk', ipkSize: ipk.length, rootRequired: false, ipkHash: { sha256: sha }, firma } }] });
+  w.rutas['/yo.ipk'] = ipk;
+  const prueba = async (canal, firma, hay, que) => {
+    w.rutas['/mio.json'] = yo('99.0.0', firma); const S = await inicia(['/mio.json'], { env: { BAZAR_PROPIO: w.url + '/mio.json', BAZAR_CANAL: canal } });
+    A.equal((await S.post('propia')).d.hay, hay, 'ofrece: ' + que); A.equal((await S.get('estado')).actualizables, hay ? 1 : 0, 'actualizables: ' + que);
+    const r = await S.post('instalar', { id: 'tv.bazar.app' }); A.equal(r.codigo === 200, hay, 'instala: ' + que + ' ' + JSON.stringify(r.d));
+  };
+  await prueba('', firmarCanal('99.0.0', sha, ''), true, 'moderno con firma moderna (tres líneas, igual que la 1.0)');
+  await prueba('', firmarCanal('99.0.0', sha, 'webos4'), false, 'moderno con firma de webos4');
+  await prueba('', firmarCanal('99.0.0', sha, 'webos5'), false, 'moderno con firma de webos5');
+  await prueba('webos4', firmarCanal('99.0.0', sha, 'webos4'), true, 'webos4 con su firma');
+  await prueba('webos4', firmarCanal('99.0.0', sha, ''), false, 'webos4 con la firma moderna');
+  await prueba('webos4', firmarCanal('99.0.0', sha, 'webos5'), false, 'webos4 con la firma de webos5');
+  await prueba('webos5', firmarCanal('99.0.0', sha, 'webos5'), true, 'webos5 con su firma');
+  await prueba('webos5', firmarCanal('99.0.0', sha, 'webos4'), false, 'webos5 con la firma de webos4');
+  const C = require(path.join(RAIZ, 'servicio/catalogo')), R = require(path.join(RAIZ, 'servicio/repos'));
+  A.equal(R.CANAL, '', 'el moderno lleva el canal vacío'); A.equal(R.PROPIO, 'https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/r.json');
+  A.equal(C.firmaValida(false, 'tv.bazar.app', '1.0.0', sha, firmarCanal('1.0.0', sha, 'webos4'), "webos4;x"), false, 'canal con caracteres raros');
+  A.ok(/^const CANAL = '';$/m.test(fs.readFileSync(path.join(RAIZ, 'servicio/repos.js'), 'utf8')), 'repos.js tiene la línea exacta');
+});
+caso('T6 índice propio: un 404 no es un error ni deja actualización (en otro repositorio sí lo es)', async (w, inicia) => {
+  w.rutas['/otro.json'] = { packages: [entrada('buena-1.0.0')] };
+  const S = await inicia(['/no-existe.json', '/otro.json'], { env: { BAZAR_PROPIO: w.url + '/no-existe.json' } });
+  const r = (await S.get('repos')).repos, p = r.find((x) => x.url === w.url + '/no-existe.json');
+  A.deepEqual([p.estado.ok, p.estado.error], [true, undefined], 'sin error que enseñar'); A.equal(p.estado.n, 0);
+  A.equal((await S.post('propia')).d.hay, false); A.equal((await S.get('estado')).actualizables, 0);
+  const o = r.find((x) => x.url === w.url + '/otro.json'); A.equal(o.estado.ok, true);
+  w.rutas['/otro.json'] = (q, rs) => { rs.statusCode = 404; rs.end(); }; await S.refresca(); A.equal((await S.get('repos')).repos.find((x) => x.url === w.url + '/otro.json').estado.ok, false, 'un 404 de otro repositorio sigue siendo un error');
 });
 caso('firma: la tienda solo se ofrece y se instala con firma válida de alguna llave, y con versión mayor', async (w, inicia) => {
   const ipk = ipkTienda(), sha = crypto.createHash('sha256').update(ipk).digest('hex');

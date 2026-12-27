@@ -118,4 +118,12 @@
     <string name="as_fallo_rechazada_titulo">La tele no lo ha aceptado</string>
     <string name="as_fallo_rechazada_texto">Libera espacio en la tele y reiníciala. Luego enciende otra vez Key Server.</string>
     <string name="as_fallo_rechazada_boton">Ya está, seguir</string>
+    <string name="as_fallo_antigua_titulo">Esta tele es demasiado antigua para Bazar TV</string>
+    <string name="as_fallo_antigua_texto">Bazar TV necesita webOS 4 o posterior, y esta tele tiene webOS 3 o anterior (versión interna %1$s). No se ha instalado nada en la tele. El modo «Solo el móvil» no instala nada en la tele, pero no está probado en teles tan antiguas.</string>
+    <string name="as_fallo_antigua_boton">Usar solo el móvil</string>
+    <string name="as_nota_sin_probar">Esta tele tiene webOS %1$d (versión interna %2$s). Bazar TV es compatible, pero aún no se ha probado en una tele de verdad con esa versión.</string>
+    <string name="as_nota_beta">Esta tele tiene webOS 4 (versión interna %1$s). Para ella Bazar TV es una versión beta aparte y puede fallar. Se continúa.</string>
+    <string name="as_fallo_sin_version_titulo">Aún no hay Bazar TV para tu tele</string>
+    <string name="as_fallo_sin_version_texto">Todavía no se ha publicado una versión de Bazar TV para esta tele. No se ha instalado nada en la tele. Mientras tanto puedes usar el modo «Solo el móvil».</string>
+    <string name="as_nota_ilegible">No se pudo leer la versión de webOS de la tele. Se continúa; Bazar TV necesita webOS %1$d o posterior.</string>
 </resources>
