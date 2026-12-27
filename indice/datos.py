@@ -382,7 +382,8 @@ def lee_github(proyectos):
             fallidos |= {n.lower() for n in nombres}
             continue
         if i:
-            pausa(1)  # GitHub corta las ráfagas aunque quede cupo
+            pausa(max(1, tardo))  # GitHub corta las ráfagas aunque quede cupo: se descansa lo mismo que tardó en responder
+        t = time.monotonic()
         try:
             res = lote(nombres)
         except Limite as e:
@@ -394,6 +395,8 @@ def lee_github(proyectos):
             print("AVISO: lote sin datos:", type(e).__name__, e)
             fallidos |= {n.lower() for n in nombres}
             continue
+        finally:
+            tardo = min(10, time.monotonic() - t)
         for n, x in res.items():
             d = nodo(x)
             if not d:

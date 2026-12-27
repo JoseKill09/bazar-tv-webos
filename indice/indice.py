@@ -13,13 +13,15 @@ Una app solo entra con la aprobación de quien mantiene el proyecto, que busca y
 mientras no cambien ni el proyecto de GitHub (por su número interno, no por el nombre) ni el identificador de la app.
 Usa GH_TOKEN y GITHUB_REPOSITORY del entorno. La <carpeta> es la rama «index».
 """
-import hashlib, io, json, os, re, sys, tarfile, urllib.error, urllib.parse, urllib.request
+import hashlib, io, json, os, re, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 APPS, RECHAZADOS = AQUI / "apps.json", AQUI / "rechazados.json"
 MAX_IPK = 300_000_000
+LOTE, CONC, MAX_SEG, MAX_SUELTAS = 25, 4, 480, 100  # proyectos por consulta; descargas a la vez; segundos para empezar descargas; consultas sueltas por pasada
 ID = re.compile(r"[a-z0-9][a-z0-9.+-]{1,127}", re.I)
 PROYECTO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
 FUERA = "no-bazar-tv"  # con esta etiqueta en su proyecto, un autor queda fuera sin pedírselo a nadie
@@ -30,6 +32,10 @@ CATEGORIAS = {"streaming": ("Streaming", "Streaming"), "multimedia": ("Multimedi
 
 class Fallo(Exception):
     pass
+
+
+class Pendiente(Exception):
+    """No se ha podido mirar en esta pasada (corte, límite o falta de tiempo): no dice nada malo del proyecto."""
 
 
 def pide(url, tope=20_000_000):
@@ -119,23 +125,76 @@ def elige(archivos, patron=""):
     return sorted(l, key=peso)[0]
 
 
-def mira(proyecto, patron="", previa=None, preferida=""):
-    """Lo que publica hoy un proyecto. Si el archivo no ha cambiado se aprovecha lo que ya se sabía."""
+def pieza(alias, proyecto):
+    o, n = proyecto.split("/")
+    return (f"{alias}: repository(owner: {json.dumps(o)}, name: {json.dumps(n)}) {{ databaseId nameWithOwner url description isArchived isDisabled "
+            "stargazerCount createdAt licenseInfo { spdxId } defaultBranchRef { name } repositoryTopics(first: 30) { nodes { topic { name } } } "
+            "latestRelease { publishedAt releaseAssets(first: 100) { pageInfo { hasNextPage } nodes { name size digest updatedAt downloadUrl } } } }")
+
+
+def como_rest(n):
+    """Un proyecto leído en lote, con la misma forma que las dos consultas sueltas; None si falta algo y hay que preguntar por él aparte."""
+    try:
+        v = n["latestRelease"]
+        if v["releaseAssets"]["pageInfo"]["hasNextPage"] or not n["databaseId"]:
+            return None
+        return ({"archived": n["isArchived"], "disabled": n["isDisabled"], "topics": [t["topic"]["name"] for t in n["repositoryTopics"]["nodes"]],
+                 "full_name": n["nameWithOwner"], "id": n["databaseId"], "html_url": n["url"], "description": n["description"],
+                 "license": {"spdx_id": (n["licenseInfo"] or {}).get("spdxId")}, "stargazers_count": n["stargazerCount"], "created_at": n["createdAt"],
+                 "default_branch": n["defaultBranchRef"]["name"]},
+                {"published_at": v["publishedAt"], "assets": [{"name": a["name"], "size": a["size"], "digest": a["digest"], "updated_at": a["updatedAt"],
+                                                               "browser_download_url": a["downloadUrl"]} for a in v["releaseAssets"]["nodes"]]})
+    except (KeyError, TypeError):
+        return None
+
+
+def lee_lotes(proyectos):
+    """-> {proyecto: (proyecto, versión) | Pendiente | None}. Muchos proyectos por consulta: de uno en uno se agota el cupo de GitHub.
+    None = GitHub no lo ha dado completo (borrado, sin versiones...): se pregunta por él aparte para saber el motivo."""
+    import datos  # la conexión por lotes, con sus esperas, vive allí
+    datos.PACIENCIA[0] = min(datos.PACIENCIA[0], 180)
+    sal, corte = {}, None
+    for i in range(0, len(proyectos), LOTE):
+        grupo = proyectos[i:i + LOTE]
+        if corte:
+            sal.update({p: corte for p in grupo})
+            continue
+        t = time.monotonic()
+        try:
+            d = datos.ejecuta("query { " + " ".join(pieza(f"p{j}", p) for j, p in enumerate(grupo)) + " }")
+            sal.update({p: como_rest(d.get(f"p{j}")) for j, p in enumerate(grupo)})
+        except Exception as e:
+            fallo = Pendiente(f"GitHub no respondió: {type(e).__name__} {e}")
+            sal.update({p: fallo for p in grupo})
+            if type(e).__name__ == "Limite":
+                corte = fallo
+        datos.pausa(max(1, time.monotonic() - t))
+    return sal
+
+
+def mira(proyecto, patron="", previa=None, preferida="", leido=None, fin=None):
+    """Lo que publica hoy un proyecto. Si el archivo no ha cambiado se aprovecha lo que ya se sabía.
+    «leido»: lo que ya se leyó en lote. «fin»: a partir de esa hora no se empieza ninguna descarga."""
     if not PROYECTO.fullmatch(proyecto):
         raise Fallo("nombre de proyecto no válido")
-    r = pide(f"/repos/{proyecto}")
+    r = leido[0] if leido else pide(f"/repos/{proyecto}")
     if r["archived"] or r["disabled"]:
         raise Fallo("proyecto archivado")
     if FUERA in r.get("topics", []):
         raise Fallo("su autor no quiere que aparezca")
-    v = pide(f"/repos/{proyecto}/releases/latest")
+    v = leido[1] if leido else pide(f"/repos/{proyecto}/releases/latest")
     a = elige(v["assets"], patron)
     sha = (a.get("digest") or "").removeprefix("sha256:")
     base = {"proyecto": r["full_name"], "num": r["id"], "web": r["html_url"], "descripcion": (r["description"] or "")[:240],
             "licencia": (r["license"] or {}).get("spdx_id") or "", "estrellas": r["stargazers_count"], "creado": r["created_at"][:10],
-            "publicada": v["published_at"][:10], "ipk": a["browser_download_url"], "tam": a["size"], "sha": sha}
+            "publicada": v["published_at"][:10], "ipk": a["browser_download_url"], "tam": a["size"], "sha": sha, "subido": a.get("updated_at") or ""}
     if previa and sha and previa.get("sha") == sha:
         return {**previa, **base}, None
+    # GitHub no da la huella de los archivos antiguos: si son la misma dirección, tamaño y fecha de subida, es el que ya se leyó
+    if previa and not sha and previa.get("sha") and base["subido"] and all(previa.get(c) == base[c] for c in ("ipk", "tam", "subido")):
+        return {**previa, **base, "sha": previa["sha"]}, None
+    if fin and time.monotonic() > fin:
+        raise Pendiente("sin tiempo para descargarlo en esta pasada")
     b = pide(a["browser_download_url"], tope=MAX_IPK)
     real = hashlib.sha256(b).hexdigest()
     if sha and sha != real:
@@ -216,9 +275,28 @@ def construir(carpeta):
     for viejo in ("probados.json", "vistos.json"):  # de cuando la búsqueda se hacía aquí
         (destino / viejo).unlink(missing_ok=True)
     previas = lee(destino / "estado.json", {})
-    for proyecto, regla in sorted(lee(APPS, {}).items(), key=lambda t: t[0].lower()):
+    reglas = dict(sorted(lee(APPS, {}).items(), key=lambda t: t[0].lower()))
+    leidos = lee_lotes(list(reglas))
+    sueltas = [p for p in reglas if leidos[p] is None]
+    leidos.update({p: Pendiente("demasiadas consultas sueltas en esta pasada") for p in sueltas[MAX_SUELTAS:]})
+    fin = time.monotonic() + MAX_SEG
+
+    def uno(p):
         try:
-            x, icono = mira(proyecto, regla.get("archivo", ""), previas.get(proyecto), regla["id"])
+            if isinstance(leidos[p], Exception):
+                raise leidos[p]
+            return mira(p, reglas[p].get("archivo", ""), previas.get(p), reglas[p]["id"], leidos[p], fin)
+        except Exception as e:
+            return e
+    orden = sorted(reglas, key=lambda p: p not in previas)  # primero lo ya publicado; lo nuevo, con el tiempo que quede
+    with ThreadPoolExecutor(CONC) as ex:
+        hechos = dict(zip(orden, ex.map(uno, orden)))
+    pendientes = 0
+    for proyecto, regla in reglas.items():
+        try:
+            if isinstance(hechos[proyecto], Exception):
+                raise hechos[proyecto]
+            x, icono = hechos[proyecto]
             if x["num"] != regla["num"]:
                 raise Fallo("el proyecto ya no es el mismo que se aprobó")
             if x["id"] != regla["id"]:
@@ -229,6 +307,7 @@ def construir(carpeta):
             print("AVISO:", proyecto, "-", type(e).__name__, e)
             grave = isinstance(e, Fallo) or getattr(e, "code", 0) in (404, 451)
             if grave or proyecto not in previas:
+                pendientes += not grave
                 continue  # retirada o distinta de lo aprobado: fuera del índice
             x = previas[proyecto]  # un corte pasajero no la quita
         sale[proyecto] = x
@@ -241,9 +320,11 @@ def construir(carpeta):
         if (destino / "icons" / f"{x['id']}.png").exists():
             p["iconUri"] = man["iconUri"] = f"icons/{x['id']}.png"
         paquetes.append(p)
-    aprobadas = len(lee(APPS, {}))
-    if aprobadas and len(paquetes) < aprobadas / 2:
-        sys.exit(f"solo se han podido leer {len(paquetes)} de {aprobadas}: no se toca el índice publicado")
+    # Se compara con lo ya publicado: tras aprobar muchas de golpe, las nuevas pueden tardar varias pasadas en entrar
+    antes = [p for p in reglas if p in previas] or list(reglas)
+    quedan = sum(p in sale for p in antes)
+    if antes and quedan < len(antes) / 2:
+        sys.exit(f"solo se han podido leer {quedan} de {len(antes)}: no se toca el índice publicado")
     guarda(destino / "estado.json", sale)
     repo = {"paging": {"page": 1, "count": len(paquetes), "maxPage": 1, "itemsTotal": len(paquetes)}, "packages": paquetes}
     (destino / "apps.json").write_text(json.dumps(repo, ensure_ascii=False, indent=1) + "\n")
@@ -252,7 +333,7 @@ def construir(carpeta):
     for f in (destino / "icons").glob("*.png"):
         if f.stem not in vale:
             f.unlink()
-    print(datetime.now(timezone.utc).strftime("%Y-%m-%d"), len(paquetes), "apps de", aprobadas)
+    print(datetime.now(timezone.utc).strftime("%Y-%m-%d"), len(paquetes), "apps de", len(reglas), "· para la próxima pasada:", pendientes)
 
 
 def decisiones_validas(d, rechazos):
