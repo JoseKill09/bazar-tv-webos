@@ -30,7 +30,7 @@ class Limite(I.Fallo):
     espera = 0
 
 
-PACIENCIA = [480]  # segundos que se puede esperar en total, en toda la pasada, a que GitHub levante el límite
+PACIENCIA = [720]  # segundos que se puede esperar en total, en toda la pasada, a que GitHub levante el límite
 
 
 def pausa(s):
