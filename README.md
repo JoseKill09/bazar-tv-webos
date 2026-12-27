@@ -17,7 +17,7 @@
 Bazar TV gathers homebrew repositories for LG smart TVs into one catalogue you can browse with the remote or
 the pointer: install, update and remove IPK apps directly on the TV.
 
-- **One unified catalogue**: the webOS Homebrew repository plus about 200 author and community repositories, nearly 700 apps. It is the
+- **One unified catalogue**: more than 1,100 apps that authors and the community publish all over GitHub, in one list. It is the
   largest unified catalogue of unofficial apps for LG TVs that we could find (December 2026).
 - **It keeps itself current**: new apps and versions appear without installing a new Bazar TV.
 - **Bazar TV works without root.** You can install apps that need no root and also apps that ask for it; without root on your TV, those might not work.
@@ -31,7 +31,7 @@ Until now, unofficial apps for LG TVs were scattered over dozens of places. Now 
 
 | | Before | With Bazar TV |
 | --- | --- | --- |
-| **Find** | Search GitHub project by project, or add to Homebrew Channel the repositories that collect some of them | Nearly 700 apps from about 200 repositories in one catalogue, with categories, search and screenshots |
+| **Find** | Search GitHub project by project, or add to Homebrew Channel the repositories that collect some of them | More than 1,100 apps in one catalogue, with categories, search and screenshots |
 | **Install** | If the app was in none of those repositories, download its IPK and send it to the TV with another tool | One button on the TV, no computer |
 | **Update** | For those apps, visit each project to look for a new version and repeat the process | New versions of the apps you already have and the ones you install later, if they are in the catalogue |
 | **Discover** | Hear about a new app by chance | The catalogue grows by itself, and new apps appear on the home screen |
@@ -92,9 +92,7 @@ who already has Bazar TV, under **New since your last visit**, the next time the
 
 - **Bazar TV itself does not need root**, only LG's Developer Mode.
 - **Apps that do not need root** are the ones meant for a TV without it.
-- **Apps that need root can be installed too**, but if your TV has no root they might not work, or only in part. About 200 of the nearly 700 apps in the
-  catalogue ask for it (counted on 26 Dec 2026).
-- Bazar TV marks them and warns you before installing. The information comes from each repository, and some do not say whether their app needs root.
+- **Apps that need root can be installed too**, but if your TV has no root they might not work, or only in part. Bazar TV marks them and warns you before installing. The information comes from each repository, and some do not say whether their app needs root.
 - Bazar TV does not root your TV.
 
 ## Requirements
@@ -152,8 +150,8 @@ From then on Bazar TV offers its own updates.
 
 ## Good to know
 
-- The first time you open it you will see about 80 apps; the full catalogue, nearly 700, appears by itself when it finishes reading the
-  repositories (about 5 seconds on our TV, longer on a slow connection).
+- The first time you open it you will see about 80 apps; the full catalogue, more than 1,100, appears by itself when it finishes reading the
+  repositories (a few seconds, longer on a slow connection).
 - Apps come from third parties. Bazar TV checks that the file matches the published checksum,
   **not** what the app does. Community repositories are not reviewed; you can switch any of them off in Settings.
 - Removing Developer Mode, or letting it expire, removes sideloaded apps. That is how webOS works.

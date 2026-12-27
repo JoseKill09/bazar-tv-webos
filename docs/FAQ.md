@@ -29,8 +29,7 @@ Being a beta, it can have faults.
 **Do I need root?**
 Not for Bazar TV: LG's Developer Mode is enough. It depends on the app you want to install:
 - Apps that do not need root are the ones meant for a TV without it.
-- Apps that need root can be installed too, but if your TV has no root they might not work, or only in part. About 200 of the nearly 700 apps in the
-  catalogue ask for it (counted on 26 Dec 2026). Bazar TV marks them and asks you to confirm.
+- Apps that need root can be installed too, but if your TV has no root they might not work, or only in part. Bazar TV marks them and asks you to confirm.
 - Some repositories do not say whether their app needs root. In that case the app's page tells you so.
 
 What each repository declares about its apps is not a guarantee: Bazar TV cannot check it. If the TV itself is rooted, an app has far more
@@ -38,7 +37,7 @@ reach than it would otherwise. Bazar TV does not root your TV.
 
 **How did people install unofficial apps before, and what changes?**
 They were scattered over dozens of places: you searched GitHub project by project, or added to Homebrew Channel the repositories that
-collect some of them. Bazar TV brings about 200 repositories together in one catalogue on the TV, and offers new versions of the apps you
+collect some of them. Bazar TV brings the apps scattered all over GitHub together in one catalogue on the TV, and offers new versions of the apps you
 have that are in it. You can keep Homebrew Channel: both can be installed at the same time.
 
 **Who can see that I use Bazar TV?**
@@ -47,9 +46,9 @@ therefore shows your home IP address to them, as visiting any web page would. Ap
 authors' own servers or GitHub.
 
 **Why do I see so few apps the first time?**
-The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it reads
-the other repositories, about 200, and then the full catalogue available that day appears by itself, nearly 700 apps. On our TV it took about
-5 seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
+The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it loads
+the rest, and then the full catalogue appears by itself, more than 1,100 apps. It takes a few
+seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
 If it finishes and there are still few, check **Settings → Repositories** for errors.
 
 **My apps disappeared.**
@@ -80,13 +79,13 @@ Yes: **Settings → Repositories**, or the Repositories tab on the phone. It mus
 ## Basics
 
 **What is Bazar TV, and how is it different from other options?**
-It is one catalogue that merges the webOS Homebrew repository and about 200 author and community repositories (nearly 700 apps), with
+It is one catalogue that merges the webOS Homebrew repository with the apps that authors and the community publish all over GitHub (more than 1,100 apps), with
 install, update and remove from the TV remote, an Android phone or an iPhone, and Bazar TV itself needs no root. Other tools install one file or read one
 repository at a time. It is unofficial and has no relation with LG.
 
 **Is it the biggest catalogue?**
-It is the largest unified catalogue of unofficial apps for LG TVs that we could find (December 2026): nearly 700 apps, against 121 in
-Awesome webOS and 77 in webOS Homebrew (counted on 25 December 2026). Bazar TV includes the apps of those projects.
+It is the largest unified catalogue of unofficial apps for LG TVs that we could find (December 2026): more than 1,100 apps, against 124 in
+Awesome webOS and 77 in webOS Homebrew (counted on 27 December 2026). Bazar TV includes the apps of those projects.
 
 **Is it free? Are there ads? What does it collect?**
 It is free, open source (GPL-3.0) and has no ads, accounts or analytics. It only contacts the repositories, the sites that host the

@@ -129,9 +129,9 @@ Once Bazar TV is on the TV, you can turn **Key Server** off in the Developer Mod
 
 ### The first time you open it
 
-The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it reads
-the other repositories, about 200, and then the full catalogue available that day appears by itself, nearly 700 apps. On our TV it took about
-5 seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
+The first time you open it you will see only some of the apps, about 80. That is normal: it shows the webOS Homebrew ones first while it loads
+the rest, and then the full catalogue appears by itself, more than 1,100 apps. It takes a few
+seconds; with a slower connection it can take longer. The bottom of the screen says **Updating the catalogue…** until it finishes.
 
 ## 4. The Developer Mode session
 

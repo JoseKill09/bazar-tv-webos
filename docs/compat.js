@@ -1,6 +1,6 @@
 // Compatibility checker (solo en compatibility.html): everything runs in the page, nothing is sent anywhere
 (() => {
-  const sec = document.getElementById('versions'); if (!sec) return;
+  const sec = document.getElementById('comprobar'); if (!sec) return;
   const t = (en, es) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
   const box = document.createElement('form'); box.className = 'compat'; box.noValidate = true;
   box.innerHTML = `<h2>${t('Check your TV', 'Comprueba tu tele')}</h2>
@@ -9,7 +9,7 @@
       <div><label for="cm">${t('TV model (if you don’t know the version)', 'Modelo de la tele (si no sabes la versión)')}</label><input id="cm" autocomplete="off" autocapitalize="characters" maxlength="40" aria-describedby="cmh"><p id="cmh">${t('The full code, as on the label on the back', 'El código completo, como en la etiqueta de detrás')}</p></div>
     </div>
     <button class="btn">${t('Check', 'Comprobar')}</button><div class="res" role="status"></div>`;
-  sec.before(box);
+  sec.append(box);
   const res = box.querySelector('.res');
   const say = (kind, title, text) => { res.className = 'res ' + kind; res.innerHTML = `<strong>${title}</strong><p>${text}</p><p><a href="#tell">${t('Tried it on your TV? Tell us how it went', '¿Lo has probado en tu tele? Cuéntanos cómo te fue')}</a></p>`; };
   const where = t('Look in the TV’s settings, in the TV information section, for “webOS TV version”.', 'Mira en los ajustes de la tele, en el apartado de información del televisor, la «versión de webOS TV».');
@@ -37,6 +37,7 @@
     const a = box.querySelector('#cv').value.trim(), b = box.querySelector('#cm').value.trim();
     if (a) {
       const v = version(a);
+      if (typeof v === 'number' && v <= 26) document.dispatchEvent(new CustomEvent('tira', { detail: 't-v' + (v === 26 ? 26 : v >= 22 ? 22 : v >= 5 ? 5 : v === 4 ? 4 : 3) })); // abre también su franja del toldo
       if (v === 'firmware') return say('meh', t('That looks like the software version', 'Eso parece la versión del software'), t('It is a different number from the webOS version. ', 'Es un número distinto de la versión de webOS. ') + where);
       if (!v) return say('meh', t('We don’t recognise that version', 'No reconocemos esa versión'), where);
       if (v === 26) return say('yes', t('Compatible: webOS 26', 'Compatible: webOS 26'), t('Bazar TV works on this version. We have tested it on an LG 43NANO81, not on every model.', 'Bazar TV funciona en esta versión. La hemos probado en una LG 43NANO81, no en todos los modelos.'));
@@ -86,15 +87,15 @@
       const c = ps[p][r]; return RESULT.includes(r) && c && entero(c.n) && Array.isArray(c.modelos) && c.modelos.length >= 1 && c.modelos.length <= 40 && c.modelos.every(m => typeof m === 'string' && MODEL.test(m)); })); });
   }
   function show(d) {
-    const s = mk('section', null, null, 'votos'); s.id = 'opiniones'; s.setAttribute('aria-labelledby', 'opiniones-h');
+    const s = mk('section', null, null, 'votos container'); s.id = 'opiniones'; s.setAttribute('aria-labelledby', 'opiniones-h');
     const h = mk('h2'); h.id = 'opiniones-h'; h.append(...bi('What users report', 'Lo que cuentan los usuarios')); s.append(h);
-    const nota = mk('p'); nota.append(...bi('Reports from people who have tried it, reviewed by hand. They are not tests by us, and the table above only changes when we test.', 'Informes de personas que lo han probado, revisados a mano. No son pruebas nuestras, y la tabla de arriba solo cambia cuando probamos nosotros.')); s.append(nota);
+    const nota = mk('p'); nota.append(...bi('Reports from people who have tried it, reviewed by hand. They are not tests by us, and the versions above only change when we test.', 'Informes de personas que lo han probado, revisados a mano. No son pruebas nuestras, y lo de arriba solo cambia cuando probamos nosotros.')); s.append(nota);
     for (const k of ORDEN.filter(k => d.versiones[k])) {
       const ps = d.versiones[k], div = mk('div', null, null, 'ver'), t = mk('h4'), ul = mk('ul'); let n = 0;
       t.append(...(k === '4-' ? bi('webOS 4 or older', 'webOS 4 o anterior') : k === '?' ? bi('webOS version not stated', 'Versión de webOS sin indicar') : bi('webOS ' + k, 'webOS ' + k)));
       for (const p of PROBADO.filter(p => ps[p])) for (const r of RESULT.filter(r => ps[p][r])) {
         const c = ps[p][r], li = mk('li', null, null, r), b = mk('strong'); n += c.n;
-        b.append(...bi(RES_T[r][0], RES_T[r][1])); li.append(b, ' · ', ...bi(PRO_T[p][0], PRO_T[p][1]), `: ${c.n} (${c.modelos.join(', ')})`); ul.append(li);
+        b.append(...bi(RES_T[r][0], RES_T[r][1])); li.append(b, ', ', ...bi(PRO_T[p][0], PRO_T[p][1]), `: ${c.n} (${c.modelos.join(', ')})`); ul.append(li);
       }
       const q = mk('p'); q.append(...bi(`Tested by ${n} ${n === 1 ? 'user' : 'users'}`, `Probado por ${n} ${n === 1 ? 'usuario' : 'usuarios'}`));
       div.append(t, q, ul); s.append(div);
