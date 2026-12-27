@@ -5,11 +5,28 @@
     "num": 1508175393,
     "root": true
   },
+  "6ebeng/jackett-webos": {
+    "cat": "utility",
+    "id": "com.jackett.app",
+    "num": 1289333365,
+    "root": false
+  },
   "6ebeng/prowlarr-webos": {
     "cat": "utility",
     "id": "com.prowlarr.app",
     "num": 1283421472,
     "root": true
+  },
+  "6ebeng/torrserver-webos": {
+    "cat": "streaming",
+    "id": "com.torrserver.app",
+    "num": 1284410528,
+    "root": false
+  },
+  "ASIKURT23/asikurt23.github.io": {
+    "cat": "utility",
+    "id": "com.asikurt.webos.namaz",
+    "num": 1155251654
   },
   "AbbieDoobie/webos-crosshair": {
     "cat": "game",
@@ -22,15 +39,35 @@
     "id": "com.hasasneh.quran",
     "num": 1485544456
   },
+  "Alca13/free-iptv-for-lg": {
+    "cat": "streaming",
+    "id": "com.alcastudio.streamingflow.app",
+    "num": 1127413498
+  },
+  "Balazsmi/Stremio-LG-TV": {
+    "cat": "streaming",
+    "id": "org.balazs.stremio-wrapper",
+    "num": 1303851008
+  },
   "Bargus7777/GG-for-LG": {
     "cat": "streaming",
     "id": "com.alex.ggforlg",
     "num": 1209504979
   },
+  "Bigdazza18/glasshouse-hdmi-doctor": {
+    "cat": "utility",
+    "id": "com.tvweb.addon.hdmi-doctor",
+    "num": 1504459606
+  },
   "Brody730/TeleRetro": {
     "cat": "streaming",
     "id": "mx.teleretro",
     "num": 1506663993
+  },
+  "ByD4rking/reproductor-IPTV": {
+    "cat": "streaming",
+    "id": "com.flutter.app.reproductor-iptv",
+    "num": 1403360200
   },
   "ByteThis/webos-tapo-camera": {
     "cat": "utility",
@@ -53,6 +90,16 @@
     "id": "com.finesse.tv",
     "num": 1391865177,
     "root": false
+  },
+  "ComicoX/webzy": {
+    "cat": "homemedia",
+    "id": "io.github.comicox.webzy",
+    "num": 1477097471
+  },
+  "Corby7/nuvio-native-legacy": {
+    "cat": "streaming",
+    "id": "io.github.corby7.nuvio",
+    "num": 1356766538
   },
   "CraigJDuffy/lantern": {
     "cat": "homemedia",
@@ -80,6 +127,16 @@
     "id": "com.home.go2rtcviewer",
     "num": 1433558885
   },
+  "ElementumOrg/elementum-tv": {
+    "cat": "homemedia",
+    "id": "io.github.elementumorg.elementum",
+    "num": 1448135628
+  },
+  "FeiXie-Liam/fntv-webos": {
+    "cat": "homemedia",
+    "id": "org.fntv.webos",
+    "num": 1492592435
+  },
   "Guidatronics/clarity-webos": {
     "cat": "launcher",
     "id": "com.guidatronics.clarity",
@@ -89,6 +146,12 @@
     "cat": "utility",
     "id": "io.github.haydengriffin.house",
     "num": 1409216172
+  },
+  "Hubert-Rybak/chiaki-lg-fork": {
+    "cat": "game",
+    "id": "org.homebrew.chiaki.fork",
+    "num": 1331298619,
+    "root": true
   },
   "Ignat-hi/potato-iptv-webos": {
     "cat": "streaming",
@@ -138,6 +201,21 @@
     "id": "com.ljam96.tailscale",
     "num": 1411713945
   },
+  "LassoDonkey/CarpFin": {
+    "cat": "homemedia",
+    "id": "com.lassodonkey.carpfin",
+    "num": 1479528541
+  },
+  "LetsManu/friendflix": {
+    "cat": "homemedia",
+    "id": "com.friendflix.tv",
+    "num": 1410186810
+  },
+  "LucasR0cha/JOTV-Android": {
+    "cat": "streaming",
+    "id": "com.joabtv.app",
+    "num": 1450015348
+  },
   "Luciano-Gert/webos-quick-menu": {
     "cat": "system",
     "id": "io.github.lucianogert.quickmenu",
@@ -153,6 +231,16 @@
     "cat": "game",
     "id": "io.github.gfnwebos",
     "num": 1497135177
+  },
+  "Meirwolf1289/pokedex-tv": {
+    "cat": "launcher",
+    "id": "tv.hush.pokedex",
+    "num": 1439581944
+  },
+  "MonsieurNours/kybernow": {
+    "cat": "utility",
+    "id": "fr.leslignesclaires.kybernow",
+    "num": 1426797395
   },
   "Montydevil/Museio": {
     "cat": "multimedia",
@@ -173,6 +261,11 @@
     "cat": "homemedia",
     "id": "com.bednal.plexlite",
     "num": 1435641734
+  },
+  "OrionVW42/homecable": {
+    "cat": "streaming",
+    "id": "app.homecable.tv",
+    "num": 1442714345
   },
   "Pragalbha-Patil/webos-minimal-home": {
     "cat": "launcher",
@@ -248,10 +341,26 @@
     "id": "de.local.supertux",
     "num": 1507255423
   },
+  "SchulzCode/WebOS-Jellyfin-Native": {
+    "cat": "homemedia",
+    "id": "tld.my.jfnative",
+    "num": 1418877575
+  },
+  "SchulzCode/WebOS-Minimal-Launcher": {
+    "cat": "launcher",
+    "id": "tld.my.minimalhome",
+    "num": 1418876488,
+    "root": true
+  },
   "ScratchEverywhere/ScratchEverywhere": {
     "cat": "game",
     "id": "io.github.scratcheverywhere",
     "num": 976168502
+  },
+  "Sefflex/GameTranslator": {
+    "cat": "utility",
+    "id": "com.gametranslator.tv",
+    "num": 1452549625
   },
   "Shantil-K/LoginKeeper": {
     "cat": "utility",
@@ -279,6 +388,11 @@
     "id": "com.family.ringtv.bar",
     "num": 1508728173
   },
+  "Staiola/Ostromo-for-LG": {
+    "cat": "launcher",
+    "id": "com.unterface.nostromo",
+    "num": 1428674006
+  },
   "StarkillerVv/qc-radio": {
     "cat": "multimedia",
     "id": "com.starkillervv.qcradio",
@@ -305,6 +419,12 @@
     "num": 1439444591,
     "root": false
   },
+  "TMichaelan/webos-dev-session-refresh": {
+    "cat": "utility",
+    "id": "com.devsessionrefresh.app",
+    "num": 1392760517,
+    "root": false
+  },
   "TacticalBill/chiaki-lg": {
     "cat": "game",
     "id": "org.homebrew.chiaki",
@@ -320,6 +440,12 @@
     "id": "io.github.thazzr.chute",
     "num": 1504769553
   },
+  "TheoGal/lg-homehelper": {
+    "cat": "utility",
+    "id": "io.github.theogal.homehelper.settings",
+    "num": 1456366001,
+    "root": false
+  },
   "TheoGal/lg-shortcuts": {
     "cat": "system",
     "id": "io.github.theogal.lgaccount",
@@ -330,6 +456,11 @@
     "id": "org.axotube.tv",
     "num": 1111594306
   },
+  "Tsuky44/onyx": {
+    "cat": "homemedia",
+    "id": "com.tsuky.onyx",
+    "num": 1276667221
+  },
   "UbhiTS/lg-ha-control": {
     "cat": "utility",
     "id": "com.ubhits.hacontrol",
@@ -339,6 +470,11 @@
     "cat": "multimedia",
     "id": "com.ublaze.quranflipboardtv",
     "num": 1406295669
+  },
+  "UnlimitedLine/FrogiHome": {
+    "cat": "streaming",
+    "id": "com.frogi.stream.tv",
+    "num": 1488692671
   },
   "Vaerik24/lgtv-vpn-plus": {
     "cat": "utility",
@@ -367,6 +503,16 @@
     "id": "com.sostk.jellyfintv",
     "num": 1466125761
   },
+  "WicaebethTheo/wicaby": {
+    "cat": "homemedia",
+    "id": "com.wika.wicaby",
+    "num": 1415806954
+  },
+  "Wouterdek/magic4pc": {
+    "cat": "utility",
+    "id": "me.wouterdek.magic4pc",
+    "num": 391366444
+  },
   "X901/GameSub-TV": {
     "cat": "game",
     "id": "app.gamesub.tv",
@@ -378,6 +524,17 @@
     "num": 1454351262,
     "root": true
   },
+  "YTvictorworld/garceslab-anime-tv": {
+    "cat": "homemedia",
+    "id": "app.seanime.tenji",
+    "num": 1469249313
+  },
+  "ZUI-WebOS/ZUI-IPTV-Player": {
+    "cat": "streaming",
+    "id": "com.zui.player",
+    "num": 1247455998,
+    "root": false
+  },
   "ZachCurry13/SignalHop": {
     "cat": "homemedia",
     "id": "io.github.zachcurry13.signalhop",
@@ -387,6 +544,11 @@
     "cat": "multimedia",
     "id": "misrquran.radio",
     "num": 1189627342
+  },
+  "abd-orh/Video_Doorbell_WebOS": {
+    "cat": "homemedia",
+    "id": "ro.video.doorbell",
+    "num": 1316057211
   },
   "abodan09/signage-manager": {
     "cat": "utility",
@@ -404,10 +566,35 @@
     "id": "com.twitchlite.app",
     "num": 1442271746
   },
+  "adamff-dev/webos-video-stream": {
+    "cat": "homemedia",
+    "id": "videostream.adamffdev",
+    "num": 1091325425
+  },
+  "adonisd/invidious-tv": {
+    "cat": "streaming",
+    "id": "com.wristyquill.invidious",
+    "num": 1113683984
+  },
+  "adri1336/lgwebos-iptvx": {
+    "cat": "streaming",
+    "id": "com.iptvx-app",
+    "num": 629042945
+  },
+  "aesw0x/arctv": {
+    "cat": "homemedia",
+    "id": "com.aeswox.arcplayer.tv",
+    "num": 1444202519
+  },
   "affectman/rustylight": {
     "cat": "game",
     "id": "dev.rustylight.client",
     "num": 1487940542
+  },
+  "alenkpedro/Better-Nuvio": {
+    "cat": "streaming",
+    "id": "com.betternuvio.app",
+    "num": 1339894626
   },
   "alequab/afnon-lg": {
     "cat": "launcher",
@@ -476,11 +663,43 @@
     "id": "com.codex.jtvwebos",
     "num": 1433078517
   },
+  "aningako/iptv-webos": {
+    "cat": "streaming",
+    "id": "com.homebrew.iptv",
+    "num": 1466595947,
+    "root": false
+  },
+  "aningako/sshterm-webos": {
+    "cat": "utility",
+    "id": "com.homebrew.sshterm",
+    "num": 1466325861,
+    "root": false
+  },
   "aningako/tiktok-webos": {
     "cat": "streaming",
     "id": "com.homebrew.tiktok",
     "num": 1461092628,
     "root": false
+  },
+  "arman1371/coffee-iptv": {
+    "cat": "streaming",
+    "id": "com.arman.coffeeiptv",
+    "num": 1132203707
+  },
+  "arrietaoadrian/telegram-webos-3.x": {
+    "cat": "multimedia",
+    "id": "com.telegramtv.app",
+    "num": 1450023344
+  },
+  "asheeshsahu7300/Infinity-IPTV-Player": {
+    "cat": "streaming",
+    "id": "com.infinity.iptvplayer",
+    "num": 1111755500
+  },
+  "atum-martin/GamestreamsWebOS": {
+    "cat": "streaming",
+    "id": "com.atum.gamestreams",
+    "num": 251437988
   },
   "axellaffite/openhome-webos": {
     "cat": "launcher",
@@ -497,6 +716,17 @@
     "cat": "game",
     "id": "io.github.ballslober.opticraft",
     "num": 1457721878
+  },
+  "barleymalt/couchpotato": {
+    "cat": "utility",
+    "id": "com.couchpotato.tv",
+    "num": 1441813988
+  },
+  "beatsformygotti-jpg/dam-vpn-for-lg": {
+    "cat": "system",
+    "id": "com.damstudio.vpn",
+    "num": 1440071395,
+    "root": true
   },
   "betterstremio/origin": {
     "cat": "streaming",
@@ -537,16 +767,36 @@
     "num": 1467379356,
     "root": true
   },
+  "clacksy/silo-webos": {
+    "cat": "homemedia",
+    "id": "io.github.clacksy.silotv",
+    "num": 1431305390
+  },
   "coomteng/webos-cast-receiver-rs": {
     "cat": "multimedia",
     "id": "com.ting.cast",
     "num": 1446121672
+  },
+  "dangdvd/DVDTube": {
+    "cat": "streaming",
+    "id": "com.dangdvd.dvdtube",
+    "num": 1430628339
   },
   "danlflh/uxplay-webos": {
     "cat": "multimedia",
     "id": "com.github.danlflh.uxplaywebos",
     "num": 1361943818,
     "root": true
+  },
+  "daredoes/projectm-webos": {
+    "cat": "multimedia",
+    "id": "com.daredoes.projectm",
+    "num": 1412911863
+  },
+  "daredoes/sendspin-webos": {
+    "cat": "homemedia",
+    "id": "com.sendspin.webos",
+    "num": 1275532951
   },
   "dariofrf/sonos-volume-overlay": {
     "cat": "system",
@@ -563,6 +813,11 @@
     "id": "com.github.depius.uxphotos",
     "num": 1499117133
   },
+  "dhrumilshukla258/portalcast-webui": {
+    "cat": "streaming",
+    "id": "com.portalcast.tv",
+    "num": 1297295894
+  },
   "dor2500/tiktok-webos-tv": {
     "cat": "streaming",
     "id": "com.dorp.tiktok.tv",
@@ -573,6 +828,22 @@
     "id": "com.kinora.tv",
     "num": 1457504993
   },
+  "dzeliks/noonix-tv": {
+    "cat": "multimedia",
+    "id": "io.github.dzeliks.noonixtv",
+    "num": 1441294327
+  },
+  "eluz1ve/lg-luma-plus": {
+    "cat": "launcher",
+    "id": "com.eluz1ve.lumaplus",
+    "num": 1433006634,
+    "root": true
+  },
+  "emanuele-falzone/Samaritan": {
+    "cat": "utility",
+    "id": "com.samaritan.app",
+    "num": 161955444
+  },
   "emoorpheus/TwitchNG": {
     "cat": "streaming",
     "id": "com.twitchng.tv",
@@ -582,6 +853,11 @@
     "cat": "streaming",
     "id": "youtube.nextgen",
     "num": 1447533282
+  },
+  "envermeister/Zanzibarr": {
+    "cat": "streaming",
+    "id": "com.zanzibarr.zanzibarr",
+    "num": 1305237151
   },
   "ericschaal/prysm": {
     "cat": "amblight",
@@ -626,6 +902,11 @@
     "id": "tv.dtvplus.webos.overlay",
     "num": 1463499977
   },
+  "fortysev-en/vistaar": {
+    "cat": "streaming",
+    "id": "com.vistaar.tv.webos",
+    "num": 1437165423
+  },
   "foxi69/youtube-webos": {
     "cat": "streaming",
     "id": "io.github.foxi69.foxtended",
@@ -642,6 +923,17 @@
     "num": 1432531649,
     "root": true
   },
+  "frxnnk/webos-liquid-glass-launcher": {
+    "cat": "launcher",
+    "id": "com.frxn.mipantalla",
+    "num": 1427806987,
+    "root": false
+  },
+  "frz13/twitch-webos-mod": {
+    "cat": "streaming",
+    "id": "twitch.betterfrz.v3",
+    "num": 1394808953
+  },
   "gabrielsitta4/tv-home": {
     "cat": "launcher",
     "id": "com.tvhome.app",
@@ -653,11 +945,26 @@
     "id": "com.gamadev009.ondelo",
     "num": 1501346988
   },
+  "gbuc/imagicremote": {
+    "cat": "utility",
+    "id": "com.gbuc.imagicremote",
+    "num": 1352254514
+  },
+  "geekyboi/web-OSome": {
+    "cat": "launcher",
+    "id": "net.local.tvhome",
+    "num": 1432979111
+  },
   "gekomod/kinora": {
     "cat": "homemedia",
     "id": "com.github.gekomod.kinora",
     "num": 1511013243,
     "root": false
+  },
+  "getmonktv/MonkTV": {
+    "cat": "streaming",
+    "id": "tv.monk.app",
+    "num": 1479121059
   },
   "getvelvet/velvet": {
     "cat": "homemedia",
@@ -668,6 +975,12 @@
     "cat": "homemedia",
     "id": "com.butaca",
     "num": 1357959005
+  },
+  "gotwig/ADB.webOS": {
+    "cat": "utility",
+    "id": "com.adb.webos",
+    "num": 1276815733,
+    "root": true
   },
   "gprot42/webos-launch-home": {
     "cat": "launcher",
@@ -735,26 +1048,72 @@
     "id": "com.blspeaker.silenceguard",
     "num": 1508377352
   },
+  "itbelikethatbruh/MKCinema": {
+    "cat": "streaming",
+    "id": "com.mkcinema.app",
+    "num": 1433815400
+  },
   "itsjustdeepred/Reolink2WebOS": {
     "cat": "utility",
     "id": "io.github.itsjustdeepred.reolink2webos",
     "num": 1482462211,
     "root": true
   },
+  "jcoreac99/LordCorea-webOS": {
+    "cat": "launcher",
+    "id": "com.lordcorea.launcher",
+    "num": 1440183830
+  },
   "jholhewres/mytvlg": {
     "cat": "launcher",
     "id": "io.github.jholhewres.mytvlg",
     "num": 1430384822
+  },
+  "johnalemc-ux/ezpartaco-launcher-tv": {
+    "cat": "launcher",
+    "id": "com.ezpartaco.launchertv",
+    "num": 1458224365
   },
   "jonorl/NordVPN-WebOS": {
     "cat": "utility",
     "id": "com.jonorl.nordrotate",
     "num": 1434694885
   },
+  "joshcoburn/XtreamlyTV": {
+    "cat": "streaming",
+    "id": "com.github.xtreamlytv.webos",
+    "num": 1305810204
+  },
   "jpfaraco/cartucho": {
     "cat": "multimedia",
     "id": "com.jpfaraco.cartucho",
     "num": 1481532714
+  },
+  "jrwnnnn/orbit": {
+    "cat": "streaming",
+    "id": "com.jrwnnnn.orbit",
+    "num": 1104339399
+  },
+  "justmaaarco/aerial-home-webos": {
+    "cat": "launcher",
+    "id": "io.github.justmaaarco.aerialhome",
+    "num": 1429961362,
+    "root": true
+  },
+  "kartemoon/lg-hue-sync-custom": {
+    "cat": "amblight",
+    "id": "org.webosbrew.lg-hue-sync",
+    "num": 1451164610
+  },
+  "kceryrk/KC-IPTV-Player": {
+    "cat": "streaming",
+    "id": "com.iptv.webosapp",
+    "num": 1436237246
+  },
+  "keczup21/teleiptv-webos": {
+    "cat": "streaming",
+    "id": "pl.openiptv.player",
+    "num": 1408296720
   },
   "kiketorres98/sofacast": {
     "cat": "homemedia",
@@ -765,6 +1124,12 @@
     "cat": "launcher",
     "id": "io.github.kiri11.cleanhome",
     "num": 1427630730,
+    "root": true
+  },
+  "knives69/HomeKeyBridge": {
+    "cat": "utility",
+    "id": "io.github.nuc.homekeybridge",
+    "num": 1443487705,
     "root": true
   },
   "konrad161185-png/FALA-LG-webOS-Download": {
@@ -840,6 +1205,12 @@
     "id": "com.mbs.cameraoverlay",
     "num": 1421387733
   },
+  "mbsintegrations/LG-TV-HA-Home-Launcher": {
+    "cat": "launcher",
+    "id": "com.mbs.communityhome",
+    "num": 1431333915,
+    "root": false
+  },
   "mdmohsin7/couch": {
     "cat": "utility",
     "id": "org.local.couch",
@@ -871,6 +1242,11 @@
     "cat": "system",
     "id": "org.c5dts.passthrough",
     "num": 1502177138
+  },
+  "mjyoke1111/EasyPlay": {
+    "cat": "streaming",
+    "id": "app.easyplay.tv",
+    "num": 1475396054
   },
   "mkrosz/dusk-tv": {
     "cat": "launcher",
@@ -977,6 +1353,11 @@
     "id": "com.crunchyroll.webos.native",
     "num": 1454559840
   },
+  "quiblo-iptv/quiblo-app": {
+    "cat": "streaming",
+    "id": "dev.quiblo.webos",
+    "num": 1323567304
+  },
   "rafelis1997/stremio-gpui": {
     "cat": "streaming",
     "id": "com.github.rafelis1997.stremiogpui",
@@ -1002,15 +1383,45 @@
     "id": "dev.housecontrol.webos",
     "num": 1471235327
   },
+  "retrocodes12/nebula-player": {
+    "cat": "streaming",
+    "id": "com.nebula.player",
+    "num": 1301775926
+  },
+  "rhoquinn8217/aurora-tv": {
+    "cat": "game",
+    "id": "com.aurora.gamestream.rhqn",
+    "num": 1324269576
+  },
   "ribinroy/lumenPlay": {
     "cat": "homemedia",
     "id": "com.ribin.lumenplay",
     "num": 1473915629
   },
+  "rorygallagher2024/glasshouse-catalog": {
+    "cat": "utility",
+    "id": "com.tvweb.addon.burn-in-check",
+    "num": 1473349413
+  },
+  "rrgmc/karaokemachine": {
+    "cat": "multimedia",
+    "id": "com.rrgmc.karaokemachine",
+    "num": 1375772356
+  },
+  "ruan2311/onix": {
+    "cat": "launcher",
+    "id": "com.ruan2311.onix",
+    "num": 1433203232
+  },
   "rwarx/lg-vpn": {
     "cat": "utility",
     "id": "com.lgvpn.app",
     "num": 1499072301
+  },
+  "sammyZi/Watchly": {
+    "cat": "streaming",
+    "id": "com.watchly.tv",
+    "num": 1327555979
   },
   "samyn92/aerial-home": {
     "cat": "launcher",
@@ -1038,15 +1449,30 @@
     "id": "com.zidlas.iptv",
     "num": 1475421432
   },
+  "secretlycarl/SpinStage": {
+    "cat": "multimedia",
+    "id": "com.spinstage",
+    "num": 1276246807
+  },
   "shakhid/BestIPTV-player": {
     "cat": "streaming",
     "id": "com.bestiptv.tv",
     "num": 1504473801
   },
+  "shayanline/OpenIPTV": {
+    "cat": "streaming",
+    "id": "io.github.shayanline.openiptv",
+    "num": 1335215772
+  },
   "shehatesdenis/jellyfin-webos-fast": {
     "cat": "homemedia",
     "id": "org.jellyfin.webos.fast",
     "num": 1503059686
+  },
+  "silirim/VodMax": {
+    "cat": "streaming",
+    "id": "app.vodmax.client",
+    "num": 1438167264
   },
   "simank19/mivibra-tv": {
     "archivo": "^MiVibraTV-LG\\.ipk$",
@@ -1065,10 +1491,20 @@
     "id": "org.webosbrew.vkvideo.adfree",
     "num": 1460479475
   },
+  "sternik/lumend": {
+    "cat": "streaming",
+    "id": "com.sternik.lumend",
+    "num": 1294004323
+  },
   "stratis-myritzis/webos-InputBay": {
     "cat": "system",
     "id": "com.inputbay.app",
     "num": 1475837271
+  },
+  "suboss87/my-kids-tv": {
+    "cat": "launcher",
+    "id": "io.mykidstv",
+    "num": 1432839069
   },
   "swensi17/skmate-iptv": {
     "cat": "streaming",
@@ -1100,6 +1536,11 @@
     "id": "tv.spelunkr.app",
     "num": 1450699466
   },
+  "thomasjanet60-spec/CroissantTV-beta": {
+    "cat": "streaming",
+    "id": "com.croissanttv.app",
+    "num": 1427236078
+  },
   "tiper/webos-homenative": {
     "cat": "launcher",
     "id": "io.github.tiper.homenative",
@@ -1116,15 +1557,31 @@
     "id": "com.tk.srb2",
     "num": 1505444728
   },
+  "torsher-app/torsher": {
+    "cat": "homemedia",
+    "id": "app.torsher.webos",
+    "num": 1425611369
+  },
   "truebest/lgnome": {
     "cat": "utility",
     "id": "com.truebest.lgnome.native",
     "num": 1287800327
   },
+  "ttmx/magicptr": {
+    "cat": "utility",
+    "id": "io.github.ttmx.magicptr",
+    "num": 1413026226,
+    "root": true
+  },
   "tuvalo/tv-companion-for-bluos": {
     "cat": "multimedia",
     "id": "io.github.tuvalo.bluoscompanion",
     "num": 1484754577
+  },
+  "tvper004/DRPS5": {
+    "cat": "game",
+    "id": "com.drps5.remoteplay",
+    "num": 1462115374
   },
   "ushouldknoww/VIPTV-WebOS": {
     "cat": "streaming",
@@ -1148,10 +1605,20 @@
     "num": 1500645571,
     "root": false
   },
+  "vi-translator/vi-translator-webos-tv": {
+    "cat": "utility",
+    "id": "app.vitranslator.tv",
+    "num": 1462204664
+  },
   "vichu259/prism-tv": {
     "cat": "streaming",
     "id": "tv.prism.app",
     "num": 1430640528
+  },
+  "victorreinor/nyx-tv": {
+    "cat": "streaming",
+    "id": "app.nyx.tv",
+    "num": 1443341112
   },
   "volnalabs/IPTV": {
     "cat": "streaming",
@@ -1168,6 +1635,22 @@
     "cat": "screensaver",
     "id": "org.websterwh.local-screensaver-webos",
     "num": 1486209146
+  },
+  "weeniemount/googleballs-app": {
+    "cat": "game",
+    "id": "com.weenie.googleballs",
+    "num": 1048681170
+  },
+  "wjbeckett/hopper-webos": {
+    "cat": "homemedia",
+    "id": "com.hopperapp.hopper",
+    "num": 1452077679
+  },
+  "xrogers/lgvoiceassist": {
+    "cat": "homemedia",
+    "id": "io.github.xrogers.lgtvassist",
+    "num": 1460440513,
+    "root": true
   },
   "xtivio/xtivio-iptv": {
     "cat": "streaming",
@@ -1189,5 +1672,21 @@
     "cat": "game",
     "id": "com.couchsubs.tv",
     "num": 1440870086
+  },
+  "yumata/lampa-lite": {
+    "cat": "streaming",
+    "id": "com.lampa.lite.tv",
+    "num": 447507021
+  },
+  "yunusdemirbag/nino-game-translator": {
+    "cat": "utility",
+    "id": "com.ninotranslator.tv",
+    "num": 1458186723
+  },
+  "zerkz/alttime": {
+    "cat": "system",
+    "id": "org.zdware.alttime",
+    "num": 1168164398,
+    "root": true
   }
 }
