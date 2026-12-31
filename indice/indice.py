@@ -364,15 +364,15 @@ def salida_valida(carpeta):
         if p.is_dir():
             continue
         rel = p.relative_to(carpeta).as_posix()
-        if rel not in {"apps.json", "estado.json", "README.md", "datos.json", "historial.json", "opiniones.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
+        if rel not in {"apps.json", "estado.json", "README.md", "datos.json", "historial.json", "contador.json", "opiniones.json", ".nojekyll"} and not re.fullmatch(r"icons/[A-Za-z0-9][A-Za-z0-9.+-]{1,127}\.png", rel):
             raise Fallo(f"archivo inesperado en el índice: {rel}")
         total += p.stat().st_size
-        if rel in ("datos.json", "historial.json"):
+        if rel in ("datos.json", "historial.json", "contador.json"):
             import datos  # los validadores viven junto al programa que los escribe
             if p.stat().st_size > datos.MAX_BYTES:
                 raise Fallo(f"{rel} pesa demasiado")
             try:
-                (datos.valida_datos if rel == "datos.json" else datos.valida_historial)(json.loads(p.read_text()))
+                {"datos.json": datos.valida_datos, "historial.json": datos.valida_historial, "contador.json": datos.valida_contador}[rel](json.loads(p.read_text()))
             except (ValueError, RecursionError):
                 raise Fallo(f"{rel} no es JSON válido")
         if rel == "opiniones.json":

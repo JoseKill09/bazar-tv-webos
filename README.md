@@ -7,6 +7,7 @@
 [**Install guide**](https://josekill09.github.io/bazar-tv-webos/install.html) · [Compatibility](https://josekill09.github.io/bazar-tv-webos/compatibility.html) · [Home page](https://josekill09.github.io/bazar-tv-webos/) · [En español](https://josekill09.github.io/bazar-tv-webos/?lang=es) · [Download](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
 
 [![Latest release](https://img.shields.io/github/v/release/JoseKill09/bazar-tv-webos?style=for-the-badge&label=Download&color=2ea44f)](https://github.com/JoseKill09/bazar-tv-webos/releases/latest)
+[![Apps you can install](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoseKill09%2Fbazar-tv-webos%2Findex%2Fcontador.json&style=for-the-badge)](https://github.com/JoseKill09/bazar-tv-webos/tree/index)
 [![Total downloads](https://img.shields.io/github/downloads/JoseKill09/bazar-tv-webos/total?style=for-the-badge&label=Downloads&color=2b3240)](https://github.com/JoseKill09/bazar-tv-webos/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)](LICENSE)
 

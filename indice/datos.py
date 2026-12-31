@@ -155,7 +155,7 @@ def lista_repos(f=None):
             u = url_https(valor(e))
         except KeyError:
             continue
-        if u and u not in urls:
+        if u and not u.endswith('/') and u not in urls:  # la dirección propia depende del canal y no se lee aquí
             urls.append(u)
     return urls
 
@@ -658,6 +658,24 @@ def comprueba(urls, previos):
 
 
 # ---------- orden principal ----------
+def contador(apps, rotos, entero_cat=True, previo=None):
+    """La cifra del README (insignia de shields.io): apps únicas con algún IPK que se puede bajar. La propia tienda no cuenta.
+    Si hoy no respondió algún catálogo y la cifra se hunde (más de un 5 %), se queda la de la última vez."""
+    rotos = set(rotos)
+    n = sum(1 for i, a in apps.items() if i != "tv.bazar.app" and any(o["ipk"] and o["ipk"] not in rotos for o in a["orig"]))
+    antes = int(previo["message"].replace(",", "")) if previo else 0
+    if not entero_cat and n < antes * 0.95:
+        n = antes
+    return {"schemaVersion": 1, "label": "Apps", "message": f"{n:,}", "color": "2ea44f"}
+
+
+def valida_contador(c):
+    if (not isinstance(c, dict) or set(c) != {"schemaVersion", "label", "message", "color"} or c["schemaVersion"] != 1 or c["label"] != "Apps"
+            or c["color"] != "2ea44f" or not isinstance(c["message"], str) or not re.fullmatch(r"\d{1,3}(,\d{3})?", c["message"])):
+        raise I.Fallo("contador.json no válido")
+    return c
+
+
 def escribe(f, d):
     t = json.dumps(d, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
     if len(t.encode()) > MAX_BYTES:
@@ -703,7 +721,9 @@ def generar(carpeta):
     valida_historial(nh)
     escribe(carpeta / "datos.json", salida)
     escribe(carpeta / "historial.json", nh)
-    print(f"datos.json: {len(salida['apps'])} apps de {len(apps)} · proyectos sin datos nuevos: {len(fallidos)} · forks: {len(mapa)} · rotos: {len(rotos)} (sospechosos {len(sospechosos)})")
+    cuenta = contador(apps, rotos, not fallo_cat, lee_valido(carpeta / "contador.json", valida_contador, None))
+    escribe(carpeta / "contador.json", valida_contador(cuenta))
+    print(f"instalables: {cuenta['message']} · datos.json: {len(salida['apps'])} apps de {len(apps)} · proyectos sin datos nuevos: {len(fallidos)} · forks: {len(mapa)} · rotos: {len(rotos)} (sospechosos {len(sospechosos)})")
 
 
 if __name__ == "__main__":
