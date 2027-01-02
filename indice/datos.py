@@ -658,15 +658,24 @@ def comprueba(urls, previos):
 
 
 # ---------- orden principal ----------
-def contador(apps, rotos, entero_cat=True, previo=None):
-    """La cifra del README (insignia de shields.io): apps únicas con algún IPK que se puede bajar. La propia tienda no cuenta.
-    Si hoy no respondió algún catálogo y la cifra se hunde (más de un 5 %), se queda la de la última vez."""
-    rotos = set(rotos)
-    n = sum(1 for i, a in apps.items() if i != "tv.bazar.app" and any(o["ipk"] and o["ipk"] not in rotos for o in a["orig"]))
+def cuenta_tele(carpeta):
+    """Las apps que enseña la tienda, contadas con su propio código (contar.js, en Node). None si no se puede."""
+    try:
+        r = subprocess.run(["node", str(AQUI / "contar.js"), str(carpeta)], capture_output=True, text=True, timeout=600, env={k: v for k, v in os.environ.items() if k != "GH_TOKEN"})
+        sys.stderr.write(r.stderr)
+        d = json.loads(r.stdout)
+        return d if r.returncode == 0 and all(isinstance(d.get(k), int) for k in ("n", "fallos")) and d["n"] > 0 else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def contador(cuenta, previo=None):
+    """La insignia del README (shields.io). Sin cifra, o si falló algún catálogo y se hunde más de un 5 %, se queda la de la última vez. -> None si no hay ninguna."""
     antes = int(previo["message"].replace(",", "")) if previo else 0
-    if not entero_cat and n < antes * 0.95:
+    n = cuenta["n"] if cuenta else 0
+    if not n or (cuenta["fallos"] and n < antes * 0.95):
         n = antes
-    return {"schemaVersion": 1, "label": "Apps", "message": f"{n:,}", "color": "2ea44f"}
+    return {"schemaVersion": 1, "label": "Apps", "message": f"{n:,}", "color": "2ea44f"} if n else None
 
 
 def valida_contador(c):
@@ -721,9 +730,10 @@ def generar(carpeta):
     valida_historial(nh)
     escribe(carpeta / "datos.json", salida)
     escribe(carpeta / "historial.json", nh)
-    cuenta = contador(apps, rotos, not fallo_cat, lee_valido(carpeta / "contador.json", valida_contador, None))
-    escribe(carpeta / "contador.json", valida_contador(cuenta))
-    print(f"instalables: {cuenta['message']} · datos.json: {len(salida['apps'])} apps de {len(apps)} · proyectos sin datos nuevos: {len(fallidos)} · forks: {len(mapa)} · rotos: {len(rotos)} (sospechosos {len(sospechosos)})")
+    insignia = contador(cuenta_tele(carpeta), lee_valido(carpeta / "contador.json", valida_contador, None))
+    if insignia:
+        escribe(carpeta / "contador.json", valida_contador(insignia))
+    print(f"en la tienda: {insignia['message'] if insignia else '?'} · datos.json: {len(salida['apps'])} apps de {len(apps)} · proyectos sin datos nuevos: {len(fallidos)} · forks: {len(mapa)} · rotos: {len(rotos)} (sospechosos {len(sospechosos)})")
 
 
 if __name__ == "__main__":
