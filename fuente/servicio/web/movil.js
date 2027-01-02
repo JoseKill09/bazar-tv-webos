@@ -189,9 +189,10 @@ function fila(a, sub, boton) {
 const sinMant = (a) => !!a.archivada || (a.actividad > 0 && Date.now() - a.actividad > 730 * 864e5);
 const esFork = (a) => !!(a.matriz || a.matrizUrl);
 const tareaDe = (id) => enCurso().find((t) => t.id === id);
-const botonDe = (a) => (tareaDe(a.id) ? h('button', { disabled: true }, tareaDe(a.id).estado === 'espera' ? tr('En cola') : tareaDe(a.id).estado === 'quitando' ? tr('Desinstalando') : tr('Instalando')) : a.actualiza ? h('button', { c: 'fuerte', ok: () => instala(a) }, tr('Actualizar')) : a.instalada ? h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')) : a.compatible !== false ? h('button', { ok: () => instala(a) }, tr('Instalar')) : h('span', { c: 'suave' }, tr('No compatible')));
+const conNueva = (a) => !!a.actualiza || !!(a.instalada && a.otraVersion); // «otraVersion»: viene de otro repositorio y se pregunta antes
+const botonDe = (a) => (tareaDe(a.id) ? h('button', { disabled: true }, tareaDe(a.id).estado === 'espera' ? tr('En cola') : tareaDe(a.id).estado === 'quitando' ? tr('Desinstalando') : tr('Instalando')) : conNueva(a) ? h('button', { c: 'fuerte', ok: () => instala(a) }, tr('Actualizar')) : a.instalada ? h('button', { ok: () => orden('abrir', { id: a.id }, tr('Abriendo en la tele')) }, tr('Abrir')) : a.compatible !== false ? h('button', { ok: () => instala(a) }, tr('Instalar')) : h('span', { c: 'suave' }, tr('No compatible')));
 const VISTAS = [['catalogo', tr('Catálogo'), 'rejilla'], ['actualizaciones', tr('Actualizar'), 'subir'], ['mias', tr('Mis apps'), 'bolsa'], ['ipk', 'IPK', 'archivo'], ['repos', tr('Repositorios'), 'repo']];
-const porActualizar = () => S.apps.filter((a) => a.actualiza).sort((a, b) => (a.id === 'tv.bazar.app') - (b.id === 'tv.bazar.app')); // la tienda, al final: al instalarse se cierra
+const porActualizar = () => S.apps.filter(conNueva).sort((a, b) => (a.id === 'tv.bazar.app') - (b.id === 'tv.bazar.app')); // la tienda, al final: al instalarse se cierra
 function cabeza() {
   const sub = S.cortada ? tr('Sin conexión') : S.estado && S.estado.cargando ? tr('Actualizando…') : S.estado && S.estado.info && S.estado.info.modelName ? S.estado.info.modelName : '';
   const s = $('#cab small'); if (s && s.textContent !== sub) s.textContent = sub;
@@ -315,7 +316,7 @@ function pinta() {
   } else if (S.vista === 'actualizaciones') {
     const l = porActualizar();
     v.replaceChildren(h('h2', {}, l.length ? l.length + (l.length === 1 ? tr(' actualización') : tr(' actualizaciones')) : tr('Todo al día')),
-      h('div', { c: 'botones' }, l.length ? h('button', { c: 'fuerte', ok: () => unaVez('todo', async () => { let sin = 0; for (const a of l) { if (a.sinHuella) { sin++; continue; } try { await api('POST', 'instalar', { id: a.id }); } catch (e) { aviso(e.message, true); } } if (sin) aviso(sin + tr(' sin huella: actualízalas una a una'), true); sondea(); }) }, tr('Actualizar todo')) : '', h('button', { ok: () => orden('refrescar', {}, tr('Comprobando…')) }, tr('Comprobar ahora'))),
+      h('div', { c: 'botones' }, l.length ? h('button', { c: 'fuerte', ok: () => unaVez('todo', async () => { let sin = 0; for (const a of l) { if (a.sinHuella || a.otraVersion) { sin++; continue; } try { await api('POST', 'instalar', { id: a.id }); } catch (e) { aviso(e.message, true); } } if (sin) aviso(sin + tr(' piden confirmación: actualízalas una a una'), true); sondea(); }) }, tr('Actualizar todo')) : '', h('button', { ok: () => orden('refrescar', {}, tr('Comprobando…')) }, tr('Comprobar ahora'))),
       ...l.map((a) => fila(a, conV(a.instalada) + ' → ' + conV(a.version), botonDe(a))));
   } else if (S.vista === 'mias') {
     const orden_ = (a, b) => (S.porTam ? (b.ocupa || 0) - (a.ocupa || 0) : 0) || String(a.titulo || a.id).localeCompare(String(b.titulo || b.id), LOCALE);
@@ -371,14 +372,14 @@ function pintaFicha() {
   const elige = h('select', { 'aria-label': tr('Categoría') }, ...Object.entries(CATS).map(([k, t]) => h('option', { value: k, selected: k === d.cat }, t)));
   elige.onchange = () => orden('categoria', { id: d.id, cat: elige.value }, tr('Categoría guardada'));
   const capturas = (d.capturas || []).filter((u) => /^(https:\/\/|data:image\/)/i.test(u));
-  z.replaceChildren(volver, h('div', { c: 'cab-app' }, icono(d), h('div', {}, h('h2', {}, d.titulo), h('p', { c: 'suave' }, [nombreCat(d.cat), conV(o.version), tam(o.tam)].filter(Boolean).join(' · ')), d.instalada && h('p', { c: 'verde' }, tr('Tienes la ') + conV(d.instalada)), d.instalada && d.masNueva && !d.actualiza && h('p', { c: 'suave' }, tr('Hay una más nueva en otro origen')))),
+  z.replaceChildren(volver, h('div', { c: 'cab-app' }, icono(d), h('div', {}, h('h2', {}, d.titulo), h('p', { c: 'suave' }, [nombreCat(d.cat), conV(o.version), tam(o.tam)].filter(Boolean).join(' · ')), d.instalada && h('p', { c: 'verde' }, tr('Tienes la ') + conV(d.instalada)), d.instalada && d.masNueva && !conNueva(d) && h('p', { c: 'suave' }, tr('Hay una más nueva en otro origen')))),
     esFork(d) ? h('div', { c: 'caja es-fork' }, h('p', {}, tr('Es un fork de ') + (ori ? ori.titulo : (d.matrizUrl || '').replace(/^https?:\/\//, ''))), h('button', { ok: () => (ori ? abre(ori.id, true) : window.open(d.matrizUrl, '_blank', 'noopener')) }, tr('Ver la original'))) : '',
     sinMant(d) ? h('p', { c: 'ambar', role: 'note' }, h('b', {}, tr('Sin mantenimiento') + '. '), año && !d.archivada ? tr('Sin cambios desde ' + año + '. Puede que no funcione.') : tr('Archivada por su autor. Puede que no funcione.')) : '',
     o.root === true ? h('p', { c: 'ambar', role: 'note' }, (conRoot ? tr('Usa el root de tu tele.') : tr('Pide root y tu tele no lo tiene. Puedes instalarla, pero podría no funcionar.')) + ' ' + tr('Con root, una app puede controlar toda la tele.')) : '',
     motivo ? h('p', { c: 'ambar' }, motivo) : !o.verificable ? h('p', { c: 'ambar' }, tr('Sin huella: se te pedirá confirmación.')) : '',
     d.noCabe && d.noCabe.clave === o.clave ? h('p', { c: 'ambar' }, tr(d.noCabe.ocupa ? 'No cabe en la tele: instalada ocupa {x} y quedan {y}.' : 'No cabe en la tele: la descarga pesa {x} y quedan {y}.').replace('{x}', tam(d.noCabe.ocupa || d.noCabe.descarga)).replace('{y}', tam(d.noCabe.libre) || '0 kB')) : '',
     h('div', { c: 'botones' },
-      (!d.instalada || d.actualiza || otro) && h('button', { c: !d.instalada && sinRoot ? 'ambar-b' : 'fuerte', disabled: !!motivo, ok: () => instala(d, o.clave) }, !d.instalada ? (sinRoot && !motivo ? tr('Instalar de todos modos') : tr('Instalar')) : otro ? tr('Instalar la ') + conV(o.version) : tr('Actualizar')),
+      (!d.instalada || conNueva(d) || otro) && h('button', { c: !d.instalada && sinRoot ? 'ambar-b' : 'fuerte', disabled: !!motivo, ok: () => instala(d, o.clave) }, !d.instalada ? (sinRoot && !motivo ? tr('Instalar de todos modos') : tr('Instalar')) : otro ? tr('Instalar la ') + conV(o.version) : tr('Actualizar')),
       d.instalada && d.id !== 'tv.bazar.app' && h('button', { ok: () => orden('abrir', { id: d.id }, tr('Abriendo en la tele')) }, tr('Abrir en la tele')),
       d.instalada && d.id !== 'tv.bazar.app' && h('button', { c: 'rojo', ok: () => quita(d) }, tr('Desinstalar'))),
     h('div', { c: 'botones' },

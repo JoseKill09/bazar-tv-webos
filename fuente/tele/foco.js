@@ -51,6 +51,7 @@ const Foco = (() => {
     let d = base;
     if (fin + margen > base + alto) d = fin + margen - alto;
     if (ini - margen < d) d = ini - margen;
+    if (!x && c.dataset.inicio !== undefined && fin + margen <= alto) d = 0; // cabe sin desplazar: se ve desde arriba
     if (d < margen * 2) d = Math.min(d, ini - margen <= margen ? 0 : d);
     lleva(c, eje, d);
   }
@@ -189,10 +190,12 @@ const Foco = (() => {
     const e = ev.target.closest && ev.target.closest('[data-f]');
     if (e && e !== actual() && alcanza(e)) enfoca(e, true);
   });
-  document.addEventListener('mousedown', (ev) => { if (ev.target.tagName !== 'INPUT') ev.preventDefault(); });
+  // En una caja de texto sin abrir tampoco: si no, el campo se enfocaría aquí, el clic lo soltaría y lo volvería a enfocar, y el teclado de la tele aparecería y desaparecería.
+  document.addEventListener('mousedown', (ev) => { if (ev.target.tagName !== 'INPUT' || ev.target !== document.activeElement) ev.preventDefault(); });
   document.addEventListener('click', (ev) => {
     const e = ev.target.closest('[data-f],[data-raton]'); if (!e) return;
     if (e.dataset.raton !== undefined) return e._raton && e._raton();
+    if (e._entrada && e._entrada === document.activeElement) return; // ya se está escribiendo
     if (alcanza(e)) activa_(e);
   });
   document.addEventListener('wheel', () => { rueda = true; for (const c of $$('[data-sx],[data-sy]')) c._destx = c._desty = undefined; }, { passive: true });

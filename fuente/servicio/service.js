@@ -11,7 +11,7 @@ if (SIM && process.env.BAZAR_DF) Disco.fija({ df: [process.env.BAZAR_DF] });
 const tele = SIM ? require(process.env.BAZAR_TELE) : require('./tele');
 const DATOS = SIM ? process.env.BAZAR_DATOS : '/media/internal/.bazar-tv', TMP = SIM ? os.tmpdir() : '/tmp';
 process.on('unhandledRejection', (e) => console.error('PROMESA SIN CAPTURAR', e)); // última red: un descuido no debe cerrar la tienda
-const YO = 'tv.bazar.app', VERSION = '1.1.0', TOPE = 400e6;
+const YO = 'tv.bazar.app', VERSION = '1.1.1', TOPE = 400e6;
 
 // ---------- Estado en disco
 fs.mkdirSync(DATOS, { recursive: true, mode: 0o700 });
@@ -204,6 +204,8 @@ function resumen(a) {
   const inst = puesta(a.id), o = C.elige(a, ajustes.seguidos[a.id]), cambio = cambioDeOrigen(a, o, inst);
   return {
     cambiaOrigen: cambio !== null, origenAnterior: cambio || '',
+    // Hay una versión mayor, pero viene de otro sitio (p. ej. se instaló desde un archivo): se ofrece y se pregunta; nunca cuenta como actualización automática
+    otraVersion: !!inst && cambio !== null && a.id !== YO && !ajustes.fijadas.includes(a.id) && o.compatible !== false && C.compara(o.version, inst.version) > 0,
     ocupa: (inst && inst.ocupa) || 0, id: a.id, titulo: a.titulo, resumen: a.resumen, icono: a.icono, cat: a.cat, captura: a.capturas[0] || '', descargas: a.descargas, version: o.version, tam: o.tam, repo: o.repoNombre, nivel: o.nivel, sinHuella: !o.sha,
     root: o.root === true, compatible: o.compatible, instalada: inst ? inst.version : '', actualiza: !!inst && cambio === null && (a.id !== YO || firmaOk(o)) && !ajustes.fijadas.includes(a.id) && o.compatible !== false && C.compara(o.version, inst.version) > 0,
     autor: a.autor || '', estrellas: a.estrellas || 0, actividad: a.actividad || 0, archivada: !!a.archivada, matriz: a.matriz || '', matrizUrl: a.matrizUrl || '', forks: a.forks || [], descargas30: a.descargas30 || 0,

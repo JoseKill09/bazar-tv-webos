@@ -97,6 +97,9 @@ tecla("ar"); seccion("catalogo"); pausa(1); n = ev("document.querySelectorAll('.
 f0 = ev(FOCO); tecla("der", "ab", "ab"); ok(ev(FOCO) != f0, "el foco se mueve por el catálogo")
 # Ficha
 tecla("ok"); ok(espera("document.querySelector('.pantalla.activa .ficha, #p-ficha.activa, .ficha')", 8), "se abre una ficha"); pausa(1); foto("04-ficha")
+ev("Foco.enfoca([...document.querySelectorAll('#p-ficha [data-k]')].find((e) => e.dataset.k === 'seg:desc'))"); pausa(1)
+v = ev("(() => { const c = document.querySelector('#p-ficha .izq').getBoundingClientRect(), l = document.querySelector('.larga').getBoundingClientRect(); return [l.height, l.top - c.top, c.bottom - l.bottom] })()")
+ok(v[1] > -2 and v[2] > -2 and v[0] > 200, f"la descripción se ve entera al llegar a ella ({v})"); foto("04b-descripcion")
 tecla("atras"); pausa(0.8)
 # Búsqueda
 seccion("buscar"); pausa(0.8); print("foco en buscar:", ev(FOCO)); tecla("ok") if ev("document.activeElement.tagName") != "INPUT" else None; print("tras OK:", ev(FOCO), ev("document.activeElement.tagName")); texto("ra"); pausa(1.5)

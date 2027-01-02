@@ -1,6 +1,8 @@
 
 /* ---------- Ajustes a mano para webOS 4 (Chromium 53: sin «grid», «gap» ni «aspect-ratio») */
 [data-sx]::-webkit-scrollbar, [data-sy]::-webkit-scrollbar { display: none; }
+/* Chromium 53 descarta «font» abreviado con calc() y var() dentro: letra pequeña y sin la tipografía. Por separado sí lo entiende */
+html, body { font-family: 'Exo 2', sans-serif; font-weight: 500; font-size: calc(24px * var(--letra, 1)); line-height: 1.35; }
 /* Iconos cuadrados */
 .icono { height: 207px; } .icono.gigante { height: 244px; } .icono.chico { height: 88px; } .novedad .icono.chico { height: 104px; } .linea-app .icono.chico { height: 68px; }
 /* Rejillas */

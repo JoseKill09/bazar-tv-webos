@@ -290,7 +290,7 @@ actualizaciones en cola|updates queued|aggiornamenti in coda|mises à jour en at
 No se ha puesto nada en cola|Nothing was queued|Nulla messo in coda|Rien n'a été mis en attente
 omitida|skipped|saltata|ignorée
 omitidas|skipped|saltate|ignorées
-por no tener huella:|for lacking a checksum:|perché senza impronta:|faute d'empreinte :
+porque piden confirmación:|because they need confirmation:|perché chiedono conferma:|car elles demandent confirmation :
 actualízala con su botón|update it with its own button|aggiornala col suo pulsante|mettez-la à jour avec son bouton
 actualízalas una a una|update them one by one|aggiornale una alla volta|mettez-les à jour une par une
 no es compatible con esta tele|not compatible with this TV|non compatibile con questa TV|incompatible avec cette télé
@@ -391,7 +391,7 @@ Nuevas|New|Nuove|Nouvelles
 Ver más|Show more|Mostra altre|Voir plus
 actualización|update|aggiornamento|mise à jour
 actualizaciones|updates|aggiornamenti|mises à jour
-sin huella: actualízalas una a una|without checksum: update them one by one|senza impronta: aggiornale una alla volta|sans empreinte : une par une
+piden confirmación: actualízalas una a una|need confirmation: update them one by one|chiedono conferma: aggiornale una alla volta|demandent confirmation : une par une
 app de tu copia no está instalada|app from your backup is not installed|app della copia non installata|appli sauvegardée non installée
 apps de tu copia no están instaladas|apps from your backup are not installed|app della copia non installate|applis sauvegardées non installées
 en cola|queued|in coda|en attente

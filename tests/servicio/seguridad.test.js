@@ -10,14 +10,14 @@ caso('A1 camino 1: copiar la dirección o la huella de otro repositorio no le qu
   w.rutas['/hostil.json'] = { packages: [entrada('buena-1.0.0'), entrada('buena-9.0.0')] }; // la misma copia y una versión «66» propia
   const S = await inicia(['/hostil.json', '/legit.json'], { tele: instalada(), archivos: seguido(w.url + '/legit.json') });
   const a = await app(S), d = await S.get('app?id=' + B);
-  A.equal(a.repo, 'Repo 2', 'sigue siendo el repositorio que seguías'); A.deepEqual([a.actualiza, a.cambiaOrigen], [false, false]);
+  A.equal(a.repo, 'Repo 2', 'sigue siendo el repositorio que seguías'); A.deepEqual([a.actualiza, a.cambiaOrigen, a.otraVersion], [false, false, false]);
   const iguales = d.origenes.filter((o) => o.version === '1.0.0'); A.equal(iguales.length, 1, 'una fila por versión: la del repositorio que seguías'); A.equal(iguales[0].repoNombre, 'Repo 2'); A.ok(iguales[0].grupo.length === 12); A.equal(new Set(d.origenes.map((o) => o.clave)).size, d.origenes.length, 'claves únicas');
   const r = await S.post('instalar', { id: B, origen: d.elegido }); A.equal(r.codigo, 200, JSON.stringify(r.d)); await S.fin(r.d.tarea);
 });
 caso('A1 camino 2: si el repositorio seguido deja de publicar, otro no se queda la actualización en silencio', async (w, inicia) => {
   w.rutas['/legit.json'] = { packages: [] }; w.rutas['/hostil.json'] = { packages: [entrada('buena-9.0.0')] };
   const S = await inicia(['/legit.json', '/hostil.json'], { tele: instalada(), archivos: seguido(w.url + '/legit.json') });
-  const a = await app(S); A.deepEqual([a.repo, a.version, a.actualiza, a.cambiaOrigen], ['Repo 2', '9.0.0', false, true]); A.equal(a.origenAnterior, 'Repo 1');
+  const a = await app(S); A.deepEqual([a.repo, a.version, a.actualiza, a.cambiaOrigen, a.otraVersion], ['Repo 2', '9.0.0', false, true, true]); A.equal(a.origenAnterior, 'Repo 1');
   A.equal((await S.get('estado')).actualizables, 0, '«Actualizar todo» no la incluye');
   const r = await S.post('instalar', { id: B }); A.equal(r.codigo, 409); A.deepEqual(r.d, { error: 'Esta versión viene de otro origen distinto al de tu app instalada', codigo: 'origen', desde: 'Repo 1', hacia: 'Repo 2' });
   for (const x of [false, 1, 'true']) A.equal((await S.post('instalar', { id: B, otroOrigen: x })).codigo, 409);
