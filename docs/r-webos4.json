@@ -1,0 +1,33 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1
+  },
+  "packages": [
+    {
+      "id": "tv.bazar.app",
+      "title": "Bazar TV (webos4 beta)",
+      "iconUri": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/img/icon.png",
+      "shortDescription": "Unofficial webOS app store for LG TVs: browse, install and update homebrew apps. Bazar TV needs no root, but some apps do.",
+      "manifestUrl": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/tv.bazar.app.manifest-webos4.json",
+      "manifest": {
+        "id": "tv.bazar.app",
+        "version": "1.1.1",
+        "type": "web",
+        "title": "Bazar TV (webos4 beta)",
+        "appDescription": "Unofficial webOS app store for LG TVs: browse, install and update homebrew apps. Bazar TV needs no root, but some apps do.",
+        "iconUri": "https://raw.githubusercontent.com/JoseKill09/bazar-tv-webos/main/docs/img/icon.png",
+        "sourceUrl": "https://github.com/JoseKill09/bazar-tv-webos",
+        "rootRequired": false,
+        "ipkUrl": "https://github.com/JoseKill09/bazar-tv-webos/releases/download/webos4-beta2/bazar-tv-webos4.ipk",
+        "ipkHash": {
+          "sha256": "24df242af524aa275909e82abfd1a7ed331a8f4511efd342cc918c69410b9b91"
+        },
+        "ipkSize": 1030042,
+        "firma": "MEUCIHIEr4blUxnnDFA5HJ0rQNrxqVTgO76nDcILjXs+XFrhAiEAiLuxLMRCNGU2ID2l3Kl/zEorcQF0wGMRGdj5Qy+tVCE="
+      }
+    }
+  ]
+}
